@@ -26,6 +26,10 @@ const LEVELS = [
   { dpr: 0.6, samples: 5000 },
 ];
 
+// Phones: the header is ~92px tall and the headline starts TEXT_GAP below the window; the ball sits in the middle of that band.
+const HEADER_H = 92;
+const TEXT_GAP = 36;
+
 // The phone's globe window takes this share of the screen height (keep in sync with h-[38svh] below).
 const WIN = 0.38;
 
@@ -55,7 +59,7 @@ const KEYS = ["lat", "lng", "spinW", "flat", "D", "cx", "cy", "zoom", "india", "
 // vh here is the height of the globe's stage: the whole screen on a laptop, the top window on a phone.
 function keyframe(key: string, act: number, vw: number, vh: number): S {
   const m = vw < 768;
-  const side = m ? { D: Math.min(0.8 * vh, 0.78 * vw), cx: 0.5 * vw, cy: 0.6 * vh } : { D: 0.74 * vh, cx: 0.73 * vw, cy: 0.5 * vh };
+  const side = m ? { D: Math.max(120, Math.min(0.8 * vw, vh - HEADER_H - TEXT_GAP)), cx: 0.5 * vw, cy: (HEADER_H + vh + TEXT_GAP) / 2 } : { D: 0.74 * vh, cx: 0.73 * vw, cy: 0.5 * vh };
   const big = { D: (m ? 1.7 : 1.9) * vh, cx: 0.5 * vw, cy: 0.5 * vh };
   const base: S = { lat: 20, lng: 79, spinW: 0, flat: 0, ...side, zoom: 1.45, india: 0, alpha: 1, bgT: 0, deep: 0, overlay: 0, g: 0, ret: 0, fly: 0, pulse: 0, land: 0, win: 1 };
   if (key === "hero") return { ...base, lat: 20, lng: 60, spinW: 1, pulse: 1 };
@@ -95,6 +99,12 @@ export default function WorldStage() {
   const shadeDeepRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const probe = document.createElement("div");
+    probe.style.cssText = "position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none";
+    document.body.appendChild(probe);
+    let svh = probe.offsetHeight || window.innerHeight;
+    const readSvh = () => { svh = probe.offsetHeight || window.innerHeight; };
+    window.addEventListener("resize", readSvh);
     const wrap_ = wrapRef.current, navy = navyRef.current, deep = deepRef.current;
     const shadeN = shadeNavyRef.current, shadeD = shadeDeepRef.current;
     const win = winRef.current, navyP = navyPageRef.current, deepP = deepPageRef.current;
@@ -114,7 +124,7 @@ export default function WorldStage() {
       anchors = Array.from(document.querySelectorAll<HTMLElement>("[data-cam]"))
         .map((el) => {
           const r = el.getBoundingClientRect();
-          const half = window.innerWidth < 768 ? Math.min(r.height / 2, window.innerHeight * (1 - WIN) / 2) : r.height / 2;
+          const half = window.innerWidth < 768 ? Math.min(r.height / 2, svh * (1 - WIN) / 2) : r.height / 2;
           return { y: r.top + window.scrollY + half, cam: el.dataset.cam!, act: Number(el.dataset.act ?? 0) };
         })
         .sort((p, q) => p.y - q.y);
@@ -159,8 +169,9 @@ export default function WorldStage() {
       if (put[key] !== r) { put[key] = r; el.style.opacity = String(r); }
     };
     const frame = (now: number) => {
-      const vw = window.innerWidth, vhFull = window.innerHeight;
+      const vw = window.innerWidth;
       const mobile = vw < 768;
+      const vhFull = mobile ? svh : window.innerHeight;
       const vh = mobile ? vhFull * WIN : vhFull; // the globe's stage
       const rawDt = (now - last) / 1000;
       const dt = Math.min(0.1, rawDt);
@@ -216,7 +227,7 @@ export default function WorldStage() {
         setOpacity(fadeL, "fL", 1 - cam.bgT);
         setOpacity(fadeN, "fN", cam.bgT * (1 - cam.deep));
         setOpacity(fadeD, "fD", cam.bgT * cam.deep);
-        const slide = Math.round(-(1 - clamp01(cam.win)) * (h + 60) * 10) / 10; // window + its fade, in pixels
+        const slide = Math.round(-(1 - clamp01(cam.win)) * (h + 40) * 10) / 10; // window + its fade, in pixels
         const wtf = `translate3d(0, ${slide}px, 0)`;
         if (wtf !== put.wtf) { put.wtf = wtf; win.style.transform = wtf; fade.style.transform = wtf; }
       } else if (put.wh !== -2) { put.wh = -2; win.style.height = ""; win.style.transform = ""; fade.style.transform = ""; put.wtf = ""; }
@@ -282,7 +293,7 @@ export default function WorldStage() {
     ro.observe(wrap_);
     return () => {
       cancelAnimationFrame(raf); window.clearTimeout(retry); window.clearTimeout(lateRetry);
-      window.removeEventListener("resize", measure); layoutObserver.disconnect(); ro.disconnect(); globe?.destroy();
+      window.removeEventListener("resize", measure); window.removeEventListener("resize", readSvh); probe.remove(); layoutObserver.disconnect(); ro.disconnect(); globe?.destroy();
     };
   }, []);
 
@@ -310,7 +321,7 @@ export default function WorldStage() {
         <div ref={shadeDeepRef} className={`${layer} lp-shade max-md:hidden`} style={{ ["--c" as string]: "rgb(9,36,64)", opacity: 0 }} />
       </div>
       {/* phones: text melts into the globe window instead of being cut off by it */}
-      <div ref={fadeRef} aria-hidden className="pointer-events-none fixed inset-x-0 top-[38svh] z-20 h-14 md:hidden">
+      <div ref={fadeRef} aria-hidden className="pointer-events-none fixed inset-x-0 top-[38svh] z-20 h-8 md:hidden">
         <div ref={fadeLimeRef} className={layer} style={{ background: "linear-gradient(rgb(230,238,201), rgba(230,238,201,0))" }} />
         <div ref={fadeNavyRef} className={layer} style={{ background: "linear-gradient(rgb(18,52,88), rgba(18,52,88,0))", opacity: 0 }} />
         <div ref={fadeDeepRef} className={layer} style={{ background: "linear-gradient(rgb(9,36,64), rgba(9,36,64,0))", opacity: 0 }} />

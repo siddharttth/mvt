@@ -29,7 +29,7 @@ export default function GlobeStage() {
     <div id="top" className="relative z-10">
       <div className="relative z-10">
         {/* 0. Hero */}
-        <section data-step="0" data-cam="hero" className="relative mx-auto flex min-h-[80svh] max-w-[1560px] items-start px-6 pt-[calc(38svh+3.5rem)] md:min-h-screen md:items-center md:px-14 md:pt-0">
+        <section data-step="0" data-cam="hero" className="relative mx-auto flex min-h-[80svh] max-w-[1560px] items-start px-6 pt-[calc(38svh+2.25rem)] md:min-h-screen md:items-center md:px-14 md:pt-0">
           <div className="max-w-[44rem] md:pb-24">
             <p className="flex flex-wrap items-center gap-x-3 text-sm font-semibold uppercase tracking-[0.16em] text-teal-deep">
               <span className="hidden h-px w-10 shrink-0 bg-teal md:block" /> <span className="whitespace-nowrap">Flying in from</span> <Hello />
