@@ -6,7 +6,7 @@
 
 import createGlobe from "cobe";
 import { useEffect, useRef } from "react";
-import { DELHI, HOME_CITY, HOSPITAL_CITIES, STORIES, type LatLng } from "./data";
+import { DELHI, HOSPITAL_CITIES, STORIES, type LatLng } from "./data";
 
 const LIME_RGB: [number, number, number] = [230, 238, 201];
 const NAVY_RGB: [number, number, number] = [18, 52, 88];
@@ -115,7 +115,7 @@ export default function WorldStage() {
       cam.ty += ((t.flat ? 0 : t.cy - vh / 2) - cam.ty) * k;
       const zoomedIn = t.flat && t.zoom > 1.5;
       // India is parked on the right half of the screen, clear of the text
-      cam.ox += ((zoomedIn ? (-0.123 * t.zoom + 0.28) * W : 0) - cam.ox) * k;
+      cam.ox += ((zoomedIn ? (-0.123 * t.zoom + 0.28) * W : t.flat ? 0.2 * W : 0) - cam.ox) * k;
       cam.oy += ((zoomedIn ? (0.087 * t.zoom - 0.076) * W : 0) - cam.oy) * k;
       cam.alpha += (t.alpha - cam.alpha) * k;
       cam.bgT += (t.bgT - cam.bgT) * k;
@@ -131,7 +131,7 @@ export default function WorldStage() {
       const bgc = mix(LIME_RGB, ocean, cam.bgT);
       const css = `rgb(${bgc.map(Math.round).join(",")})`;
       bg.style.background = css;
-      shade.style.background = `linear-gradient(90deg, ${css} 0%, ${css} 30%, transparent 68%)`;
+      shade.style.background = `linear-gradient(90deg, ${css} 0%, ${css} 22%, transparent 62%)`;
       shade.style.opacity = String(cam.overlay);
       wrap_.style.transform = `translate(calc(-50% + ${cam.tx}px), calc(-50% + ${cam.ty}px))`;
       wrap_.style.opacity = String(cam.alpha);
@@ -156,13 +156,16 @@ export default function WorldStage() {
       }
 
       if (step >= 0) {
-        const out = { from: HOME_CITY.loc, to: DELHI };
-        if (step === 1 || step === 2) arcs.push({ from: DELHI, to: HOME_CITY.loc, progress: step === 1 ? drawn : 1 });
-        if (step === 3) arcs.push({ ...out, progress: drawn });
-        if (step >= 4 && step <= 6) arcs.push({ ...out, progress: 1 });
-        if (step === 7) arcs.push({ ...out, progress: 1 }, { from: DELHI, to: HOME_CITY.loc, color: LIME, progress: drawn });
-        if (step >= 8) arcs.push({ ...out, progress: 1 }, { from: DELHI, to: HOME_CITY.loc, color: LIME, progress: 1 });
-        markers.push({ location: HOME_CITY.loc, size: 0.05 + (step < 3 || step >= 8 ? pulse * 0.03 : 0), color: LIME });
+        // the journey is told from all three home markets at once: Toronto, New York and London
+        const homes = STORIES.map((c) => c.loc);
+        homes.forEach((h) => {
+          if (step === 1 || step === 2) arcs.push({ from: DELHI, to: h, progress: step === 1 ? drawn : 1 });
+          if (step === 3) arcs.push({ from: h, to: DELHI, progress: drawn });
+          if (step >= 4 && step <= 6) arcs.push({ from: h, to: DELHI, progress: 1 });
+          if (step === 7) arcs.push({ from: h, to: DELHI, progress: 1 }, { from: DELHI, to: h, color: LIME, progress: drawn });
+          if (step >= 8) arcs.push({ from: h, to: DELHI, progress: 1 }, { from: DELHI, to: h, color: LIME, progress: 1 });
+          markers.push({ location: h, size: 0.05 + (step < 3 || step >= 8 ? pulse * 0.03 : 0), color: LIME });
+        });
         markers.push({ location: DELHI, size: 0.05 + (step >= 3 && step <= 7 ? pulse * 0.04 : 0), color: SKY });
       } else {
         STORIES.forEach((s, i) => markers.push({ location: s.loc, size: i === idx - 1 ? 0.07 : 0.035, color: LIME }));
