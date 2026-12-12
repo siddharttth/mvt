@@ -216,7 +216,8 @@ export default function WorldStage() {
         setOpacity(fadeL, "fL", 1 - cam.bgT);
         setOpacity(fadeN, "fN", cam.bgT * (1 - cam.deep));
         setOpacity(fadeD, "fD", cam.bgT * cam.deep);
-        const wtf = `translate3d(0, ${Math.round(-(1 - clamp01(cam.win)) * 102 * 10) / 10}%, 0)`;
+        const slide = Math.round(-(1 - clamp01(cam.win)) * (h + 60) * 10) / 10; // window + its fade, in pixels
+        const wtf = `translate3d(0, ${slide}px, 0)`;
         if (wtf !== put.wtf) { put.wtf = wtf; win.style.transform = wtf; fade.style.transform = wtf; }
       } else if (put.wh !== -2) { put.wh = -2; win.style.height = ""; win.style.transform = ""; fade.style.transform = ""; put.wtf = ""; }
       setOpacity(shadeN, "sN", cam.overlay * (1 - cam.deep));

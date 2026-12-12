@@ -23,7 +23,7 @@ export default function GlobeStage() {
     return () => io.disconnect();
   }, []);
 
-  const dim = (n: number) => `transition-opacity duration-700 ${step === n ? "opacity-100" : "opacity-25"}`;
+  const dim = (n: number) => `transition-opacity duration-700 ${step === n ? "opacity-100" : "md:opacity-25"}`;
 
   return (
     <div id="top" className="relative z-10">
@@ -40,8 +40,8 @@ export default function GlobeStage() {
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-navy/80 md:text-xl">
               We compare hospital quotes for you, then look after your whole stay: airport pickup, hotel, hospital and the flight home. You can see every step, live.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <Link href="/register" className="lp-btn lp-btn-lg">Share your case</Link>
+            <div className="mt-9 flex flex-col items-center gap-5 md:flex-row md:gap-x-8">
+              <Link href="/register" className="lp-btn lp-btn-lg w-full md:w-auto">Share your case</Link>
               <a href="#journey" className="lp-link">See how it works</a>
             </div>
 
@@ -64,7 +64,7 @@ export default function GlobeStage() {
 
         {/* One country at a time */}
         {STORIES.map((s, i) => (
-          <section key={s.id} data-step={i + 1} data-cam={`s${i + 1}`} className="mx-auto flex min-h-[44svh] max-w-[1560px] items-start px-6 pt-4 md:min-h-screen md:pt-0 md:items-center md:px-14 md:pt-0">
+          <section key={s.id} data-step={i + 1} data-cam={`s${i + 1}`} className="mx-auto flex min-h-[36svh] max-w-[1560px] items-start px-6 pb-8 pt-4 md:min-h-screen md:pb-0 md:pt-0 md:items-center md:px-14 md:pt-0">
             <div className={`w-full max-w-[36rem] ${dim(i + 1)}`}>
               <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.16em] text-teal">
                 <span className="h-px w-10 bg-teal" /> {String(i + 1).padStart(2, "0")} · {s.country}
@@ -83,7 +83,7 @@ export default function GlobeStage() {
         ))}
 
         {/* Finale: landing in India */}
-        <section data-step={FINALE} data-cam="land" className="mx-auto flex min-h-[44svh] max-w-[1560px] items-start px-6 pt-4 md:min-h-screen md:pt-0 md:items-center md:px-14 md:pt-0">
+        <section data-step={FINALE} data-cam="land" className="mx-auto flex min-h-[36svh] max-w-[1560px] items-start px-6 pb-8 pt-4 md:min-h-screen md:pb-0 md:pt-0 md:items-center md:px-14 md:pt-0">
           <div className={`max-w-[36rem] ${dim(FINALE)}`}>
             <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.16em] text-teal">
               <span className="h-px w-10 bg-teal" /> Then you land
@@ -92,7 +92,9 @@ export default function GlobeStage() {
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-navy/80 md:text-xl">
               Partner hospitals in Delhi, Gurugram, Mumbai and Pune. We match your case to the best fit, and from the moment you land you are not on your own.
             </p>
-            <Link href="/register" className="lp-btn lp-btn-lg mt-9">Start your case</Link>
+            <div className="mt-9 flex justify-center pb-6 md:block md:pb-0">
+              <Link href="/register" className="lp-btn lp-btn-lg w-full md:w-auto">Start your case</Link>
+            </div>
           </div>
         </section>
       </div>

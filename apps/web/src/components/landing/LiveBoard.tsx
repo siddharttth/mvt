@@ -16,7 +16,7 @@ export default function LiveBoard() {
 
         <ul className="md:col-span-3" aria-label="Example trip timeline">
           {BOARD.map((r) => (
-            <li key={r.time + r.what} className="grid grid-cols-[4.2rem_1fr_auto] items-baseline gap-x-4 border-b border-lime/15 py-4">
+            <li key={r.time + r.what} className="grid grid-cols-[3.4rem_1fr_auto] items-baseline gap-x-3 border-b border-lime/15 py-4 md:grid-cols-[4.2rem_1fr_auto] md:gap-x-4">
               <span className="font-display text-xl tabular-nums text-lime">{r.time}</span>
               <span>
                 <span className="block text-lg font-semibold">{r.what}</span>
