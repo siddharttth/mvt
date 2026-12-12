@@ -8,8 +8,8 @@ export default function Numbers() {
     { big: <>1</>, label: "coordinator with you from landing to flight home" },
   ];
   return (
-    <section className="mx-auto max-w-[1560px] px-6 md:px-14 py-28">
-      <div className="grid gap-12 md:grid-cols-3 md:gap-0">
+    <section data-cam="numbers" className="relative z-10 flex min-h-[100vh] items-center">
+      <div className="mx-auto grid w-full max-w-[1560px] gap-12 px-6 md:grid-cols-3 md:gap-0 md:px-14">
         {items.map((it, i) => (
           <Reveal key={i} delay={i * 120} className={`md:px-10 ${i > 0 ? "md:border-l md:border-navy/15" : "md:pl-0"}`}>
             <p className="font-display text-6xl text-navy md:text-8xl">{it.big}</p>

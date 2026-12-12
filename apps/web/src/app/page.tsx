@@ -5,12 +5,15 @@ import GlobeStage from "@/components/landing/GlobeStage";
 import Numbers from "@/components/landing/Numbers";
 import Journey from "@/components/landing/Journey";
 import LiveBoard from "@/components/landing/LiveBoard";
+import WorldStage from "@/components/landing/WorldStage";
 import Reveal from "@/components/landing/Reveal";
 
 export default async function Home() {
   const user = await getUser();
   return (
     <div className="lp bg-lime text-navy">
+      <WorldStage />
+
       <header className="absolute inset-x-0 top-0 z-30">
         <div className="mx-auto flex max-w-[1560px] items-center justify-between px-6 py-6 md:px-14">
           <Link href="/" className="flex items-center gap-2.5">
@@ -37,7 +40,7 @@ export default async function Home() {
       <Journey />
       <LiveBoard />
 
-      <section className="mx-auto max-w-5xl px-6 py-36 text-center">
+      <section data-cam="end" className="relative z-10 mx-auto max-w-5xl px-6 py-36 text-center">
         <Reveal>
           <h2 className="text-6xl leading-[1] md:text-8xl">Tell us your case. <em>We take it from there.</em></h2>
           <p className="mx-auto mt-6 max-w-lg text-lg text-navy/75">It is free to share your case. A coordinator reads it within a day and tells you what happens next.</p>
@@ -45,7 +48,7 @@ export default async function Home() {
         </Reveal>
       </section>
 
-      <footer className="border-t border-navy/15 px-5 py-8 text-center text-sm text-navy/60">
+      <footer className="relative z-10 border-t border-navy/15 px-5 py-8 text-center text-sm text-navy/60">
         Curavia arranges and coordinates your stay. It does not provide medical care; your treatment is given by the hospital. Prototype build.
       </footer>
     </div>

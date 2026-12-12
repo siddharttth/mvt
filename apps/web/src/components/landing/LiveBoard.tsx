@@ -23,15 +23,15 @@ export default function LiveBoard() {
   }, [on]);
 
   return (
-    <section ref={ref} className="bg-navy text-lime">
+    <section ref={ref} data-cam="j8" data-act={2} className="relative z-10 bg-navy text-lime">
       <div className="mx-auto grid max-w-[1560px] gap-14 px-6 md:px-14 py-28 md:grid-cols-5">
         <div className="md:col-span-2">
-          <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.16em] text-sky">
+          <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.16em] text-lime">
             <span className="lp-live" /> Live trip timeline
           </p>
           <h2 className="mt-3 font-display text-5xl leading-[1.02] md:text-7xl">You never have to wonder what happens next.</h2>
-          <p className="mt-5 max-w-sm text-lg text-lime/75">Every pickup, appointment and update appears here as it is confirmed, for you and for your family back home.</p>
-          <p className="mt-8 text-sm text-lime/50">An example of the timeline you will see.</p>
+          <p className="mt-5 max-w-sm text-lg text-lime/90">Every pickup, appointment and update appears here as it is confirmed, for you and for your family back home.</p>
+          <p className="mt-8 text-sm text-lime/70">An example of the timeline you will see.</p>
         </div>
 
         <ul className="md:col-span-3" aria-label="Example trip timeline">
@@ -43,12 +43,12 @@ export default function LiveBoard() {
                 key={r.time + r.what}
                 className={`grid grid-cols-[4.2rem_1fr_auto] items-baseline gap-x-4 border-b border-lime/15 py-4 transition-all duration-700 ${show ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}
               >
-                <span className="font-display text-xl tabular-nums text-sky">{r.time}</span>
+                <span className="font-display text-xl tabular-nums text-lime">{r.time}</span>
                 <span>
                   <span className="block text-lg font-semibold">{r.what}</span>
-                  <span className="text-sm text-lime/65">{r.detail}</span>
+                  <span className="text-sm text-lime/80">{r.detail}</span>
                 </span>
-                <span className={`flex items-center gap-2 text-sm font-semibold ${r.status === "Done" ? "text-lime" : "text-sky"}`}>
+                <span className={`flex items-center gap-2 text-sm font-semibold ${r.status === "Done" ? "text-lime" : "text-lime"}`}>
                   {latest && <span className="lp-live" />}
                   {r.status}
                 </span>
