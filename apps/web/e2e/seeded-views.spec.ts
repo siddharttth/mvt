@@ -50,5 +50,5 @@ test("access control: roles and ownership are enforced", async ({ page, request 
 
 test("wrong password shows an error", async ({ page }) => {
   await login(page, "patient@curavia.test", "nope-nope");
-  await expect(page.getByText("Wrong email or password")).toBeVisible();
+  await expect(page.getByText("Wrong email, phone or password")).toBeVisible();
 });

@@ -1,5 +1,6 @@
 export const SPECIALTIES = ["Orthopedics", "Oncology", "Cardiology", "Neurology", "Fertility", "Gastroenterology", "Ophthalmology", "Other"];
-export const COUNTRIES = ["Bangladesh", "Iraq", "Uzbekistan", "Somalia", "Turkmenistan", "Oman", "Kenya", "Nigeria", "Ethiopia", "Tanzania", "Other"];
+import { AUTH_COUNTRIES } from "./countries";
+export const COUNTRIES = [...AUTH_COUNTRIES.map((c) => c.name), "Other"];
 
 export const STAGES = [
   ["SUBMITTED", "Submitted"],

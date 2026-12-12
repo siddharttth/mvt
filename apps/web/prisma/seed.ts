@@ -4,6 +4,13 @@ import { mkdir, writeFile } from "fs/promises";
 import path from "path";
 
 const db = new PrismaClient();
+
+// The seed deletes every row first. Never run it against a remote database by accident.
+const host = (() => { try { return new URL(process.env.DATABASE_URL ?? "").hostname; } catch { return ""; } })();
+if (!["localhost", "127.0.0.1", "::1", "db"].includes(host) && process.env.SEED_DEMO !== "1" && process.env.ALLOW_REMOTE_DB !== "1") {
+  console.error(`seed: refuse to wipe "${host}". Set ALLOW_REMOTE_DB=1 only if you mean it.`);
+  process.exit(1);
+}
 const hours = (h: number) => new Date(Date.now() + h * 36e5);
 
 const MINI_PDF = `%PDF-1.1
@@ -40,11 +47,11 @@ async function main() {
     db.hospital.create({ data: { name: "Harbor Fertility & Women's Care", city: "Mumbai", state: "Maharashtra", beds: 90, accreditations: ["NABH"], specialties: ["Fertility"], commissionPct: 20, description: "IVF and reproductive medicine centre with multilingual counsellors." } }),
   ]);
 
-  const coordinator = await db.user.create({ data: { email: "coordinator@curavia.test", name: "Neha Kapoor", role: "COORDINATOR", passwordHash: pw, phone: "+91 98100 00001" } });
+  const coordinator = await db.user.create({ data: { email: "coordinator@curavia.test", name: "Neha Kapoor", role: "COORDINATOR", passwordHash: pw, phone: "+919810000001" } });
   await db.user.create({ data: { email: "hospital@curavia.test", name: "Dr. Rohan Mehra (Meridian desk)", role: "HOSPITAL", passwordHash: pw, hospitalId: meridian.id } });
   await db.user.create({ data: { email: "hospital2@curavia.test", name: "Priya Nair (Sahyadri desk)", role: "HOSPITAL", passwordHash: pw, hospitalId: sahyadri.id } });
-  const patient = await db.user.create({ data: { email: "patient@curavia.test", name: "Amina Njoroge", role: "PATIENT", country: "Kenya", phone: "+254 700 000000", passwordHash: pw } });
-  const patient2 = await db.user.create({ data: { email: "patient2@curavia.test", name: "Jasur Karimov", role: "PATIENT", country: "Uzbekistan", passwordHash: pw } });
+  const patient = await db.user.create({ data: { email: "patient@curavia.test", name: "Amina Njoroge", role: "PATIENT", country: "Kenya", phone: "+254700000000", passwordHash: pw } });
+  const patient2 = await db.user.create({ data: { email: "patient2@curavia.test", name: "Jasur Karimov", role: "PATIENT", country: "Uzbekistan", phone: "+998901234567", passwordHash: pw } });
 
   const vendors = await Promise.all([
     db.vendor.create({ data: { type: "DRIVER", name: "Ravi Kumar", phone: "+91 98111 22334", notes: "Hindi, English · SUV" } }),

@@ -78,7 +78,7 @@ model User {
   role         Role
   country      String?
   language     String   @default("en")
-  phone        String?
+  phone        String?  @unique
   hospitalId   String?
   hospital     Hospital? @relation(fields: [hospitalId], references: [id])
   createdAt    DateTime @default(now())
