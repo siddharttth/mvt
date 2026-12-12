@@ -3,7 +3,7 @@ import { BOARD } from "./data";
 // What your trip timeline looks like. Shown all at once, as a plain list.
 export default function LiveBoard() {
   return (
-    <section data-cam="j8" data-act={2} className="relative z-10 bg-navy text-lime">
+    <section data-cam="board" data-act={2} className="relative z-10 bg-navy text-lime">
       <div className="mx-auto grid max-w-[1560px] gap-14 px-6 py-28 md:grid-cols-5 md:px-14">
         <div className="md:col-span-2">
           <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.16em] text-lime">

@@ -29,10 +29,10 @@ export default function GlobeStage() {
     <div id="top" className="relative z-10">
       <div className="relative z-10">
         {/* 0. Hero */}
-        <section data-step="0" data-cam="hero" className="relative mx-auto flex min-h-screen max-w-[1560px] items-start px-6 pt-[58vh] md:items-center md:px-14 md:pt-0">
+        <section data-step="0" data-cam="hero" className="relative mx-auto flex min-h-[80svh] max-w-[1560px] items-start px-6 pt-[calc(38svh+1.25rem)] md:min-h-screen md:items-center md:px-14 md:pt-0">
           <div className="max-w-[44rem] md:pb-24">
-            <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.16em] text-teal">
-              <span className="h-px w-10 bg-teal" /> Flying in from <Hello />
+            <p className="flex flex-wrap items-center gap-x-3 text-sm font-semibold uppercase tracking-[0.16em] text-teal">
+              <span className="h-px w-10 shrink-0 bg-teal" /> Flying in from <Hello />
             </p>
             <h1 className="mt-5 text-[3.3rem] leading-[0.98] md:text-[6.4rem]">
               Treatment in India. Someone with you <em>every step.</em>
@@ -43,6 +43,13 @@ export default function GlobeStage() {
             <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
               <Link href="/register" className="lp-btn lp-btn-lg">Share your case</Link>
               <a href="#journey" className="lp-link">See how it works</a>
+            </div>
+
+            {/* the same price comparison, for phones */}
+            <div className="mt-10 grid grid-cols-2 gap-6 border-t border-navy/20 pt-5 md:hidden">
+              <HeroFact label="Knee replacement" a="US $30,000–50,000" b="India $5,000–10,000" />
+              <HeroFact label="Heart bypass" a="UK $25,000–40,000" b="India $6,000–12,000" />
+              <p className="col-span-2 text-xs text-navy/55">Indicative prices, procedure only, before travel. Hospital quotes give the real figures. First replies within 48–72 hours.</p>
             </div>
           </div>
 
@@ -57,7 +64,7 @@ export default function GlobeStage() {
 
         {/* One country at a time */}
         {STORIES.map((s, i) => (
-          <section key={s.id} data-step={i + 1} data-cam={`s${i + 1}`} className="mx-auto flex min-h-screen max-w-[1560px] items-start px-6 pt-[58vh] md:items-center md:px-14 md:pt-0">
+          <section key={s.id} data-step={i + 1} data-cam={`s${i + 1}`} className="mx-auto flex min-h-[44svh] max-w-[1560px] items-start px-6 pt-4 md:min-h-screen md:pt-0 md:items-center md:px-14 md:pt-0">
             <div className={`w-full max-w-[36rem] ${dim(i + 1)}`}>
               <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.16em] text-teal">
                 <span className="h-px w-10 bg-teal" /> {String(i + 1).padStart(2, "0")} · {s.country}
@@ -76,7 +83,7 @@ export default function GlobeStage() {
         ))}
 
         {/* Finale: landing in India */}
-        <section data-step={FINALE} data-cam="land" className="mx-auto flex min-h-screen max-w-[1560px] items-start px-6 pt-[58vh] md:items-center md:px-14 md:pt-0">
+        <section data-step={FINALE} data-cam="land" className="mx-auto flex min-h-[44svh] max-w-[1560px] items-start px-6 pt-4 md:min-h-screen md:pt-0 md:items-center md:px-14 md:pt-0">
           <div className={`max-w-[36rem] ${dim(FINALE)}`}>
             <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.16em] text-teal">
               <span className="h-px w-10 bg-teal" /> Then you land
@@ -97,8 +104,8 @@ function HeroFact({ label, a, b }: { label: string; a: string; b: string }) {
   return (
     <div>
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-navy/55">{label}</p>
-      <p className="mt-1 font-display text-xl text-navy/60 line-through decoration-navy/30 decoration-1">{a}</p>
-      <p className="font-display text-2xl text-teal">{b}</p>
+      <p className="mt-1 font-display text-lg text-navy/60 line-through md:text-xl decoration-navy/30 decoration-1">{a}</p>
+      <p className="font-display text-xl text-teal md:text-2xl">{b}</p>
     </div>
   );
 }

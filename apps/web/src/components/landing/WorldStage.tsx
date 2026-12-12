@@ -26,6 +26,12 @@ const LEVELS = [
   { dpr: 0.6, samples: 5000 },
 ];
 
+// The phone's globe window takes this share of the screen height (keep in sync with h-[38svh] below).
+const WIN = 0.38;
+
+// hand-tuned so Delhi lands in the middle of the phone window during the India close-up
+const M_X = 0.132, M_Y = 0.05;
+
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 const ease = (t: number) => 1 - Math.pow(1 - t, 3);
 const smoother = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
@@ -42,14 +48,16 @@ type S = {
   zoom: number; india: number; // flat-map zoom, and how far we are into the India close-up
   alpha: number; bgT: number; deep: number; overlay: number; // page look
   g: number; ret: number; fly: number; pulse: number; land: number; // routes: drawn one by one (0..3)
+  win: number; // phones only: 1 = the globe window is on screen, 0 = slid away
 };
-const KEYS = ["lat", "lng", "spinW", "flat", "D", "cx", "cy", "zoom", "india", "alpha", "bgT", "deep", "overlay", "g", "ret", "fly", "pulse", "land"] as const;
+const KEYS = ["lat", "lng", "spinW", "flat", "D", "cx", "cy", "zoom", "india", "alpha", "bgT", "deep", "overlay", "g", "ret", "fly", "pulse", "land", "win"] as const;
 
+// vh here is the height of the globe's stage: the whole screen on a laptop, the top window on a phone.
 function keyframe(key: string, act: number, vw: number, vh: number): S {
   const m = vw < 768;
-  const side = m ? { D: 0.92 * vw, cx: 0.5 * vw, cy: 0.27 * vh } : { D: 0.74 * vh, cx: 0.73 * vw, cy: 0.5 * vh };
-  const big = { D: (m ? 1.5 : 1.9) * vh, cx: 0.5 * vw, cy: 0.5 * vh };
-  const base: S = { lat: 20, lng: 79, spinW: 0, flat: 0, ...side, zoom: 1.45, india: 0, alpha: 1, bgT: 0, deep: 0, overlay: 0, g: 0, ret: 0, fly: 0, pulse: 0, land: 0 };
+  const side = m ? { D: Math.min(0.8 * vh, 0.78 * vw), cx: 0.5 * vw, cy: 0.6 * vh } : { D: 0.74 * vh, cx: 0.73 * vw, cy: 0.5 * vh };
+  const big = { D: (m ? 1.7 : 1.9) * vh, cx: 0.5 * vw, cy: 0.5 * vh };
+  const base: S = { lat: 20, lng: 79, spinW: 0, flat: 0, ...side, zoom: 1.45, india: 0, alpha: 1, bgT: 0, deep: 0, overlay: 0, g: 0, ret: 0, fly: 0, pulse: 0, land: 0, win: 1 };
   if (key === "hero") return { ...base, lat: 20, lng: 60, spinW: 1, pulse: 1 };
   if (key.startsWith("s")) {
     const i = Number(key.slice(1));
@@ -57,8 +65,9 @@ function keyframe(key: string, act: number, vw: number, vh: number): S {
   }
   if (key === "land") return { ...base, g: 3, land: 1 };
   if (key === "numbers") return { ...base, ...big, alpha: 0.16, g: 3 };
-  if (key === "end") return { ...base, ...big, alpha: 0, g: 3 };
-  const step = Number(key.slice(1));
+  if (key === "end") return { ...base, ...big, alpha: 0, g: 3, win: 0 };
+  // the live-trip board looks like the last journey step; on a phone the globe window slides away for it
+  const step = key === "board" ? 8 : Number(key.slice(1));
   const journey = { ...base, ...big, lat: 38, lng: 36, bgT: 1, g: 3, deep: act === 1 ? 1 : 0 };
   if (step < 0) return { ...journey, overlay: 0.7 };
   const inIndia = act === 1 && step >= 3 && step <= 6;
@@ -67,21 +76,30 @@ function keyframe(key: string, act: number, vw: number, vh: number): S {
     india: inIndia ? 1 : 0,
     fly: step === 3 ? 1 : 0,
     ret: step >= 8 ? 3 : step === 7 ? 1.5 : 0, // the way home is drawn city by city
+    win: key === "board" ? 0 : 1,
   };
 }
 
 export default function WorldStage() {
+  const winRef = useRef<HTMLDivElement>(null);
   const navyRef = useRef<HTMLDivElement>(null);
   const deepRef = useRef<HTMLDivElement>(null);
+  const navyPageRef = useRef<HTMLDivElement>(null);
+  const deepPageRef = useRef<HTMLDivElement>(null);
+  const fadeRef = useRef<HTMLDivElement>(null);
+  const fadeLimeRef = useRef<HTMLDivElement>(null);
+  const fadeNavyRef = useRef<HTMLDivElement>(null);
+  const fadeDeepRef = useRef<HTMLDivElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
   const shadeNavyRef = useRef<HTMLDivElement>(null);
   const shadeDeepRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current, wrap_ = wrapRef.current, navy = navyRef.current, deep = deepRef.current;
+    const wrap_ = wrapRef.current, navy = navyRef.current, deep = deepRef.current;
     const shadeN = shadeNavyRef.current, shadeD = shadeDeepRef.current;
-    if (!canvas || !wrap_ || !navy || !deep || !shadeN || !shadeD) return;
+    const win = winRef.current, navyP = navyPageRef.current, deepP = deepPageRef.current;
+    const fade = fadeRef.current, fadeL = fadeLimeRef.current, fadeN = fadeNavyRef.current, fadeD = fadeDeepRef.current;
+    if (!wrap_ || !navy || !deep || !shadeN || !shadeD || !win || !navyP || !deepP || !fade || !fadeL || !fadeN || !fadeD) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const deviceDpr = window.devicePixelRatio || 1;
     let level = 0;
@@ -96,7 +114,8 @@ export default function WorldStage() {
       anchors = Array.from(document.querySelectorAll<HTMLElement>("[data-cam]"))
         .map((el) => {
           const r = el.getBoundingClientRect();
-          return { y: r.top + window.scrollY + r.height / 2, cam: el.dataset.cam!, act: Number(el.dataset.act ?? 0) };
+          const half = window.innerWidth < 768 ? Math.min(r.height / 2, window.innerHeight * (1 - WIN) / 2) : r.height / 2;
+          return { y: r.top + window.scrollY + half, cam: el.dataset.cam!, act: Number(el.dataset.act ?? 0) };
         })
         .sort((p, q) => p.y - q.y);
     };
@@ -115,7 +134,11 @@ export default function WorldStage() {
 
     const build = () => {
       globe?.destroy();
-      W = canvas.offsetWidth; H = canvas.offsetHeight;
+      globe = null;
+      const canvas = document.createElement("canvas");
+      canvas.className = "h-full w-full";
+      wrap_.replaceChildren(canvas);
+      W = wrap_.offsetWidth; H = wrap_.offsetHeight;
       if (!W || !H) return;
       try {
         globe = createGlobe(canvas, {
@@ -130,13 +153,15 @@ export default function WorldStage() {
 
     let last = performance.now();
     let slowFor = 0, cooldown = 0, lastY = window.scrollY, lastScrollAt = 0;
-    const put = { navy: -1, deep: -1, sN: -1, sD: -1, wrap: -1, tf: "" };
-    const setOpacity = (el: HTMLElement, key: "navy" | "deep" | "sN" | "sD" | "wrap", v: number) => {
+    const put = { fL: -1, fN: -1, fD: -1, ftf: "", navy: -1, deep: -1, navyP: -1, deepP: -1, sN: -1, sD: -1, wrap: -1, tf: "", wtf: "", wh: -1 };
+    const setOpacity = (el: HTMLElement, key: "fL" | "fN" | "fD" | "navy" | "deep" | "navyP" | "deepP" | "sN" | "sD" | "wrap", v: number) => {
       const r = Math.round(clamp01(v) * 500) / 500;
       if (put[key] !== r) { put[key] = r; el.style.opacity = String(r); }
     };
     const frame = (now: number) => {
-      const vw = window.innerWidth, vh = window.innerHeight;
+      const vw = window.innerWidth, vhFull = window.innerHeight;
+      const mobile = vw < 768;
+      const vh = mobile ? vhFull * WIN : vhFull; // the globe's stage
       const rawDt = (now - last) / 1000;
       const dt = Math.min(0.1, rawDt);
       last = now;
@@ -152,7 +177,7 @@ export default function WorldStage() {
       }
 
       // ---- 1. which two keyframes are we between, and how far? (pure function of scroll)
-      const fy = sy + vh * 0.5;
+      const fy = sy + (mobile ? vhFull * (1 + WIN) / 2 : vh * 0.5); // on a phone the text lives in the lower part of the screen
       let ia = -1;
       for (let i = 0; i < anchors.length; i++) { if (anchors[i].y <= fy) ia = i; else break; }
       const A = anchors[Math.max(0, ia)], B = anchors[Math.min(anchors.length - 1, ia + 1)];
@@ -182,6 +207,18 @@ export default function WorldStage() {
       const ocean = mix(NAVY_RGB, DEEP_RGB, cam.deep);
       setOpacity(navy, "navy", cam.bgT * (1 - cam.deep));
       setOpacity(deep, "deep", cam.bgT * cam.deep);
+      setOpacity(navyP, "navyP", cam.bgT * (1 - cam.deep)); // the same colours behind the text on phones
+      setOpacity(deepP, "deepP", cam.bgT * cam.deep);
+      // phones: the window is the top 46% of the screen and slides off when the live-trip board arrives
+      if (mobile) {
+        const h = Math.round(vh);
+        if (put.wh !== h) { put.wh = h; win.style.height = `${h}px`; fade.style.top = `${h}px`; }
+        setOpacity(fadeL, "fL", 1 - cam.bgT);
+        setOpacity(fadeN, "fN", cam.bgT * (1 - cam.deep));
+        setOpacity(fadeD, "fD", cam.bgT * cam.deep);
+        const wtf = `translate3d(0, ${Math.round(-(1 - clamp01(cam.win)) * 102 * 10) / 10}%, 0)`;
+        if (wtf !== put.wtf) { put.wtf = wtf; win.style.transform = wtf; fade.style.transform = wtf; }
+      } else if (put.wh !== -2) { put.wh = -2; win.style.height = ""; win.style.transform = ""; fade.style.transform = ""; put.wtf = ""; }
       setOpacity(shadeN, "sN", cam.overlay * (1 - cam.deep));
       setOpacity(shadeD, "sD", cam.overlay * cam.deep);
       setOpacity(wrap_, "wrap", cam.alpha);
@@ -193,9 +230,9 @@ export default function WorldStage() {
       const tx = (cam.cx - vw / 2) * (1 - flat), ty = (cam.cy - vh / 2) * (1 - flat);
       const zoomNow = cam.zoom * (1 + cam.india * 1.3);
       // India is parked clear of the text: right of centre on desktop, upper middle on a phone
-      const mob = vw < 768;
-      const inX = -0.123 * zoomNow * W + (((mob ? 0.5 : 0.66) - 0.4) * vw) / 0.735 + (mob ? 0.132 * W : 0);
-      const inY = 0.087 * zoomNow * W + (((mob ? 0.3 : 0.5) - 0.61) * vh) / 0.72 + (mob ? 0.05 * W : 0);
+      const mob = mobile;
+      const inX = -0.123 * zoomNow * W + (((mob ? 0.5 : 0.66) - 0.4) * vw) / 0.735 + (mob ? M_X * W : 0);
+      const inY = 0.087 * zoomNow * W + (((mob ? 0.5 : 0.5) - 0.61) * vh) / 0.72 + (mob ? M_Y * W : 0);
       const ox = flat * ((0.2 * (1 - cam.india)) * W + inX * cam.india);
       const oy = flat * cam.india * inY;
       const tf = `translate3d(calc(-50% + ${Math.round(tx * 10) / 10}px), calc(-50% + ${Math.round(ty * 10) / 10}px), 0)`;
@@ -240,8 +277,8 @@ export default function WorldStage() {
     };
     raf = requestAnimationFrame(frame);
 
-    const ro = new ResizeObserver(() => { if (Math.abs(canvas.offsetWidth - W) > 2 || Math.abs(canvas.offsetHeight - H) > 2) build(); });
-    ro.observe(canvas);
+    const ro = new ResizeObserver(() => { if (Math.abs(wrap_.offsetWidth - W) > 2 || Math.abs(wrap_.offsetHeight - H) > 2) build(); });
+    ro.observe(wrap_);
     return () => {
       cancelAnimationFrame(raf); window.clearTimeout(retry); window.clearTimeout(lateRetry);
       window.removeEventListener("resize", measure); layoutObserver.disconnect(); ro.disconnect(); globe?.destroy();
@@ -250,15 +287,33 @@ export default function WorldStage() {
 
   const layer = "absolute inset-0 will-change-[opacity]";
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden" style={{ background: "rgb(230,238,201)", contain: "strict" }}>
-      <div ref={navyRef} className={layer} style={{ background: "rgb(18,52,88)", opacity: 0 }} />
-      <div ref={deepRef} className={layer} style={{ background: "rgb(9,36,64)", opacity: 0 }} />
-      {/* a 2:1 canvas that always covers the screen, so the unrolled map fills it */}
-      <div ref={wrapRef} className="absolute left-1/2 top-1/2 will-change-transform" style={{ width: "max(100vw, 200vh)", aspectRatio: "2 / 1" }}>
-        <canvas ref={canvasRef} className="h-full w-full" />
+    <>
+      {/* phones only: the page colour behind the text (the globe window sits on top of it) */}
+      <div aria-hidden className="pointer-events-none fixed inset-0 z-0 md:hidden" style={{ background: "rgb(230,238,201)" }}>
+        <div ref={navyPageRef} className={layer} style={{ background: "rgb(18,52,88)", opacity: 0 }} />
+        <div ref={deepPageRef} className={layer} style={{ background: "rgb(9,36,64)", opacity: 0 }} />
       </div>
-      <div ref={shadeNavyRef} className={`${layer} lp-shade`} style={{ ["--c" as string]: "rgb(18,52,88)", opacity: 0 }} />
-      <div ref={shadeDeepRef} className={`${layer} lp-shade`} style={{ ["--c" as string]: "rgb(9,36,64)", opacity: 0 }} />
-    </div>
+
+      {/* the globe: the whole screen behind everything on a laptop, a window across the top on a phone */}
+      <div
+        ref={winRef}
+        aria-hidden
+        className="pointer-events-none fixed inset-x-0 top-0 z-20 h-[38svh] overflow-hidden md:inset-0 md:z-0 md:h-auto"
+        style={{ background: "rgb(230,238,201)", contain: "strict" }}
+      >
+        <div ref={navyRef} className={layer} style={{ background: "rgb(18,52,88)", opacity: 0 }} />
+        <div ref={deepRef} className={layer} style={{ background: "rgb(9,36,64)", opacity: 0 }} />
+        {/* a 2:1 canvas that always covers the stage, so the unrolled map fills it */}
+        <div ref={wrapRef} className="lp-wrap absolute left-1/2 top-1/2 will-change-transform" style={{ aspectRatio: "2 / 1" }} />
+        <div ref={shadeNavyRef} className={`${layer} lp-shade max-md:hidden`} style={{ ["--c" as string]: "rgb(18,52,88)", opacity: 0 }} />
+        <div ref={shadeDeepRef} className={`${layer} lp-shade max-md:hidden`} style={{ ["--c" as string]: "rgb(9,36,64)", opacity: 0 }} />
+      </div>
+      {/* phones: text melts into the globe window instead of being cut off by it */}
+      <div ref={fadeRef} aria-hidden className="pointer-events-none fixed inset-x-0 top-[38svh] z-20 h-14 md:hidden">
+        <div ref={fadeLimeRef} className={layer} style={{ background: "linear-gradient(rgb(230,238,201), rgba(230,238,201,0))" }} />
+        <div ref={fadeNavyRef} className={layer} style={{ background: "linear-gradient(rgb(18,52,88), rgba(18,52,88,0))", opacity: 0 }} />
+        <div ref={fadeDeepRef} className={layer} style={{ background: "linear-gradient(rgb(9,36,64), rgba(9,36,64,0))", opacity: 0 }} />
+      </div>
+    </>
   );
 }

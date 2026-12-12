@@ -11,7 +11,7 @@ export default function Hello() {
     return () => clearInterval(t);
   }, []);
   return (
-    <span className="relative inline-flex h-[1.4em] min-w-[11ch] items-center overflow-hidden align-bottom" aria-live="off">
+    <span className="relative inline-flex h-[1.4em] min-w-[14ch] items-center overflow-hidden align-bottom" aria-live="off">
       <span key={i} className="lp-hello absolute left-0 whitespace-nowrap">{CITIES[i]}</span>
     </span>
   );

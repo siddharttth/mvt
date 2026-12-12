@@ -76,4 +76,7 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { .lp-bar { transform: scaleX(1); transition: none; } }
 
 .lp-shade { background: linear-gradient(90deg, var(--c) 0%, var(--c) 22%, transparent 62%); }
-@media (max-width: 767px) { .lp-shade { background: linear-gradient(180deg, transparent 0%, transparent 30%, var(--c) 52%, var(--c) 100%); } }
+
+/* The globe's canvas is always 2:1 and always at least covers its stage. */
+.lp-wrap { width: max(100vw, 76svh); }
+@media (min-width: 768px) { .lp-wrap { width: max(100vw, 200vh); } }

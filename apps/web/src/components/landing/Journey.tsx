@@ -27,7 +27,7 @@ export default function Journey() {
   return (
     <section id="journey" className="relative z-10 text-lime">
       {/* Intro: the ball has just dropped in */}
-      <div data-jstep={-1} data-cam="j-1" data-act={0} className="mx-auto flex min-h-screen max-w-[1560px] items-start px-6 pt-[46vh] md:items-center md:px-14 md:pt-0">
+      <div data-jstep={-1} data-cam="j-1" data-act={0} className="mx-auto flex min-h-[44svh] max-w-[1560px] items-start px-6 pt-4 md:min-h-screen md:items-center md:px-14 md:pt-0">
         <Reveal className="max-w-[40rem]">
           <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.16em] text-lime"><span className="h-px w-10 bg-lime" /> How it works</p>
           <h2 className="mt-4 text-[3.4rem] leading-[1] md:text-[6rem]">From your first message to <em className="!text-lime">your flight home.</em></h2>
@@ -40,20 +40,20 @@ export default function Journey() {
       {ACTS.map((act, a) => (
         <div key={act.name}>
           {a > 0 && (
-            <div data-jstep={ACT_START[a] - 1} data-cam={`j${ACT_START[a] - 1}`} data-act={a} className="mx-auto flex min-h-[80vh] max-w-[1560px] items-start px-6 pt-[46vh] md:items-center md:px-14 md:pt-0">
+            <div data-jstep={ACT_START[a] - 1} data-cam={`j${ACT_START[a] - 1}`} data-act={a} className="mx-auto flex min-h-[44svh] max-w-[1560px] items-start px-6 pt-4 md:min-h-[80vh] md:items-center md:px-14 md:pt-0">
               <div className="max-w-[40rem]">
-                <p className="font-display text-[7rem] leading-none text-lime md:text-[11rem]">{act.roman}</p>
-                <h3 className="mt-2 text-5xl md:text-7xl">{act.name}</h3>
+                <p className="font-display text-[5rem] leading-none text-lime md:text-[11rem]">{act.roman}</p>
+                <h3 className="mt-2 text-4xl md:text-7xl">{act.name}</h3>
                 <p className="mt-3 text-lg text-lime/90 md:text-xl">{act.blurb}</p>
               </div>
             </div>
           )}
 
           {JOURNEY.map((s, i) => s.act === a && (
-            <div key={s.title} data-jstep={i} data-cam={`j${i}`} data-act={a} className="mx-auto flex min-h-[88vh] max-w-[1560px] items-start px-6 pt-[46vh] md:items-center md:px-14 md:pt-0">
+            <div key={s.title} data-jstep={i} data-cam={`j${i}`} data-act={a} className="mx-auto flex min-h-[44svh] max-w-[1560px] items-start px-6 pt-4 md:min-h-[88vh] md:items-center md:px-14 md:pt-0">
               <div className={`max-w-[34rem] transition-opacity duration-700 ${step === i ? "opacity-100" : "opacity-30"}`}>
-                <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.16em] text-lime">
-                  <span className="h-px w-10 bg-current" /> {act.name} · {s.when}
+                <p className="flex items-start gap-3 text-sm font-semibold uppercase tracking-[0.16em] text-lime">
+                  <span className="mt-[0.7em] h-px w-10 shrink-0 bg-current" /> {act.name} · {s.when}
                 </p>
                 <p className="mt-5 font-display text-[5rem] leading-none text-lime md:text-[8rem]">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-1 text-4xl leading-tight md:text-6xl">{s.title}</h3>
