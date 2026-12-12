@@ -6,13 +6,14 @@ Medical value travel platform: patients compare hospital quotes in India, then o
 Next.js 15 (App Router, server actions) · TypeScript · Tailwind v4 · PostgreSQL · Prisma. Auth is a signed cookie (jose + bcrypt). Uploads go to local disk behind an authenticated route.
 
 ## Run it
+Full step-by-step guide (also written for AI agents to follow): **[docs/SETUP.md](docs/SETUP.md)**.
+
 ```bash
-docker compose up -d                 # Postgres (or point DATABASE_URL at any Postgres)
+docker compose up -d                 # Postgres (or use a native one, see SETUP.md)
 cd apps/web
-cp .env.example .env                 # edit DATABASE_URL / SESSION_SECRET if needed
+cp .env.example .env
 npm install
-npx prisma migrate dev               # create tables
-npm run db:seed                      # demo hospitals, users, cases
+npm run setup                        # migrations + all demo data
 npm run dev                          # http://localhost:3000
 ```
 
