@@ -14,8 +14,8 @@ export default async function Home() {
     <div className="lp bg-lime text-navy">
       <WorldStage />
 
-      <header className="absolute inset-x-0 top-0 z-30">
-        <div className="mx-auto flex max-w-[1560px] items-center justify-between px-6 py-6 md:px-14">
+      <header className="lp-header fixed inset-x-0 top-0 z-30 md:absolute">
+        <div className="mx-auto flex max-w-[1560px] items-center justify-between px-6 py-3 md:px-14 md:py-6">
           <Link href="/" className="flex items-center gap-2.5">
             <Image src="/logo/logo-curavia-mark.png" alt="" width={205} height={179} style={{ width: "auto", height: 44 }} priority />
             <span className="font-display text-3xl tracking-tight">Curavia</span>

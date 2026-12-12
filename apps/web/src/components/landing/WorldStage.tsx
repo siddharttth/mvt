@@ -11,6 +11,7 @@ import createGlobe from "cobe";
 import { useEffect, useRef } from "react";
 import { DELHI, HOSPITAL_CITIES, STORIES, type LatLng } from "./data";
 
+const LIME_RGB = [230, 238, 201];
 const NAVY_RGB = [18, 52, 88];
 const DEEP_RGB = [9, 36, 64];
 const LIME: [number, number, number] = [0.9, 0.933, 0.788];
@@ -26,8 +27,8 @@ const LEVELS = [
   { dpr: 0.6, samples: 5000 },
 ];
 
-// Phones: the header is ~92px tall and the headline starts TEXT_GAP below the window; the ball sits in the middle of that band.
-const HEADER_H = 92;
+// Phones: the header is ~68px tall and the headline starts TEXT_GAP below the window; the ball sits in the middle of that band.
+const HEADER_H = 68; // the pinned phone header: 12 + 44 + 12
 const TEXT_GAP = 36;
 
 // The phone's globe window takes this share of the screen height (keep in sync with h-[38svh] below).
@@ -53,26 +54,27 @@ type S = {
   alpha: number; bgT: number; deep: number; overlay: number; // page look
   g: number; ret: number; fly: number; pulse: number; land: number; // routes: drawn one by one (0..3)
   win: number; // phones only: 1 = the globe window is on screen, 0 = slid away
+  hdr: number; // phones only: 1 = pinned header shown (while the globe is small), 0 = hidden
 };
-const KEYS = ["lat", "lng", "spinW", "flat", "D", "cx", "cy", "zoom", "india", "alpha", "bgT", "deep", "overlay", "g", "ret", "fly", "pulse", "land", "win"] as const;
+const KEYS = ["lat", "lng", "spinW", "flat", "D", "cx", "cy", "zoom", "india", "alpha", "bgT", "deep", "overlay", "g", "ret", "fly", "pulse", "land", "win", "hdr"] as const;
 
 // vh here is the height of the globe's stage: the whole screen on a laptop, the top window on a phone.
 function keyframe(key: string, act: number, vw: number, vh: number): S {
   const m = vw < 768;
   const side = m ? { D: Math.max(120, Math.min(0.8 * vw, vh - HEADER_H - TEXT_GAP)), cx: 0.5 * vw, cy: (HEADER_H + vh + TEXT_GAP) / 2 } : { D: 0.74 * vh, cx: 0.73 * vw, cy: 0.5 * vh };
   const big = { D: (m ? 1.7 : 1.9) * vh, cx: 0.5 * vw, cy: 0.5 * vh };
-  const base: S = { lat: 20, lng: 79, spinW: 0, flat: 0, ...side, zoom: 1.45, india: 0, alpha: 1, bgT: 0, deep: 0, overlay: 0, g: 0, ret: 0, fly: 0, pulse: 0, land: 0, win: 1 };
+  const base: S = { lat: 20, lng: 79, spinW: 0, flat: 0, ...side, zoom: 1.45, india: 0, alpha: 1, bgT: 0, deep: 0, overlay: 0, g: 0, ret: 0, fly: 0, pulse: 0, land: 0, win: 1, hdr: 1 };
   if (key === "hero") return { ...base, lat: 20, lng: 60, spinW: 1, pulse: 1 };
   if (key.startsWith("s")) {
     const i = Number(key.slice(1));
     return { ...base, lat: STORIES[i - 1].loc[0], lng: STORIES[i - 1].loc[1], g: i };
   }
   if (key === "land") return { ...base, g: 3, land: 1 };
-  if (key === "numbers") return { ...base, ...big, alpha: 0.16, g: 3 };
-  if (key === "end") return { ...base, ...big, alpha: 0, g: 3, win: 0 };
+  if (key === "numbers") return { ...base, ...big, alpha: 0.16, g: 3, hdr: 0 };
+  if (key === "end") return { ...base, ...big, alpha: 0, g: 3, win: 0, hdr: 0 };
   // the live-trip board looks like the last journey step; on a phone the globe window slides away for it
   const step = key === "board" ? 8 : Number(key.slice(1));
-  const journey = { ...base, ...big, lat: 38, lng: 36, bgT: 1, g: 3, deep: act === 1 ? 1 : 0 };
+  const journey = { ...base, ...big, lat: 38, lng: 36, bgT: 1, g: 3, hdr: 0, deep: act === 1 ? 1 : 0 };
   if (step < 0) return { ...journey, overlay: 0.7 };
   const inIndia = act === 1 && step >= 3 && step <= 6;
   return {
@@ -105,6 +107,8 @@ export default function WorldStage() {
     let svh = probe.offsetHeight || window.innerHeight;
     const readSvh = () => { svh = probe.offsetHeight || window.innerHeight; };
     window.addEventListener("resize", readSvh);
+    let themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (!themeMeta) { themeMeta = document.createElement("meta"); themeMeta.name = "theme-color"; document.head.appendChild(themeMeta); }
     const wrap_ = wrapRef.current, navy = navyRef.current, deep = deepRef.current;
     const shadeN = shadeNavyRef.current, shadeD = shadeDeepRef.current;
     const win = winRef.current, navyP = navyPageRef.current, deepP = deepPageRef.current;
@@ -163,7 +167,7 @@ export default function WorldStage() {
 
     let last = performance.now();
     let slowFor = 0, cooldown = 0, lastY = window.scrollY, lastScrollAt = 0;
-    const put = { fL: -1, fN: -1, fD: -1, ftf: "", navy: -1, deep: -1, navyP: -1, deepP: -1, sN: -1, sD: -1, wrap: -1, tf: "", wtf: "", wh: -1 };
+    const put = { hs: -1, hbg: "", fL: -1, fN: -1, fD: -1, ftf: "", navy: -1, deep: -1, navyP: -1, deepP: -1, sN: -1, sD: -1, wrap: -1, tf: "", wtf: "", wh: -1 };
     const setOpacity = (el: HTMLElement, key: "fL" | "fN" | "fD" | "navy" | "deep" | "navyP" | "deepP" | "sN" | "sD" | "wrap", v: number) => {
       const r = Math.round(clamp01(v) * 500) / 500;
       if (put[key] !== r) { put[key] = r; el.style.opacity = String(r); }
@@ -218,6 +222,27 @@ export default function WorldStage() {
       const ocean = mix(NAVY_RGB, DEEP_RGB, cam.deep);
       setOpacity(navy, "navy", cam.bgT * (1 - cam.deep));
       setOpacity(deep, "deep", cam.bgT * cam.deep);
+      if (mobile) {
+        // the pinned header takes the page colour as its background, and whichever of navy/lime reads better as text
+        const bgc = mix(LIME_RGB, ocean, cam.bgT).map(Math.round);
+        const bgs = `rgb(${bgc.join(",")})`;
+        if (bgs !== put.hbg) {
+          put.hbg = bgs;
+          document.documentElement.style.backgroundColor = bgs; // behind the iPhone status bar and on overscroll
+          themeMeta.setAttribute("content", bgs);
+          const lum = (0.2126 * bgc[0] + 0.7152 * bgc[1] + 0.0722 * bgc[2]) / 255;
+          const root = document.documentElement.style;
+          root.setProperty("--lp-hdr-bg", bgs);
+          root.setProperty("--lp-hdr", lum > 0.42 ? "rgb(18,52,88)" : "rgb(230,238,201)");
+        }
+        // the header stays while the globe is small, and slides away as it grows into the map
+        const show = Math.round(clamp01(cam.hdr) * 100) / 100;
+        if (show !== put.hs) {
+          put.hs = show;
+          document.documentElement.style.setProperty("--lp-hdr-show", String(show));
+          document.documentElement.dataset.lpHdr = show < 0.05 ? "off" : "on";
+        }
+      }
       setOpacity(navyP, "navyP", cam.bgT * (1 - cam.deep)); // the same colours behind the text on phones
       setOpacity(deepP, "deepP", cam.bgT * cam.deep);
       // phones: the window is the top 46% of the screen and slides off when the live-trip board arrives

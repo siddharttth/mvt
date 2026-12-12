@@ -85,3 +85,11 @@ html { scroll-behavior: smooth; }
 /* The cycling city in the hero label: a serif word on phones, the same small caps as the label on laptops. */
 .lp-city { font-family: var(--font-instrument), Georgia, serif; font-style: italic; font-size: 1.7rem; line-height: 1; letter-spacing: -0.01em; text-transform: none; color: var(--color-teal-deep); }
 @media (min-width: 768px) { .lp-city { font-family: inherit; font-style: normal; font-size: inherit; line-height: inherit; letter-spacing: inherit; text-transform: uppercase; color: inherit; } }
+
+/* Phones: the header stays on screen. Its colours follow the page (set by WorldStage), so it is always readable. */
+@media (max-width: 767px) {
+  .lp-header { background: var(--lp-hdr-bg, rgb(230, 238, 201)); opacity: var(--lp-hdr-show, 1); transform: translateY(calc((1 - var(--lp-hdr-show, 1)) * -100%)); }
+  html[data-lp-hdr="off"] .lp-header { visibility: hidden; pointer-events: none; }
+  .lp-header a:not(.lp-btn), .lp-header span { color: var(--lp-hdr, #123458) !important; }
+  .lp-header::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; pointer-events: none; background: linear-gradient(var(--lp-hdr-bg, rgb(230, 238, 201)), transparent); }
+}
