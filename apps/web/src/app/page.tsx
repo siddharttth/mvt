@@ -28,7 +28,9 @@ export default async function Home() {
             ) : (
               <>
                 <Link href="/login" className="text-navy/70 hover:text-navy">Sign in</Link>
-                <Link href="/register" className="lp-btn lp-btn-sm">Start a case</Link>
+                <span className="hidden md:inline-flex">
+                  <Link href="/register" className="lp-btn lp-btn-sm">Start a case</Link>
+                </span>
               </>
             )}
           </nav>

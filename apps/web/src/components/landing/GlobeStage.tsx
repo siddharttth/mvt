@@ -29,10 +29,10 @@ export default function GlobeStage() {
     <div id="top" className="relative z-10">
       <div className="relative z-10">
         {/* 0. Hero */}
-        <section data-step="0" data-cam="hero" className="relative mx-auto flex min-h-[80svh] max-w-[1560px] items-start px-6 pt-[calc(38svh+1.25rem)] md:min-h-screen md:items-center md:px-14 md:pt-0">
+        <section data-step="0" data-cam="hero" className="relative mx-auto flex min-h-[80svh] max-w-[1560px] items-start px-6 pt-[calc(38svh+3.5rem)] md:min-h-screen md:items-center md:px-14 md:pt-0">
           <div className="max-w-[44rem] md:pb-24">
-            <p className="flex flex-wrap items-center gap-x-3 text-sm font-semibold uppercase tracking-[0.16em] text-teal">
-              <span className="h-px w-10 shrink-0 bg-teal" /> Flying in from <Hello />
+            <p className="flex flex-wrap items-center gap-x-3 text-sm font-semibold uppercase tracking-[0.16em] text-teal-deep">
+              <span className="hidden h-px w-10 shrink-0 bg-teal md:block" /> <span className="whitespace-nowrap">Flying in from</span> <Hello />
             </p>
             <h1 className="mt-5 text-[3.3rem] leading-[0.98] md:text-[6.4rem]">
               Treatment in India. Someone with you <em>every step.</em>
@@ -66,7 +66,7 @@ export default function GlobeStage() {
         {STORIES.map((s, i) => (
           <section key={s.id} data-step={i + 1} data-cam={`s${i + 1}`} className="mx-auto flex min-h-[36svh] max-w-[1560px] items-start px-6 pb-8 pt-4 md:min-h-screen md:pb-0 md:pt-0 md:items-center md:px-14 md:pt-0">
             <div className={`w-full max-w-[36rem] ${dim(i + 1)}`}>
-              <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.16em] text-teal">
+              <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.16em] text-teal-deep">
                 <span className="h-px w-10 bg-teal" /> {String(i + 1).padStart(2, "0")} · {s.country}
               </p>
               <h2 className="mt-4 text-[3.2rem] leading-[1] md:text-[5.4rem]">{s.headline}</h2>
@@ -85,7 +85,7 @@ export default function GlobeStage() {
         {/* Finale: landing in India */}
         <section data-step={FINALE} data-cam="land" className="mx-auto flex min-h-[36svh] max-w-[1560px] items-start px-6 pb-8 pt-4 md:min-h-screen md:pb-0 md:pt-0 md:items-center md:px-14 md:pt-0">
           <div className={`max-w-[36rem] ${dim(FINALE)}`}>
-            <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.16em] text-teal">
+            <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.16em] text-teal-deep">
               <span className="h-px w-10 bg-teal" /> Then you land
             </p>
             <h2 className="mt-4 text-[3.6rem] leading-[1] md:text-[6rem]">India. <em>We have you.</em></h2>

@@ -16,6 +16,7 @@
   --color-lime: #E6EEC9;
   --color-teal: #35858E;
   --color-sky: #4E8D9C;
+  --color-teal-deep: #1f6a73; /* small teal labels on lime: ~5:1 contrast instead of ~3.3:1 */
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display), Georgia, serif;
 }
@@ -80,3 +81,7 @@ html { scroll-behavior: smooth; }
 /* The globe's canvas is always 2:1 and always at least covers its stage. */
 .lp-wrap { width: max(100vw, 76svh); }
 @media (min-width: 768px) { .lp-wrap { width: max(100vw, 200vh); } }
+
+/* The cycling city in the hero label: a serif word on phones, the same small caps as the label on laptops. */
+.lp-city { font-family: var(--font-instrument), Georgia, serif; font-style: italic; font-size: 1.7rem; line-height: 1; letter-spacing: -0.01em; text-transform: none; color: var(--color-teal-deep); }
+@media (min-width: 768px) { .lp-city { font-family: inherit; font-style: normal; font-size: inherit; line-height: inherit; letter-spacing: inherit; text-transform: uppercase; color: inherit; } }
