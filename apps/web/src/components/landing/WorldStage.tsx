@@ -55,26 +55,27 @@ type S = {
   g: number; ret: number; fly: number; pulse: number; land: number; // routes: drawn one by one (0..3)
   win: number; // phones only: 1 = the globe window is on screen, 0 = slid away
   hdr: number; // phones only: 1 = pinned header shown (while the globe is small), 0 = hidden
+  nud: number; // phones only: 1 = the small ball may ease up once scrolling starts, 0 = it must not
 };
-const KEYS = ["lat", "lng", "spinW", "flat", "D", "cx", "cy", "zoom", "india", "alpha", "bgT", "deep", "overlay", "g", "ret", "fly", "pulse", "land", "win", "hdr"] as const;
+const KEYS = ["lat", "lng", "spinW", "flat", "D", "cx", "cy", "zoom", "india", "alpha", "bgT", "deep", "overlay", "g", "ret", "fly", "pulse", "land", "win", "hdr", "nud"] as const;
 
 // vh here is the height of the globe's stage: the whole screen on a laptop, the top window on a phone.
 function keyframe(key: string, act: number, vw: number, vh: number): S {
   const m = vw < 768;
   const side = m ? { D: Math.max(100, Math.min(0.8 * vw, vh - headerBottom - 28)), cx: 0.5 * vw, cy: (headerBottom + vh) / 2 } : { D: 0.74 * vh, cx: 0.73 * vw, cy: 0.5 * vh };
   const big = { D: (m ? 1.7 : 1.9) * vh, cx: 0.5 * vw, cy: 0.5 * vh };
-  const base: S = { lat: 20, lng: 79, spinW: 0, flat: 0, ...side, zoom: 1.45, india: 0, alpha: 1, bgT: 0, deep: 0, overlay: 0, g: 0, ret: 0, fly: 0, pulse: 0, land: 0, win: 1, hdr: 1 };
+  const base: S = { lat: 20, lng: 79, spinW: 0, flat: 0, ...side, zoom: 1.45, india: 0, alpha: 1, bgT: 0, deep: 0, overlay: 0, g: 0, ret: 0, fly: 0, pulse: 0, land: 0, win: 1, hdr: 1, nud: 1 };
   if (key === "hero") return { ...base, lat: 20, lng: 60, spinW: 1, pulse: 1 };
   if (key.startsWith("s")) {
     const i = Number(key.slice(1));
     return { ...base, lat: STORIES[i - 1].loc[0], lng: STORIES[i - 1].loc[1], g: i };
   }
   if (key === "land") return { ...base, g: 3, land: 1 };
-  if (key === "numbers") return { ...base, ...big, alpha: 0.16, g: 3, hdr: 0 };
-  if (key === "end") return { ...base, ...big, alpha: 0, g: 3, win: 0, hdr: 0 };
+  if (key === "numbers") return { ...base, ...big, alpha: 0.16, g: 3, hdr: 0, nud: 0 };
+  if (key === "end") return { ...base, ...big, alpha: 0, g: 3, win: 0, hdr: 0, nud: 0 };
   // the live-trip board looks like the last journey step; on a phone the globe window slides away for it
   const step = key === "board" ? 8 : Number(key.slice(1));
-  const journey = { ...base, ...big, lat: 38, lng: 36, bgT: 1, g: 3, hdr: 0, deep: act === 1 ? 1 : 0 };
+  const journey = { ...base, ...big, lat: 38, lng: 36, bgT: 1, g: 3, hdr: 0, nud: 0, deep: act === 1 ? 1 : 0 };
   if (step < 0) return { ...journey, overlay: 0.7 };
   const inIndia = act === 1 && step >= 3 && step <= 6;
   return {
@@ -209,6 +210,10 @@ export default function WorldStage() {
         for (const k of KEYS) target[k] = sa[k] + (sb[k] - sa[k]) * t;
         target.lng = sa.lng + wrapDeg(sb.lng - sa.lng) * t;
       }
+
+      // Phones: the ball rests in the middle of its window at the top of the page, then eases up a little as soon as
+      // scrolling starts, because text is now sliding in right under the window and the ball should still feel centred.
+      if (mobile) target.cy -= Math.min(28, Math.max(12, vh * 0.075)) * target.nud * clamp01(sy / 90);
 
       // ---- 2. smooth it a touch so trackpad jitter never reaches the screen
       const k = reduce ? 1 : 1 - Math.exp(-dt * 9);
