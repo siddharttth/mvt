@@ -6,7 +6,12 @@ import type { Role } from "@prisma/client";
 import { db } from "./db";
 
 const COOKIE = "curavia_session";
-const secret = () => new TextEncoder().encode(process.env.SESSION_SECRET ?? "dev-secret-dev-secret-dev-secret");
+const secret = () => {
+  const s = process.env.SESSION_SECRET;
+  // Never sign sessions with a well-known fallback on a real deployment.
+  if (!s && process.env.NODE_ENV === "production") throw new Error("SESSION_SECRET is not set");
+  return new TextEncoder().encode(s ?? "dev-secret-dev-secret-dev-secret");
+};
 
 export const hashPassword = (p: string) => bcrypt.hash(p, 10);
 export const verifyPassword = (p: string, h: string) => bcrypt.compare(p, h);
