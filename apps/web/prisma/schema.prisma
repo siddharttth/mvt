@@ -1,0 +1,257 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  PATIENT
+  COORDINATOR
+  HOSPITAL
+}
+
+enum CaseStage {
+  SUBMITTED
+  SCREENING
+  QUOTING
+  QUOTES_READY
+  BOOKED
+  IN_INDIA
+  RECOVERY
+  COMPLETED
+}
+
+enum Urgency {
+  ROUTINE
+  SOON
+  URGENT
+}
+
+enum DepositStatus {
+  PENDING
+  PAID
+}
+
+enum VendorType {
+  DRIVER
+  HOTEL
+  INTERPRETER
+  SIM
+  OTHER
+}
+
+enum TaskType {
+  AIRPORT_PICKUP
+  CAB
+  HOTEL
+  INTERPRETER
+  SIM
+  ADMISSION
+  PROCEDURE
+  FOLLOW_UP
+  AIRPORT_DROP
+  OTHER
+}
+
+enum TaskStatus {
+  PLANNED
+  CONFIRMED
+  DONE
+  ISSUE
+}
+
+enum IssueSeverity {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         Role
+  country      String?
+  language     String   @default("en")
+  phone        String?
+  hospitalId   String?
+  hospital     Hospital? @relation(fields: [hospitalId], references: [id])
+  createdAt    DateTime @default(now())
+
+  casesAsPatient     Case[]    @relation("PatientCases")
+  casesAsCoordinator Case[]    @relation("CoordinatorCases")
+  messages           Message[]
+  notes              CaseNote[]
+  documents          Document[]
+}
+
+model Hospital {
+  id             String   @id @default(cuid())
+  name           String
+  city           String
+  state          String
+  description    String
+  accreditations String[]
+  specialties    String[]
+  beds           Int?
+  intlDeskEmail  String?
+  commissionPct  Int      @default(15)
+  createdAt      DateTime @default(now())
+
+  users    User[]
+  requests CaseRequest[]
+}
+
+model Case {
+  id            String    @id @default(cuid())
+  patientId     String
+  patient       User      @relation("PatientCases", fields: [patientId], references: [id])
+  coordinatorId String?
+  coordinator   User?     @relation("CoordinatorCases", fields: [coordinatorId], references: [id])
+
+  patientName   String
+  patientAge    Int?
+  country       String
+  specialty     String
+  condition     String
+  description   String
+  budgetUsd     Int?
+  urgency       Urgency   @default(ROUTINE)
+  attendants    Int       @default(1)
+  arrivalDate   DateTime?
+  departureDate DateTime?
+  stage         CaseStage @default(SUBMITTED)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  documents Document[]
+  requests  CaseRequest[]
+  booking   Booking?
+  tasks     TripTask[]
+  messages  Message[]
+  notes     CaseNote[]
+  issues    Issue[]
+  review    Review?
+}
+
+model Document {
+  id           String   @id @default(cuid())
+  caseId       String
+  case         Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  uploadedById String
+  uploadedBy   User     @relation(fields: [uploadedById], references: [id])
+  filename     String
+  storagePath  String
+  mime         String
+  size         Int
+  createdAt    DateTime @default(now())
+}
+
+model CaseRequest {
+  id          String    @id @default(cuid())
+  caseId      String
+  case        Case      @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  hospitalId  String
+  hospital    Hospital  @relation(fields: [hospitalId], references: [id])
+  sentAt      DateTime  @default(now())
+  respondedAt DateTime?
+  quote       Quote?
+
+  @@unique([caseId, hospitalId])
+}
+
+model Quote {
+  id         String      @id @default(cuid())
+  requestId  String      @unique
+  request    CaseRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  doctorName String
+  opinion    String
+  procedure  String
+  costMinUsd Int
+  costMaxUsd Int
+  stayDays   Int
+  inclusions String
+  exclusions String
+  createdAt  DateTime    @default(now())
+  booking    Booking?
+}
+
+model Booking {
+  id                  String        @id @default(cuid())
+  caseId              String        @unique
+  case                Case          @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  quoteId             String        @unique
+  quote               Quote         @relation(fields: [quoteId], references: [id])
+  depositUsd          Int
+  depositStatus       DepositStatus @default(PENDING)
+  agreementAcceptedAt DateTime?
+  commissionPct       Int           @default(15)
+  commissionStatus    String        @default("EXPECTED")
+  createdAt           DateTime      @default(now())
+}
+
+model Vendor {
+  id    String     @id @default(cuid())
+  type  VendorType
+  name  String
+  phone String
+  notes String?
+  tasks TripTask[]
+}
+
+model TripTask {
+  id          String     @id @default(cuid())
+  caseId      String
+  case        Case       @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  type        TaskType
+  title       String
+  details     String?
+  vendorId    String?
+  vendor      Vendor?    @relation(fields: [vendorId], references: [id])
+  scheduledAt DateTime
+  status      TaskStatus @default(PLANNED)
+  createdAt   DateTime   @default(now())
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  caseId    String
+  case      Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  senderId  String
+  sender    User     @relation(fields: [senderId], references: [id])
+  body      String
+  createdAt DateTime @default(now())
+}
+
+model CaseNote {
+  id        String   @id @default(cuid())
+  caseId    String
+  case      Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id])
+  body      String
+  createdAt DateTime @default(now())
+}
+
+model Issue {
+  id        String        @id @default(cuid())
+  caseId    String
+  case      Case          @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  title     String
+  severity  IssueSeverity @default(MEDIUM)
+  resolved  Boolean       @default(false)
+  createdAt DateTime      @default(now())
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  caseId    String   @unique
+  case      Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  rating    Int
+  body      String
+  createdAt DateTime @default(now())
+}
