@@ -94,8 +94,20 @@ All demo accounts use the password **`curavia123`**.
 | `npx prisma migrate deploy` | Apply migrations others have committed (run after `git pull`) |
 | `npx prisma studio` | Browse the database in a browser |
 | `npm run build && npm start` | Production build check |
+| `npm run test:e2e` | Playwright end-to-end tests |
 
 **After every `git pull`:** run `npm install && npx prisma migrate deploy` so your schema matches the code.
+
+## End-to-end tests (Playwright)
+The suite walks the whole demo flow in a real browser (register → case → coordinator → two hospital quotes → publish → book → trip plan → chat) plus the seeded views and access-control checks.
+
+```bash
+cd apps/web
+npx playwright install chromium   # once
+npm run test:e2e                  # headless run, about 40s
+npm run test:e2e:ui               # interactive runner
+```
+Tests use their own database `curavia_test` (created and reseeded automatically on every run) and their own server on port 3100, so they never touch your dev data and can run while `npm run dev` is up. Override the DB with `E2E_DATABASE_URL`. After a failure, open `npx playwright show-report`.
 
 ## Troubleshooting
 | Symptom | Fix |
