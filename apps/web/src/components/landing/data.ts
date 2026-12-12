@@ -48,15 +48,24 @@ export const STORIES: Story[] = [
 
 export const CITIES = ["New York", "London", "Toronto", "Chicago", "Manchester", "Vancouver", "Houston", "Birmingham"];
 
+export const HOME_CITY = { name: "London", loc: [51.51, -0.13] as LatLng };
+
+export const ACTS = [
+  { name: "Before you fly", roman: "I", blurb: "From your couch, in a few days." },
+  { name: "In India", roman: "II", blurb: "Looked after from the moment you land." },
+  { name: "Flying home", roman: "III", blurb: "And we do not disappear." },
+];
+
 export const JOURNEY = [
-  { when: "Before you fly", title: "Share your case", text: "Tell us what is wrong and upload your reports. It takes about five minutes." },
-  { when: "Within 3 days", title: "Compare real quotes", text: "Two or three hospitals send an opinion and a price range. You see them side by side." },
-  { when: "Before you decide", title: "Talk to your surgeon", text: "A video call with the doctor who would treat you. Ask anything." },
-  { when: "Day 1", title: "We meet you at the airport", text: "A driver with your name on a board, a local SIM in your hand, a ride to the hotel." },
-  { when: "Day 1", title: "Settle in", text: "A hotel five minutes from the hospital, and an interpreter if you need one." },
-  { when: "Treatment", title: "Someone is always with you", text: "Admission, surgery, daily updates. Your coordinator is at the hospital or one call away." },
-  { when: "Recovery", title: "Heal, with a plan", text: "Physiotherapy and check-ups are booked. The surgeon signs you fit to fly." },
-  { when: "Day of departure", title: "Fly home", text: "We drop you to the airport and hand over your records for your doctor at home." },
+  { act: 0, when: "Day 1", title: "Share your case", text: "Tell us what is wrong and upload your reports. It takes about five minutes, and a coordinator reads it within a day." },
+  { act: 0, when: "Within 3 days", title: "Compare real quotes", text: "Two or three hospitals send an opinion and a price range. You see them side by side, with nothing hidden." },
+  { act: 0, when: "Before you decide", title: "Talk to your surgeon", text: "A video call with the doctor who would treat you. Ask anything, then decide in your own time." },
+  { act: 1, when: "Day of arrival", title: "We meet you at the airport", text: "A driver with your name on a board, a local SIM in your hand, and a ride to your hotel." },
+  { act: 1, when: "First evening", title: "Settle in", text: "A hotel five minutes from the hospital, and an interpreter if you need one." },
+  { act: 1, when: "Treatment", title: "Someone is always with you", text: "Admission, surgery, daily updates. Your coordinator is at the hospital or one call away, and your family at home hears from us too." },
+  { act: 1, when: "Recovery", title: "Heal, with a plan", text: "Physiotherapy and check-ups are booked. The surgeon signs you fit to fly." },
+  { act: 2, when: "Day of departure", title: "Fly home", text: "We drop you to the airport and hand over your records, ready for your own doctor." },
+  { act: 2, when: "After you land", title: "Follow-ups from your sofa", text: "Video check-ups with your Indian surgeon, shared with your doctor at home. We stay in touch until you are well." },
 ];
 
 export const BOARD = [
