@@ -24,12 +24,12 @@ export default function LiveBoard() {
 
   return (
     <section ref={ref} className="bg-navy text-lime">
-      <div className="mx-auto grid max-w-6xl gap-14 px-5 py-28 md:grid-cols-5">
+      <div className="mx-auto grid max-w-[1560px] gap-14 px-6 md:px-14 py-28 md:grid-cols-5">
         <div className="md:col-span-2">
           <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.16em] text-sky">
             <span className="lp-live" /> Live trip timeline
           </p>
-          <h2 className="mt-3 font-display text-4xl font-semibold leading-tight tracking-tight md:text-5xl">You never have to wonder what happens next.</h2>
+          <h2 className="mt-3 font-display text-5xl leading-[1.02] md:text-7xl">You never have to wonder what happens next.</h2>
           <p className="mt-5 max-w-sm text-lg text-lime/75">Every pickup, appointment and update appears here as it is confirmed, for you and for your family back home.</p>
           <p className="mt-8 text-sm text-lime/50">An example of the timeline you will see.</p>
         </div>

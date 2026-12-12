@@ -30,10 +30,10 @@ export default function Journey() {
   const reached = (i: number) => tops[i] !== undefined && tops[i] <= p * h;
 
   return (
-    <section id="journey" className="mx-auto max-w-5xl px-5 py-28">
+    <section id="journey" className="mx-auto max-w-[1400px] px-6 py-32 md:px-14">
       <Reveal>
         <p className="text-sm font-semibold uppercase tracking-[0.16em] text-teal">How it works</p>
-        <h2 className="mt-3 max-w-2xl font-display text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
+        <h2 className="mt-3 max-w-2xl font-display text-5xl leading-[1.02] md:text-7xl">
           From your first message to your flight home.
         </h2>
         <p className="mt-5 max-w-xl text-lg text-navy/75">Eight steps, all in one place. You arrange your own flights and travel documents; we tell you exactly what to book and when.</p>
@@ -54,7 +54,7 @@ export default function Journey() {
               <span className={`absolute left-[11px] top-2 z-10 h-[15px] w-[15px] -translate-x-1/2 rounded-full border-2 transition-colors duration-500 md:left-1/2 ${reached(i) ? "border-teal bg-teal" : "border-navy/25 bg-lime"}`} />
               <Reveal className={`pl-12 md:w-1/2 md:pl-0 ${right ? "md:ml-[50%] md:pl-14" : "md:pr-14 md:text-right"}`}>
                 <p className="text-sm font-semibold text-teal">{s.when}</p>
-                <h3 className="mt-1 font-display text-2xl font-semibold md:text-3xl">{s.title}</h3>
+                <h3 className="mt-1 font-display text-3xl md:text-4xl">{s.title}</h3>
                 <p className="mt-2 text-navy/75">{s.text}</p>
               </Reveal>
             </li>

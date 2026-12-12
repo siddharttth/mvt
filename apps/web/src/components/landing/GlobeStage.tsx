@@ -4,8 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import createGlobe from "cobe";
 import { useEffect, useRef, useState } from "react";
-import { DELHI, HOSPITAL_CITIES, STORIES, type LatLng } from "./data";
-import CountUp from "./CountUp";
+import { DELHI, HOSPITAL_CITIES, STORIES, type Compare, type LatLng } from "./data";
 import Hello from "./Hello";
 
 const INDIA_VIEW: LatLng = [20, 79];
@@ -140,69 +139,78 @@ export default function GlobeStage() {
     <div id="top" className="relative">
       {/* The globe stays put while the text scrolls past it. */}
       <div className="pointer-events-none sticky top-0 z-0 h-screen overflow-hidden">
-        <div className="absolute left-1/2 top-[7vh] w-[94vw] -translate-x-1/2 md:left-auto md:right-[-3vw] md:top-1/2 md:w-[min(100vh,58vw)] md:-translate-x-0 md:-translate-y-1/2">
+        <div className="absolute left-1/2 top-[12vh] w-[94vw] -translate-x-1/2 md:left-auto md:right-[-1vw] md:top-[54%] md:w-[min(90vh,52vw)] md:-translate-x-0 md:-translate-y-1/2">
           <div className={`relative aspect-square ${step === FINALE ? "lp-heartbeat" : ""}`}>
-            <Ring part="back" />
+            <Stethoscope part="back" />
             {fallback ? (
               <Image src="/logo/logo-curavia-mark.png" alt="" fill sizes="60vw" className="object-contain" priority />
             ) : (
               <canvas ref={canvasRef} className="absolute inset-[9%] h-[82%] w-[82%]" aria-hidden />
             )}
-            <Ring part="front" />
+            <Stethoscope part="front" />
           </div>
         </div>
       </div>
 
       <div className="relative z-10 -mt-[100vh]">
         {/* 0. Hero */}
-        <section data-step="0" className="mx-auto flex min-h-screen max-w-6xl items-start px-5 pt-[52vh] md:items-center md:pt-0">
-          <div className="max-w-xl">
-            <p className="font-display text-3xl text-teal md:text-4xl"><Hello /></p>
-            <h1 className="mt-3 font-display text-[2.6rem] font-semibold leading-[1.05] tracking-tight md:text-6xl">
-              Treatment in India. Someone with you every step.
-            </h1>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-navy/80">
-              We compare hospital quotes for you, then look after your whole stay: airport pickup, hotel, hospital and flight home. You can see every step, live.
+        <section data-step="0" className="relative mx-auto flex min-h-screen max-w-[1560px] items-start px-6 pt-[58vh] md:items-center md:px-14 md:pt-0">
+          <div className="max-w-[44rem] md:pb-24">
+            <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.16em] text-teal">
+              <span className="h-px w-10 bg-teal" /> Flying in from <Hello />
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <Link href="/register" className="lp-btn">Share your case</Link>
+            <h1 className="mt-5 text-[3.3rem] leading-[0.98] md:text-[6.4rem]">
+              Treatment in India. Someone with you <em>every step.</em>
+            </h1>
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-navy/80 md:text-xl">
+              We compare hospital quotes for you, then look after your whole stay: airport pickup, hotel, hospital and the flight home. You can see every step, live.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <Link href="/register" className="lp-btn lp-btn-lg">Share your case</Link>
               <a href="#journey" className="lp-link">See how it works</a>
             </div>
-            <p className="mt-14 flex items-center gap-3 text-sm text-navy/60">
-              <span className="lp-scrollcue" /> Scroll to see where our patients come from
-            </p>
+          </div>
+
+          {/* Price comparison across the foot of the hero */}
+          <div className="absolute bottom-8 left-6 hidden w-[56%] grid-cols-3 gap-8 border-t border-navy/20 pt-5 md:left-14 md:grid">
+            <HeroFact label="Knee replacement" a="US $30,000–50,000" b="India $5,000–10,000" />
+            <HeroFact label="Heart bypass" a="UK $25,000–40,000" b="India $6,000–12,000" />
+            <HeroFact label="First hospital replies" a="Within 48–72 hours" b="Quote from 2–3 hospitals" />
+            <p className="col-span-3 -mt-5 text-xs text-navy/50">Indicative price ranges, procedure only, before travel. Real prices come from the quotes your hospitals send.</p>
           </div>
         </section>
 
-        {/* 1..n. One country at a time */}
+        {/* One country at a time */}
         {STORIES.map((s, i) => (
-          <section key={s.id} data-step={i + 1} className="mx-auto flex min-h-[92vh] max-w-6xl items-start px-5 pt-[52vh] md:items-center md:pt-0">
-            <div className={`max-w-md border-l-2 border-sky pl-6 ${dim(i + 1)}`}>
-              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-teal">
-                {String(i + 1).padStart(2, "0")} · {s.country}
+          <section key={s.id} data-step={i + 1} className="mx-auto flex min-h-screen max-w-[1560px] items-start px-6 pt-[58vh] md:items-center md:px-14 md:pt-0">
+            <div className={`w-full max-w-[36rem] ${dim(i + 1)}`}>
+              <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.16em] text-teal">
+                <span className="h-px w-10 bg-teal" /> {String(i + 1).padStart(2, "0")} · {s.country}
               </p>
-              <h2 dir={s.rtl ? "rtl" : "ltr"} className="mt-2 text-left font-display text-6xl font-semibold tracking-tight md:text-7xl">{s.hello}</h2>
-              <p className="mt-1 text-sm text-navy/60">“Welcome” in {s.language}</p>
-              <p className="mt-6 text-lg leading-relaxed text-navy/85">{s.line}</p>
-              {s.patients && (
-                <p className="mt-6 text-navy/80">
-                  <CountUp to={s.patients} className="font-display text-4xl font-semibold text-navy" />
-                  <span className="mt-1 block text-sm">people travelled from {s.country} to India for treatment in 2025</span>
-                </p>
+              <h2 className="mt-4 text-[3.2rem] leading-[1] md:text-[5.4rem]">{s.headline}</h2>
+              <p className="mt-6 max-w-lg text-lg leading-relaxed text-navy/80 md:text-xl">{s.line}</p>
+              {s.compare && <CostBars c={s.compare} on={step === i + 1} />}
+              {s.stat && (
+                <div className="mt-9 border-t border-navy/20 pt-5">
+                  <p className="font-display text-6xl text-navy md:text-7xl">{s.stat.big}</p>
+                  <p className="mt-1 text-navy/70">{s.stat.caption}</p>
+                </div>
               )}
             </div>
           </section>
         ))}
 
         {/* Finale: landing in India */}
-        <section data-step={FINALE} className="mx-auto flex min-h-screen max-w-6xl items-start px-5 pt-[52vh] md:items-center md:pt-0">
-          <div className={`max-w-md border-l-2 border-sky pl-6 ${dim(FINALE)}`}>
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-teal">Then you land</p>
-            <h2 className="mt-2 font-display text-6xl font-semibold tracking-tight md:text-7xl">India.</h2>
-            <p className="mt-6 text-lg leading-relaxed text-navy/85">
-              Partner hospitals in Delhi, Gurugram, Mumbai and Pune. We match your case to the best fit, and from the moment you land, you are not on your own.
+        <section data-step={FINALE} className="mx-auto flex min-h-screen max-w-[1560px] items-start px-6 pt-[58vh] md:items-center md:px-14 md:pt-0">
+          <div className={`max-w-[36rem] ${dim(FINALE)}`}>
+            <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.16em] text-teal">
+              <span className="h-px w-10 bg-teal" /> Then you land
             </p>
-            <Link href="/register" className="lp-btn mt-8">Start your case</Link>
+            <h2 className="mt-4 text-[3.6rem] leading-[1] md:text-[6rem]">India. <em>We have you.</em></h2>
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-navy/80 md:text-xl">
+              Partner hospitals in Delhi, Gurugram, Mumbai and Pune. We match your case to the best fit, and from the moment you land you are not on your own.
+            </p>
+            <Link href="/register" className="lp-btn lp-btn-lg mt-9">Start your case</Link>
           </div>
         </section>
       </div>
@@ -210,20 +218,78 @@ export default function GlobeStage() {
   );
 }
 
-// The stethoscope tubing from the logo, wrapped around the globe: one half passes behind, one in front.
-function Ring({ part }: { part: "back" | "front" }) {
-  const d = part === "back" ? "M 3 50 A 47 17 0 0 1 97 50" : "M 97 50 A 47 17 0 0 1 3 50";
+function HeroFact({ label, a, b }: { label: string; a: string; b: string }) {
   return (
-    <svg viewBox="0 0 100 100" className={`pointer-events-none absolute inset-0 h-full w-full ${part === "back" ? "z-0" : "z-20"}`} aria-hidden>
-      <g transform="rotate(-24 50 50)">
-        <path d={d} fill="none" stroke="#4E8D9C" strokeWidth="2.2" strokeLinecap="round" />
-        <path d={d} fill="none" stroke="#bfe3d6" strokeWidth="0.5" strokeLinecap="round" transform="translate(0 -0.5)" opacity="0.9" />
-        {part === "front" && (
-          <g className="lp-chest">
-            <circle cx="50" cy="67" r="3.6" fill="#dfe7e6" stroke="#123458" strokeWidth="0.7" />
-            <circle cx="50" cy="67" r="1.1" fill="#123458" />
-          </g>
-        )}
+    <div>
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-navy/55">{label}</p>
+      <p className="mt-1 font-display text-xl text-navy/60 line-through decoration-navy/30 decoration-1">{a}</p>
+      <p className="font-display text-2xl text-teal">{b}</p>
+    </div>
+  );
+}
+
+const money = (n: number) => `$${n.toLocaleString("en-US")}`;
+
+// Two bars, no box: what it costs at home against what it costs in India.
+function CostBars({ c, on }: { c: Compare; on: boolean }) {
+  return (
+    <div className={`mt-9 space-y-5 border-t border-navy/20 pt-5 ${on ? "lp-bars-on" : ""}`}>
+      <p className="text-sm font-semibold uppercase tracking-[0.14em] text-navy/55">{c.procedure}, indicative</p>
+      <div>
+        <div className="flex items-baseline justify-between gap-4">
+          <span className="text-navy/70">{c.home}</span>
+          <span className="font-display text-2xl text-navy">{money(c.homeLow)}–{money(c.homeHigh)}</span>
+        </div>
+        <div className="mt-2 h-2.5 rounded-full bg-navy/10"><div className="lp-bar h-full rounded-full bg-navy" style={{ width: "100%" }} /></div>
+      </div>
+      <div>
+        <div className="flex items-baseline justify-between gap-4">
+          <span className="font-semibold text-teal">India</span>
+          <span className="font-display text-2xl text-teal">{money(c.indiaLow)}–{money(c.indiaHigh)}</span>
+        </div>
+        <div className="mt-2 h-2.5 rounded-full bg-navy/10"><div className="lp-bar h-full rounded-full bg-teal" style={{ width: `${(c.indiaHigh / c.homeHigh) * 100}%` }} /></div>
+      </div>
+      <p className="text-xs text-navy/50">Procedure cost only, before flights and hotel. Your quotes give exact figures.</p>
+    </div>
+  );
+}
+
+// A stethoscope drawn around the globe, like the logo: ear tips and metal tubes at the top, a Y,
+// rubber tubing looping round the globe (one run passes behind it), and the chest piece resting on it.
+function Stethoscope({ part }: { part: "back" | "front" }) {
+  const tube = { fill: "none", strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  if (part === "back") {
+    return (
+      <svg viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 z-0 h-full w-full" aria-hidden>
+        {/* the loop that runs behind the globe */}
+        <path d="M64 34 C 46 20, 12 28, 7 56" stroke="#4E8D9C" strokeWidth="2.4" {...tube} />
+        <path d="M64 34 C 46 20, 12 28, 7 56" stroke="#bfe3d6" strokeWidth="0.5" {...tube} transform="translate(0.3 -0.5)" opacity="0.8" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 z-20 h-full w-full" aria-hidden>
+      {/* metal binaural tubes and ear tips */}
+      <path d="M56 3 C 53 16, 58 28, 64 34" stroke="#aab7bd" strokeWidth="1.5" {...tube} />
+      <path d="M73 5 C 75 18, 70 28, 64 34" stroke="#aab7bd" strokeWidth="1.5" {...tube} />
+      <path d="M56 3 C 53 16, 58 28, 64 34" stroke="#e8eef0" strokeWidth="0.4" {...tube} transform="translate(-0.3 0)" />
+      <ellipse cx="55.6" cy="2.6" rx="2.1" ry="1.5" fill="#bcd7a8" stroke="#6f9a5a" strokeWidth="0.4" transform="rotate(-24 55.6 2.6)" />
+      <ellipse cx="73.4" cy="4.6" rx="2.1" ry="1.5" fill="#bcd7a8" stroke="#6f9a5a" strokeWidth="0.4" transform="rotate(20 73.4 4.6)" />
+      <circle cx="64" cy="34.5" r="1.7" fill="#4E8D9C" />
+
+      {/* rubber tubing round the right and bottom of the globe, ending at the chest piece */}
+      <path d="M64 34 C 84 38, 98 54, 91 69 C 85 82, 66 88, 52 83" stroke="#4E8D9C" strokeWidth="2.4" {...tube} />
+      <path d="M64 34 C 84 38, 98 54, 91 69 C 85 82, 66 88, 52 83" stroke="#bfe3d6" strokeWidth="0.5" {...tube} transform="translate(0.3 -0.5)" opacity="0.8" />
+      {/* the loop returning from behind the globe on the left */}
+      <path d="M7 56 C 5 76, 24 90, 46 84" stroke="#4E8D9C" strokeWidth="2.4" {...tube} />
+      <path d="M7 56 C 5 76, 24 90, 46 84" stroke="#bfe3d6" strokeWidth="0.5" {...tube} transform="translate(0.3 -0.5)" opacity="0.8" />
+
+      {/* chest piece */}
+      <g className="lp-chest">
+        <rect x="45.5" y="81.2" width="5.5" height="3.2" rx="1.4" fill="#aab7bd" />
+        <circle cx="49" cy="86.5" r="5" fill="#e3eaec" stroke="#123458" strokeWidth="0.8" />
+        <circle cx="49" cy="86.5" r="3.4" fill="none" stroke="#9aa9b0" strokeWidth="0.5" />
+        <circle cx="49" cy="86.5" r="1.2" fill="#123458" />
       </g>
     </svg>
   );

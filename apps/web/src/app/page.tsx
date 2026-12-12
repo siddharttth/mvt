@@ -10,12 +10,12 @@ import Reveal from "@/components/landing/Reveal";
 export default async function Home() {
   const user = await getUser();
   return (
-    <div className="bg-lime text-navy">
+    <div className="lp bg-lime text-navy">
       <header className="absolute inset-x-0 top-0 z-30">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
+        <div className="mx-auto flex max-w-[1560px] items-center justify-between px-6 py-6 md:px-14">
           <Link href="/" className="flex items-center gap-2.5">
             <Image src="/logo/logo-curavia-mark.png" alt="" width={44} height={44} className="h-11 w-auto" priority />
-            <span className="font-display text-2xl font-semibold tracking-tight">Curavia</span>
+            <span className="font-display text-3xl tracking-tight">Curavia</span>
           </Link>
           <nav className="flex items-center gap-6 text-sm font-semibold">
             <a href="#journey" className="hidden text-navy/70 hover:text-navy sm:block">How it works</a>
@@ -37,9 +37,9 @@ export default async function Home() {
       <Journey />
       <LiveBoard />
 
-      <section className="mx-auto max-w-4xl px-5 py-32 text-center">
+      <section className="mx-auto max-w-5xl px-6 py-36 text-center">
         <Reveal>
-          <h2 className="font-display text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl">Tell us your case. We take it from there.</h2>
+          <h2 className="text-6xl leading-[1] md:text-8xl">Tell us your case. <em>We take it from there.</em></h2>
           <p className="mx-auto mt-6 max-w-lg text-lg text-navy/75">It is free to share your case. A coordinator reads it within a day and tells you what happens next.</p>
           <Link href="/register" className="lp-btn lp-btn-lg mt-10">Share your case</Link>
         </Reveal>
