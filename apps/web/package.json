@@ -18,6 +18,7 @@
   "dependencies": {
     "@prisma/client": "^6.19.3",
     "bcryptjs": "^3.0.3",
+    "cobe": "^2.2.0",
     "jose": "^6.3.1",
     "next": "15.5.29",
     "prisma": "^6.19.3",
