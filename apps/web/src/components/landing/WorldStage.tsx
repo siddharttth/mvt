@@ -27,9 +27,9 @@ const LEVELS = [
   { dpr: 0.6, samples: 5000 },
 ];
 
-// Phones: the header is ~68px tall and the headline starts TEXT_GAP below the window; the ball sits in the middle of that band.
-const HEADER_H = 68; // the pinned phone header: 12 + 44 + 12
-const TEXT_GAP = 36;
+// Phones: the ball sits in the middle of the globe window, between the header's real bottom edge and the window's bottom edge.
+const HEADER_H = 68; // fallback for the pinned phone header (12 + 44 + 12); the real bottom is measured from the page
+let headerBottom = HEADER_H;
 
 // The phone's globe window takes this share of the screen height (keep in sync with h-[38svh] below).
 const WIN = 0.38;
@@ -61,7 +61,7 @@ const KEYS = ["lat", "lng", "spinW", "flat", "D", "cx", "cy", "zoom", "india", "
 // vh here is the height of the globe's stage: the whole screen on a laptop, the top window on a phone.
 function keyframe(key: string, act: number, vw: number, vh: number): S {
   const m = vw < 768;
-  const side = m ? { D: Math.max(120, Math.min(0.8 * vw, vh - HEADER_H - TEXT_GAP)), cx: 0.5 * vw, cy: (HEADER_H + vh + TEXT_GAP) / 2 } : { D: 0.74 * vh, cx: 0.73 * vw, cy: 0.5 * vh };
+  const side = m ? { D: Math.max(100, Math.min(0.8 * vw, vh - headerBottom - 28)), cx: 0.5 * vw, cy: (headerBottom + vh) / 2 } : { D: 0.74 * vh, cx: 0.73 * vw, cy: 0.5 * vh };
   const big = { D: (m ? 1.7 : 1.9) * vh, cx: 0.5 * vw, cy: 0.5 * vh };
   const base: S = { lat: 20, lng: 79, spinW: 0, flat: 0, ...side, zoom: 1.45, india: 0, alpha: 1, bgT: 0, deep: 0, overlay: 0, g: 0, ret: 0, fly: 0, pulse: 0, land: 0, win: 1, hdr: 1 };
   if (key === "hero") return { ...base, lat: 20, lng: 60, spinW: 1, pulse: 1 };
@@ -125,6 +125,8 @@ export default function WorldStage() {
     type Anchor = { y: number; cam: string; act: number };
     let anchors: Anchor[] = [];
     const measure = () => {
+      const hdr = document.querySelector(".lp-header");
+      if (hdr instanceof HTMLElement && window.innerWidth < 768) headerBottom = Math.max(40, hdr.offsetHeight); // fixed at top:0, so its height is its bottom edge
       anchors = Array.from(document.querySelectorAll<HTMLElement>("[data-cam]"))
         .map((el) => {
           const r = el.getBoundingClientRect();
