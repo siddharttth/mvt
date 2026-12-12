@@ -139,15 +139,13 @@ export default function GlobeStage() {
     <div id="top" className="relative">
       {/* The globe stays put while the text scrolls past it. */}
       <div className="pointer-events-none sticky top-0 z-0 h-screen overflow-hidden">
-        <div className="absolute left-1/2 top-[12vh] w-[94vw] -translate-x-1/2 md:left-auto md:right-[-1vw] md:top-[54%] md:w-[min(90vh,52vw)] md:-translate-x-0 md:-translate-y-1/2">
+        <div className="absolute left-1/2 top-[10vh] w-[88vw] -translate-x-1/2 md:left-auto md:right-[-3vw] md:top-1/2 md:w-[min(86vh,52vw)] md:-translate-x-0 md:-translate-y-1/2">
           <div className={`relative aspect-square ${step === FINALE ? "lp-heartbeat" : ""}`}>
-            <Stethoscope part="back" />
             {fallback ? (
               <Image src="/logo/logo-curavia-mark.png" alt="" fill sizes="60vw" className="object-contain" priority />
             ) : (
-              <canvas ref={canvasRef} className="absolute inset-[9%] h-[82%] w-[82%]" aria-hidden />
+              <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden />
             )}
-            <Stethoscope part="front" />
           </div>
         </div>
       </div>
@@ -251,46 +249,5 @@ function CostBars({ c, on }: { c: Compare; on: boolean }) {
       </div>
       <p className="text-xs text-navy/50">Procedure cost only, before flights and hotel. Your quotes give exact figures.</p>
     </div>
-  );
-}
-
-// A stethoscope drawn around the globe, like the logo: ear tips and metal tubes at the top, a Y,
-// rubber tubing looping round the globe (one run passes behind it), and the chest piece resting on it.
-function Stethoscope({ part }: { part: "back" | "front" }) {
-  const tube = { fill: "none", strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-  if (part === "back") {
-    return (
-      <svg viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 z-0 h-full w-full" aria-hidden>
-        {/* the loop that runs behind the globe */}
-        <path d="M64 34 C 46 20, 12 28, 7 56" stroke="#4E8D9C" strokeWidth="2.4" {...tube} />
-        <path d="M64 34 C 46 20, 12 28, 7 56" stroke="#bfe3d6" strokeWidth="0.5" {...tube} transform="translate(0.3 -0.5)" opacity="0.8" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 z-20 h-full w-full" aria-hidden>
-      {/* metal binaural tubes and ear tips */}
-      <path d="M56 3 C 53 16, 58 28, 64 34" stroke="#aab7bd" strokeWidth="1.5" {...tube} />
-      <path d="M73 5 C 75 18, 70 28, 64 34" stroke="#aab7bd" strokeWidth="1.5" {...tube} />
-      <path d="M56 3 C 53 16, 58 28, 64 34" stroke="#e8eef0" strokeWidth="0.4" {...tube} transform="translate(-0.3 0)" />
-      <ellipse cx="55.6" cy="2.6" rx="2.1" ry="1.5" fill="#bcd7a8" stroke="#6f9a5a" strokeWidth="0.4" transform="rotate(-24 55.6 2.6)" />
-      <ellipse cx="73.4" cy="4.6" rx="2.1" ry="1.5" fill="#bcd7a8" stroke="#6f9a5a" strokeWidth="0.4" transform="rotate(20 73.4 4.6)" />
-      <circle cx="64" cy="34.5" r="1.7" fill="#4E8D9C" />
-
-      {/* rubber tubing round the right and bottom of the globe, ending at the chest piece */}
-      <path d="M64 34 C 84 38, 98 54, 91 69 C 85 82, 66 88, 52 83" stroke="#4E8D9C" strokeWidth="2.4" {...tube} />
-      <path d="M64 34 C 84 38, 98 54, 91 69 C 85 82, 66 88, 52 83" stroke="#bfe3d6" strokeWidth="0.5" {...tube} transform="translate(0.3 -0.5)" opacity="0.8" />
-      {/* the loop returning from behind the globe on the left */}
-      <path d="M7 56 C 5 76, 24 90, 46 84" stroke="#4E8D9C" strokeWidth="2.4" {...tube} />
-      <path d="M7 56 C 5 76, 24 90, 46 84" stroke="#bfe3d6" strokeWidth="0.5" {...tube} transform="translate(0.3 -0.5)" opacity="0.8" />
-
-      {/* chest piece */}
-      <g className="lp-chest">
-        <rect x="45.5" y="81.2" width="5.5" height="3.2" rx="1.4" fill="#aab7bd" />
-        <circle cx="49" cy="86.5" r="5" fill="#e3eaec" stroke="#123458" strokeWidth="0.8" />
-        <circle cx="49" cy="86.5" r="3.4" fill="none" stroke="#9aa9b0" strokeWidth="0.5" />
-        <circle cx="49" cy="86.5" r="1.2" fill="#123458" />
-      </g>
-    </svg>
   );
 }
