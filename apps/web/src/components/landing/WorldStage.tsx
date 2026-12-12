@@ -11,13 +11,20 @@ import createGlobe from "cobe";
 import { useEffect, useRef } from "react";
 import { DELHI, HOSPITAL_CITIES, STORIES, type LatLng } from "./data";
 
-const LIME_RGB = [230, 238, 201];
 const NAVY_RGB = [18, 52, 88];
 const DEEP_RGB = [9, 36, 64];
 const LIME: [number, number, number] = [0.9, 0.933, 0.788];
 const SKY: [number, number, number] = [0.72, 0.9, 0.82];
 const ROUTE: [number, number, number] = [0.42, 0.74, 0.8]; // the routes in: calmer than the lime way home
 const HOMES = STORIES.map((s) => s.loc); // Toronto, New York, London
+
+// Render quality steps down by itself if the machine cannot keep up (see the frame monitor below).
+const LEVELS = [
+  { dpr: 1.25, samples: 14000 },
+  { dpr: 1, samples: 10000 },
+  { dpr: 0.75, samples: 7000 },
+  { dpr: 0.6, samples: 5000 },
+];
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 const ease = (t: number) => 1 - Math.pow(1 - t, 3);
@@ -64,22 +71,41 @@ function keyframe(key: string, act: number, vw: number, vh: number): S {
 }
 
 export default function WorldStage() {
-  const bgRef = useRef<HTMLDivElement>(null);
+  const navyRef = useRef<HTMLDivElement>(null);
+  const deepRef = useRef<HTMLDivElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const shadeRef = useRef<HTMLDivElement>(null);
+  const shadeNavyRef = useRef<HTMLDivElement>(null);
+  const shadeDeepRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current, wrap_ = wrapRef.current, bg = bgRef.current, shade = shadeRef.current;
-    if (!canvas || !wrap_ || !bg || !shade) return;
+    const canvas = canvasRef.current, wrap_ = wrapRef.current, navy = navyRef.current, deep = deepRef.current;
+    const shadeN = shadeNavyRef.current, shadeD = shadeDeepRef.current;
+    if (!canvas || !wrap_ || !navy || !deep || !shadeN || !shadeD) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    const deviceDpr = window.devicePixelRatio || 1;
+    let level = 0;
     let globe: ReturnType<typeof createGlobe> | null = null;
     let raf = 0, W = 0, H = 0;
-    let anchors: HTMLElement[] = [];
-    const collect = () => { anchors = Array.from(document.querySelectorAll<HTMLElement>("[data-cam]")); };
-    collect();
-    const retry = window.setTimeout(collect, 600);
+
+    // Section positions are measured once (and when the layout changes), never inside the animation frame,
+    // so scrolling does not force the browser to recalculate layout 60 times a second.
+    type Anchor = { y: number; cam: string; act: number };
+    let anchors: Anchor[] = [];
+    const measure = () => {
+      anchors = Array.from(document.querySelectorAll<HTMLElement>("[data-cam]"))
+        .map((el) => {
+          const r = el.getBoundingClientRect();
+          return { y: r.top + window.scrollY + r.height / 2, cam: el.dataset.cam!, act: Number(el.dataset.act ?? 0) };
+        })
+        .sort((p, q) => p.y - q.y);
+    };
+    measure();
+    const retry = window.setTimeout(measure, 700);
+    const lateRetry = window.setTimeout(measure, 2500); // after web fonts and images settle
+    const layoutObserver = new ResizeObserver(() => measure());
+    layoutObserver.observe(document.body);
+    window.addEventListener("resize", measure);
 
     // current (smoothed) state
     const cam: S & { phi: number; theta: number; spin: number } = {
@@ -93,8 +119,8 @@ export default function WorldStage() {
       if (!W || !H) return;
       try {
         globe = createGlobe(canvas, {
-          devicePixelRatio: dpr, width: W, height: H, phi: cam.phi, theta: cam.theta,
-          dark: 0.7, diffuse: 1.6, mapSamples: 16000, mapBrightness: 13, mapBaseBrightness: 0.05,
+          devicePixelRatio: Math.min(deviceDpr, LEVELS[level].dpr), width: W, height: H, phi: cam.phi, theta: cam.theta,
+          dark: 0.7, diffuse: 1.6, mapSamples: LEVELS[level].samples, mapBrightness: 13, mapBaseBrightness: 0.05,
           baseColor: [0.14, 0.4, 0.58], markerColor: LIME, glowColor: [0.55, 0.72, 0.62],
           arcColor: ROUTE, arcWidth: 0.5, arcHeight: 0.32, markerElevation: 0.01, scale: 1, markers: [], arcs: [],
         });
@@ -103,27 +129,39 @@ export default function WorldStage() {
     build();
 
     let last = performance.now();
+    let slowFor = 0, cooldown = 0, lastY = window.scrollY, lastScrollAt = 0;
+    const put = { navy: -1, deep: -1, sN: -1, sD: -1, wrap: -1, tf: "" };
+    const setOpacity = (el: HTMLElement, key: "navy" | "deep" | "sN" | "sD" | "wrap", v: number) => {
+      const r = Math.round(clamp01(v) * 500) / 500;
+      if (put[key] !== r) { put[key] = r; el.style.opacity = String(r); }
+    };
     const frame = (now: number) => {
       const vw = window.innerWidth, vh = window.innerHeight;
-      const dt = Math.min(0.1, (now - last) / 1000);
+      const rawDt = (now - last) / 1000;
+      const dt = Math.min(0.1, rawDt);
       last = now;
 
-      // ---- 1. which two keyframes are we between, and how far? (pure function of scroll)
-      const fy = window.scrollY + vh * 0.5;
-      let a: HTMLElement | null = null, b: HTMLElement | null = null, ya = 0, yb = 0;
-      for (const el of anchors) {
-        const r = el.getBoundingClientRect();
-        const y = r.top + window.scrollY + r.height / 2;
-        if (y <= fy) { a = el; ya = y; } else { b = el; yb = y; break; }
+      // frame monitor: if we are scrolling and frames stay slow, drop to a lighter render (once at a time)
+      const sy = window.scrollY;
+      if (sy !== lastY) { lastScrollAt = now; lastY = sy; }
+      if (now - lastScrollAt < 400 && !document.hidden) {
+        slowFor = rawDt > 0.028 ? slowFor + rawDt : Math.max(0, slowFor - rawDt * 2);
+        if (slowFor > 1.0 && now > cooldown && level < LEVELS.length - 1) {
+          level += 1; slowFor = 0; cooldown = now + 3000; build();
+        }
       }
-      const first = anchors[0];
-      const A = a ?? first ?? null, B = b ?? a ?? null;
+
+      // ---- 1. which two keyframes are we between, and how far? (pure function of scroll)
+      const fy = sy + vh * 0.5;
+      let ia = -1;
+      for (let i = 0; i < anchors.length; i++) { if (anchors[i].y <= fy) ia = i; else break; }
+      const A = anchors[Math.max(0, ia)], B = anchors[Math.min(anchors.length - 1, ia + 1)];
       let target: S;
       if (!A || !B) target = keyframe("hero", 0, vw, vh);
       else {
-        const sa = keyframe(A.dataset.cam!, Number(A.dataset.act ?? 0), vw, vh);
-        const sb = keyframe(B.dataset.cam!, Number(B.dataset.act ?? 0), vw, vh);
-        const raw = a && b ? clamp01((fy - ya) / Math.max(1, yb - ya)) : 0;
+        const sa = keyframe(A.cam, A.act, vw, vh);
+        const sb = keyframe(B.cam, B.act, vw, vh);
+        const raw = ia >= 0 && B !== A ? clamp01((fy - A.y) / Math.max(1, B.y - A.y)) : 0;
         const t = smoother(clamp01((raw - 0.14) / 0.72)); // dwell near each section, glide in between
         target = { ...sa };
         for (const k of KEYS) target[k] = sa[k] + (sb[k] - sa[k]) * t;
@@ -140,14 +178,14 @@ export default function WorldStage() {
       cam.theta = f[1] + (0.25 - f[1]) * cam.spinW;
 
       // ---- 3. draw
+      // Page colours are cross-fades between fixed layers (opacity only), so the browser never repaints them.
       const ocean = mix(NAVY_RGB, DEEP_RGB, cam.deep);
-      const bgc = mix(LIME_RGB, ocean, cam.bgT);
-      const css = `rgb(${bgc.map(Math.round).join(",")})`;
-      bg.style.background = css;
-      shade.style.background = vw < 768
-        ? `linear-gradient(180deg, transparent 0%, transparent 30%, ${css} 52%, ${css} 100%)`
-        : `linear-gradient(90deg, ${css} 0%, ${css} 22%, transparent 62%)`;
-      shade.style.opacity = String(cam.overlay);
+      setOpacity(navy, "navy", cam.bgT * (1 - cam.deep));
+      setOpacity(deep, "deep", cam.bgT * cam.deep);
+      setOpacity(shadeN, "sN", cam.overlay * (1 - cam.deep));
+      setOpacity(shadeD, "sD", cam.overlay * cam.deep);
+      setOpacity(wrap_, "wrap", cam.alpha);
+      if (cam.alpha < 0.012) { raf = requestAnimationFrame(frame); return; } // nothing visible: do no GL work
 
       const flat = clamp01(cam.flat);
       const globeScale = cam.D / H;
@@ -160,8 +198,8 @@ export default function WorldStage() {
       const inY = 0.087 * zoomNow * W + (((mob ? 0.3 : 0.5) - 0.61) * vh) / 0.72 + (mob ? 0.05 * W : 0);
       const ox = flat * ((0.2 * (1 - cam.india)) * W + inX * cam.india);
       const oy = flat * cam.india * inY;
-      wrap_.style.transform = `translate3d(calc(-50% + ${tx}px), calc(-50% + ${ty}px), 0)`;
-      wrap_.style.opacity = String(clamp01(cam.alpha));
+      const tf = `translate3d(calc(-50% + ${Math.round(tx * 10) / 10}px), calc(-50% + ${Math.round(ty * 10) / 10}px), 0)`;
+      if (tf !== put.tf) { put.tf = tf; wrap_.style.transform = tf; }
 
       const drawn = (v: number, i: number) => ease(clamp01(v - i));
       const pulse = reduce ? 0 : 0.5 + 0.5 * Math.sin(now * 0.004);
@@ -204,16 +242,23 @@ export default function WorldStage() {
 
     const ro = new ResizeObserver(() => { if (Math.abs(canvas.offsetWidth - W) > 2 || Math.abs(canvas.offsetHeight - H) > 2) build(); });
     ro.observe(canvas);
-    return () => { cancelAnimationFrame(raf); window.clearTimeout(retry); ro.disconnect(); globe?.destroy(); };
+    return () => {
+      cancelAnimationFrame(raf); window.clearTimeout(retry); window.clearTimeout(lateRetry);
+      window.removeEventListener("resize", measure); layoutObserver.disconnect(); ro.disconnect(); globe?.destroy();
+    };
   }, []);
 
+  const layer = "absolute inset-0 will-change-[opacity]";
   return (
-    <div ref={bgRef} aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden" style={{ background: "rgb(230,238,201)" }}>
+    <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden" style={{ background: "rgb(230,238,201)", contain: "strict" }}>
+      <div ref={navyRef} className={layer} style={{ background: "rgb(18,52,88)", opacity: 0 }} />
+      <div ref={deepRef} className={layer} style={{ background: "rgb(9,36,64)", opacity: 0 }} />
       {/* a 2:1 canvas that always covers the screen, so the unrolled map fills it */}
       <div ref={wrapRef} className="absolute left-1/2 top-1/2 will-change-transform" style={{ width: "max(100vw, 200vh)", aspectRatio: "2 / 1" }}>
         <canvas ref={canvasRef} className="h-full w-full" />
       </div>
-      <div ref={shadeRef} className="absolute inset-0" style={{ opacity: 0 }} />
+      <div ref={shadeNavyRef} className={`${layer} lp-shade`} style={{ ["--c" as string]: "rgb(18,52,88)", opacity: 0 }} />
+      <div ref={shadeDeepRef} className={`${layer} lp-shade`} style={{ ["--c" as string]: "rgb(9,36,64)", opacity: 0 }} />
     </div>
   );
 }

@@ -74,3 +74,6 @@ html { scroll-behavior: smooth; }
 .lp-bar { transform-origin: left; transform: scaleX(0); transition: transform 1.1s cubic-bezier(.22,1,.36,1) .5s; }
 .lp-bars-on .lp-bar { transform: scaleX(1); }
 @media (prefers-reduced-motion: reduce) { .lp-bar { transform: scaleX(1); transition: none; } }
+
+.lp-shade { background: linear-gradient(90deg, var(--c) 0%, var(--c) 22%, transparent 62%); }
+@media (max-width: 767px) { .lp-shade { background: linear-gradient(180deg, transparent 0%, transparent 30%, var(--c) 52%, var(--c) 100%); } }
