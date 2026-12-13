@@ -10,7 +10,7 @@ export const COUNTRY_NOTES: Record<string, { sections: Section[]; sources: Sourc
   },
   uk: {
     sections: [
-      { h: "NHS waiting times", p: ["NHS England's figures for September 2026 show about 7.4 million cases waiting to start treatment, with 65.8% waiting 18 weeks or less against a standard of 92%. Ask your GP about your own likely wait and about choosing a different NHS provider before deciding to travel."] },
+      { h: "NHS waiting times", kind: "text", p: ["NHS England's figures for September 2026 show about 7.4 million cases waiting to start treatment, with 65.8% waiting 18 weeks or less against a standard of 92%. Ask your GP about your own likely wait and about choosing a different NHS provider before deciding to travel."] },
       { h: "Follow-up back home", p: ["Tell your GP before you go. Agree who will handle wound checks, medicines and physiotherapy, and bring home a full discharge summary."] },
     ],
     sources: [{ label: "NHS England referral to treatment statistics, September 2026", url: "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/Sep26-RTT-SPN-publication-PDF-391K-ojyW5x.pdf" }],

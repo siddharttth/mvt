@@ -63,7 +63,7 @@ export default async function Home() {
 
       <footer className="relative z-10 border-t border-navy/15 px-5 py-8 text-center text-sm text-navy/60">
         <div className="mb-4"><SiteLinks /></div>
-        Curavia arranges and coordinates your stay. It does not provide medical care; your treatment is given by the hospital. Prototype build.
+        <p className="font-display text-2xl text-navy">Where care crosses borders</p>
       </footer>
     </div>
   );

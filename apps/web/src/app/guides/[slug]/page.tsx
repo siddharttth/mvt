@@ -20,5 +20,5 @@ export default async function GuidePage({ params }: Props) {
   const { slug } = await params;
   const page = GUIDES.find((p) => p.slug === slug);
   if (!page) notFound();
-  return <Article page={page} parent={{ name: "Guides", path: "/guides" }} related={[...GUIDES.filter((g) => g.slug !== slug).map((g) => ({ href: `/guides/${g.slug}`, label: g.name })), { href: "/treatments", label: "All treatments" }]} />;
+  return <Article page={page} parent={{ name: "Guides", path: "/guides" }} related={[...GUIDES.filter((g) => g.slug !== slug).map((g) => ({ slug: g.slug, href: `/guides/${g.slug}`, name: g.name })), { slug: "brand", href: "/treatments", name: "All treatments" }]} />;
 }
