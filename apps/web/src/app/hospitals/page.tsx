@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { HOSPITALS_ARE_REAL } from "@/lib/site";
 import { db } from "@/lib/db";
 import { Badge, Logo, Card } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
+export const metadata = { title: "Partner hospitals", alternates: { canonical: "/hospitals" }, robots: { index: HOSPITALS_ARE_REAL } };
 
 export default async function Hospitals() {
   const hospitals = await db.hospital.findMany({ orderBy: { name: "asc" } });

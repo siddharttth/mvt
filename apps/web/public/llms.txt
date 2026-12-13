@@ -1,0 +1,15 @@
+# Curavia
+
+> Curavia arranges and coordinates medical treatment in India for patients from abroad, mainly from the United States, the United Kingdom and Canada. It compares hospital quotes and runs the patient's stay. It does not provide medical care; treatment is given by the hospital.
+
+- Sharing a case and receiving hospital opinions is free; patients pay for treatment.
+- Hospital opinions usually arrive within 48 to 72 hours.
+- One coordinator supports the patient from airport arrival to the flight home.
+- Patients arrange their own flights and travel documents.
+
+## Pages
+- [Home](https://healwithcuravia.vercel.app/)
+- [Questions and answers](https://healwithcuravia.vercel.app/faq)
+- [For patients from the United States](https://healwithcuravia.vercel.app/treatment-in-india/usa)
+- [For patients from the United Kingdom](https://healwithcuravia.vercel.app/treatment-in-india/uk)
+- [For patients from Canada](https://healwithcuravia.vercel.app/treatment-in-india/canada)
