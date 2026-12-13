@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ContentPage from "@/components/seo/ContentPage";
 import JsonLd from "@/components/seo/JsonLd";
+import { Sections, Sources, breadcrumbs } from "@/components/seo/parts";
+import { COUNTRY_NOTES } from "@/lib/content/countries";
 import { JOURNEY, STORIES } from "@/components/landing/data";
-import { SITE_URL } from "@/lib/site";
 
 type Props = { params: Promise<{ country: string }> };
 
@@ -37,10 +38,7 @@ export default async function CountryPage({ params }: Props) {
 
   return (
     <ContentPage eyebrow={`From ${who.name}`} title={`Treatment in India for ${who.people} patients.`} intro={story.line}>
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Curavia", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: `For ${who.people} patients`, item: `${SITE_URL}/treatment-in-india/${country}` },
-      ] }} />
+      <JsonLd data={breadcrumbs([{ name: `For ${who.people} patients`, path: `/treatment-in-india/${country}` }])} />
 
       {c && (
         <section className="mt-12">
@@ -53,6 +51,8 @@ export default async function CountryPage({ params }: Props) {
         </section>
       )}
 
+      <Sections sections={COUNTRY_NOTES[country].sections} />
+
       <section className="mt-12">
         <h2 className="text-3xl md:text-4xl">From {who.name} to India and home again</h2>
         <ol className="mt-4 divide-y divide-navy/15 border-y border-navy/15">
@@ -64,6 +64,7 @@ export default async function CountryPage({ params }: Props) {
           ))}
         </ol>
       </section>
+      <Sources sources={COUNTRY_NOTES[country].sources} />
     </ContentPage>
   );
 }

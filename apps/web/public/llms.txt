@@ -7,7 +7,24 @@
 - One coordinator supports the patient from airport arrival to the flight home.
 - Patients arrange their own flights and travel documents.
 
-## Pages
+## Treatments
+- [Knee replacement](https://healwithcuravia.vercel.app/treatments/knee-replacement): What knee replacement in India costs for foreign patients, how long to stay, which reports to send, and when you can fly home.
+- [Hip replacement](https://healwithcuravia.vercel.app/treatments/hip-replacement): Indicative hip replacement cost in India, how long to stay, the reports hospitals need, and questions to ask before you travel.
+- [Spine surgery](https://healwithcuravia.vercel.app/treatments/spine-surgery): Disc, decompression and fusion surgery in India: the reports to send, how long to stay, and why a second opinion matters.
+- [Heart bypass surgery](https://healwithcuravia.vercel.app/treatments/heart-bypass): Indicative heart bypass (CABG) cost in India, the tests hospitals need, how long to stay, and safety before long flights.
+- [Heart valve surgery](https://healwithcuravia.vercel.app/treatments/heart-valve-replacement): Heart valve repair and replacement in India: indicative cost, mechanical or tissue valves, tests to send and how long to stay.
+- [Cancer treatment](https://healwithcuravia.vercel.app/treatments/cancer-treatment): Getting a cancer second opinion and treatment in India: what to send, how long it takes, and what to check before travelling.
+- [IVF and fertility treatment](https://healwithcuravia.vercel.app/treatments/ivf): IVF in India for international patients: indicative cost per cycle, the 2021 law, how long to stay and why surrogacy is not available.
+- [Weight loss surgery](https://healwithcuravia.vercel.app/treatments/weight-loss-surgery): Gastric sleeve and bypass surgery in India for international patients: eligibility, reports, stay, and follow-up you must arrange.
+- [Cataract surgery](https://healwithcuravia.vercel.app/treatments/cataract-surgery): Cataract surgery in India: what to expect, lens choices, how long to stay, and when travelling for it is not worth it.
+- [Kidney and liver transplant](https://healwithcuravia.vercel.app/treatments/organ-transplant): How organ transplant works in India for foreign patients: the donor must be a near relative, approvals, visas and time needed.
+
+## Guides
+- [India medical visa](https://healwithcuravia.vercel.app/guides/india-medical-visa): The India e-Medical Visa for US, UK and Canadian patients: validity, entries, attendants, documents and when to apply.
+- [Is surgery in India safe?](https://healwithcuravia.vercel.app/guides/is-surgery-in-india-safe): The real risks of having surgery abroad, how to check an Indian hospital's accreditation, and when you should not travel.
+- [What a treatment trip costs](https://healwithcuravia.vercel.app/guides/cost-of-treatment-in-india): Indicative prices for common operations in India, plus the flights, hotel, visa and follow-up costs people forget.
+
+## Other pages
 - [Home](https://healwithcuravia.vercel.app/)
 - [Questions and answers](https://healwithcuravia.vercel.app/faq)
 - [For patients from the United States](https://healwithcuravia.vercel.app/treatment-in-india/usa)

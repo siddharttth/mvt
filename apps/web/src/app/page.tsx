@@ -32,6 +32,7 @@ export default async function Home() {
           </Link>
           <nav className="flex items-center gap-6 text-sm font-semibold">
             <a href="#journey" className="hidden text-navy/70 hover:text-navy sm:block">How it works</a>
+            <Link href="/treatments" className="hidden text-navy/70 hover:text-navy sm:block">Treatments</Link>
             <Link href="/hospitals" className="hidden text-navy/70 hover:text-navy sm:block">Hospitals</Link>
             {user ? (
               <Link href={homeFor(user.role)} className="lp-btn lp-btn-sm">Open dashboard</Link>
