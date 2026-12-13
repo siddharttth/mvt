@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
@@ -114,7 +115,26 @@ export default function HospitalDirectory({ hospitals }: { hospitals: PublicHosp
               key={h.id}
               className="grid gap-6 border-t border-navy/15 py-10 md:grid-cols-12 md:gap-10 md:py-12"
             >
-              <div className="md:col-span-5">
+              <div className="md:col-span-5 flex gap-5 items-start">
+                <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-navy/15 bg-navy/5 md:h-32 md:w-32">
+                  <Image
+                    src={`https://images.unsplash.com/photo-${[
+                      "1586773860418-d37222d8fce3",
+                      "1519494026892-80bbd2d6fd0d",
+                      "1551190822-a9333d879b1f",
+                      "1538108149393-fbbd81895907",
+                      "1629907151729-8c1405573884",
+                      "1504439468083-6949281518a7",
+                      "1550831107-1553da8c8464",
+                      "1559757175-5700dde675bc",
+                    ][i % 8]}?w=256&q=80&auto=format&fit=crop`}
+                    alt={`${h.name} building`}
+                    fill
+                    sizes="(max-width: 768px) 96px, 128px"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="min-w-0">
                 <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold uppercase tracking-[0.16em] text-teal-deep">
                   <span className="font-display text-lg tabular-nums leading-none text-teal-deep/80">
                     {String(i + 1).padStart(2, "0")}
@@ -136,6 +156,7 @@ export default function HospitalDirectory({ hospitals }: { hospitals: PublicHosp
                     {h.beds} beds
                   </p>
                 )}
+                </div>
               </div>
 
               <div className="flex flex-col justify-between gap-6 md:col-span-7">
