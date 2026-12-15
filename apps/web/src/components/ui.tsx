@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { STAGES, stageIndex } from "@/lib/constants";
 
 export const btn =
@@ -59,7 +60,7 @@ export function Stepper({ stage }: { stage: string }) {
 export function Logo({ href = "/" }: { href?: string }) {
   return (
     <Link href={href} className="flex items-center gap-2">
-      <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand font-display text-lg text-white">C</span>
+      <Image src="/logo/logo-curavia-mark.png" alt="" width={512} height={447} style={{ width: "auto", height: 32 }} />
       <span className="font-display text-xl font-semibold">Curavia</span>
     </Link>
   );

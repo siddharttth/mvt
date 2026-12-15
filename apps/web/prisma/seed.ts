@@ -4,6 +4,13 @@ import { mkdir, writeFile } from "fs/promises";
 import path from "path";
 
 const db = new PrismaClient();
+
+// The seed deletes every row first. Never run it against a remote database by accident.
+const host = (() => { try { return new URL(process.env.DATABASE_URL ?? "").hostname; } catch { return ""; } })();
+if (!["localhost", "127.0.0.1", "::1", "db"].includes(host) && process.env.SEED_DEMO !== "1" && process.env.ALLOW_REMOTE_DB !== "1") {
+  console.error(`seed: refuse to wipe "${host}". Set ALLOW_REMOTE_DB=1 only if you mean it.`);
+  process.exit(1);
+}
 const hours = (h: number) => new Date(Date.now() + h * 36e5);
 
 const MINI_PDF = `%PDF-1.1
@@ -34,17 +41,17 @@ async function main() {
   const pw = await bcrypt.hash("curavia123", 10);
 
   const [meridian, lotus, sahyadri, harbor] = await Promise.all([
-    db.hospital.create({ data: { name: "Meridian Bone & Joint Institute", city: "Gurugram", state: "Haryana", beds: 320, accreditations: ["NABH", "JCI"], specialties: ["Orthopedics", "Neurology"], commissionPct: 15, description: "Tertiary orthopedic centre with a dedicated international patient floor and robotic joint replacement." } }),
-    db.hospital.create({ data: { name: "Lotus Heart & Cancer Centre", city: "New Delhi", state: "Delhi", beds: 450, accreditations: ["NABH"], specialties: ["Cardiology", "Oncology"], commissionPct: 12, description: "Multi-specialty hospital known for cardiac surgery and radiation oncology." } }),
-    db.hospital.create({ data: { name: "Sahyadri Specialty Hospital", city: "Pune", state: "Maharashtra", beds: 280, accreditations: ["NABH", "NABL"], specialties: ["Orthopedics", "Gastroenterology", "Oncology"], commissionPct: 18, description: "Mid-size specialty hospital with competitive pricing and short waiting times." } }),
-    db.hospital.create({ data: { name: "Harbor Fertility & Women's Care", city: "Mumbai", state: "Maharashtra", beds: 90, accreditations: ["NABH"], specialties: ["Fertility"], commissionPct: 20, description: "IVF and reproductive medicine centre with multilingual counsellors." } }),
+    db.hospital.create({ data: { name: "Meridian Bone & Joint Institute", city: "Gurugram", state: "Haryana", beds: 320, accreditations: ["NABH", "JCI"], specialties: ["Orthopedics", "Neurology"], commissionPct: 15, description: "Tertiary orthopedic centre with a dedicated international patient floor and robotic joint replacement.", photoUrl: "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&q=80&w=600" } }),
+    db.hospital.create({ data: { name: "Lotus Heart & Cancer Centre", city: "New Delhi", state: "Delhi", beds: 450, accreditations: ["NABH"], specialties: ["Cardiology", "Oncology"], commissionPct: 12, description: "Multi-specialty hospital known for cardiac surgery and radiation oncology.", photoUrl: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=600" } }),
+    db.hospital.create({ data: { name: "Sahyadri Specialty Hospital", city: "Pune", state: "Maharashtra", beds: 280, accreditations: ["NABH", "NABL"], specialties: ["Orthopedics", "Gastroenterology", "Oncology"], commissionPct: 18, description: "Mid-size specialty hospital with competitive pricing and short waiting times.", photoUrl: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&q=80&w=600" } }),
+    db.hospital.create({ data: { name: "Harbor Fertility & Women's Care", city: "Mumbai", state: "Maharashtra", beds: 90, accreditations: ["NABH"], specialties: ["Fertility"], commissionPct: 20, description: "IVF and reproductive medicine centre with multilingual counsellors.", photoUrl: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=600" } }),
   ]);
 
-  const coordinator = await db.user.create({ data: { email: "coordinator@curavia.test", name: "Neha Kapoor", role: "COORDINATOR", passwordHash: pw, phone: "+91 98100 00001" } });
+  const coordinator = await db.user.create({ data: { email: "coordinator@curavia.test", name: "Neha Kapoor", role: "COORDINATOR", passwordHash: pw, phone: "+919810000001" } });
   await db.user.create({ data: { email: "hospital@curavia.test", name: "Dr. Rohan Mehra (Meridian desk)", role: "HOSPITAL", passwordHash: pw, hospitalId: meridian.id } });
   await db.user.create({ data: { email: "hospital2@curavia.test", name: "Priya Nair (Sahyadri desk)", role: "HOSPITAL", passwordHash: pw, hospitalId: sahyadri.id } });
-  const patient = await db.user.create({ data: { email: "patient@curavia.test", name: "Amina Njoroge", role: "PATIENT", country: "Kenya", phone: "+254 700 000000", passwordHash: pw } });
-  const patient2 = await db.user.create({ data: { email: "patient2@curavia.test", name: "Jasur Karimov", role: "PATIENT", country: "Uzbekistan", passwordHash: pw } });
+  const patient = await db.user.create({ data: { email: "patient@curavia.test", name: "Amina Njoroge", role: "PATIENT", country: "Kenya", phone: "+254700000000", passwordHash: pw } });
+  const patient2 = await db.user.create({ data: { email: "patient2@curavia.test", name: "Jasur Karimov", role: "PATIENT", country: "Uzbekistan", phone: "+998901234567", passwordHash: pw } });
 
   const vendors = await Promise.all([
     db.vendor.create({ data: { type: "DRIVER", name: "Ravi Kumar", phone: "+91 98111 22334", notes: "Hindi, English · SUV" } }),

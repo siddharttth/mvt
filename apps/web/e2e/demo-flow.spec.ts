@@ -1,9 +1,10 @@
 import { test, expect } from "@playwright/test";
-import { login, logout, pdf, PASSWORD } from "./helpers";
+import { login, logout, pdf, converse, PASSWORD } from "./helpers";
 
 // One unique case per run so the test never depends on leftover state.
 const stamp = Date.now();
 const email = `e2e-${stamp}@example.test`;
+const phone = `712${String(stamp).slice(-6)}`; // a valid Kenyan mobile, unique per run
 const condition = `Left hip replacement ${stamp}`;
 const taskTitle = `Airport pickup at T3 ${stamp}`;
 const chatMsg = `Welcome to India, see you at arrivals ${stamp}`;
@@ -18,11 +19,8 @@ async function openCaseAsCoordinator(page: import("@playwright/test").Page) {
 test.describe.serial("Curavia full demo flow", () => {
   test("1. patient registers and submits a case with a report", async ({ page }) => {
     await page.goto("/register");
-    await page.getByLabel("Your name").fill("E2E Patient");
-    await page.getByLabel("Email").fill(email);
-    await page.getByLabel("Country").selectOption("Kenya");
-    await page.getByLabel("Password").fill(PASSWORD);
-    await page.getByRole("button", { name: "Create account" }).click();
+    await converse(page, { name: "E2E Patient", iso: "KE", phone, email, password: PASSWORD });
+    await page.getByRole("button", { name: "Create my account" }).click();
     await expect(page).toHaveURL("/app");
 
     await page.getByRole("link", { name: "Start your first case" }).click();

@@ -2,7 +2,8 @@ import { mkdir, writeFile, readFile } from "fs/promises";
 import path from "path";
 import { randomUUID } from "crypto";
 
-const root = () => path.resolve(process.cwd(), process.env.UPLOAD_DIR ?? "./uploads");
+// On Vercel only /tmp is writable (and it is wiped between runs), so demo uploads there are temporary.
+const root = () => path.resolve(process.cwd(), process.env.UPLOAD_DIR ?? (process.env.VERCEL ? "/tmp/curavia-uploads" : "./uploads"));
 export const MAX_FILE = 25 * 1024 * 1024;
 const ALLOWED = ["application/pdf", "image/jpeg", "image/png", "application/zip", "application/x-zip-compressed"];
 
