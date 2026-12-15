@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "sahyadrihospital.com" },
       { protocol: "https", hostname: "fortishealthcare.com" },
       { protocol: "https", hostname: "apollofertility.com" },
+      { protocol: "https", hostname: "images.apollofertility.com" },
     ],
   },
 };
