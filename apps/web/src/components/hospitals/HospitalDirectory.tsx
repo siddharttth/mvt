@@ -145,20 +145,23 @@ export default function HospitalDirectory({ hospitals }: { hospitals: PublicHosp
               className="grid gap-6 border-t border-navy/15 py-10 md:grid-cols-12 md:gap-10 md:py-12"
             >
               <div className="md:col-span-5 flex gap-5 items-start">
-                <Image
-                  src={h.photoUrl}
-                  alt={h.name}
-                  width={200}
-                  height={200}
-                  className="rounded-2xl border border-navy/15 bg-navy/5 md:h-32 md:w-32"
-                  fill
-                  priority
-                />
+                {h.photoUrl ? (
+                  <Image
+                    src={h.photoUrl}
+                    alt={h.name}
+                    width={200}
+                    height={200}
+                    className="rounded-2xl border border-navy/15 bg-navy/5 md:h-32 md:w-32"
+                    style={{ width: "auto", height: "auto" }}
+                    priority
+                  />
+                ) : (
+                  <div className="rounded-2xl border border-navy/15 bg-navy/5 md:h-32 md:w-32 flex items-center justify-center font-display text-4xl text-navy/30">
+                    {h.name[0]}
+                  </div>
+                )}
                 <div className="min-w-0">
                 <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold uppercase tracking-[0.16em] text-teal-deep">
-                  <span className="font-display text-lg tabular-nums leading-none text-teal-deep/80">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
                   <span className="h-px w-6 bg-teal/60" aria-hidden />
                   <span>{h.city}, {h.state}</span>
                   {h.accreditations.length > 0 && (
@@ -205,7 +208,6 @@ export default function HospitalDirectory({ hospitals }: { hospitals: PublicHosp
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-4 border-t border-navy/10 pt-4">
-                  <span className="text-sm text-navy/60">Typical opinion &amp; quote within 48–72 hours</span>
                   <Link href="/register" className="lp-link text-sm md:text-base">
                     Request a quote via coordinator
                   </Link>

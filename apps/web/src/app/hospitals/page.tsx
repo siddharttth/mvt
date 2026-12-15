@@ -90,7 +90,7 @@ export default async function Hospitals() {
           You never have to cold-email hospitals or guess who is reputable. Share your reports once and a coordinator matches your case to two or three accredited centres for opinions and transparent quotes.
         </p>
 
-        <div className="mt-10 grid grid-cols-2 gap-6 border-t border-navy/20 pt-6 md:grid-cols-3 md:gap-10">
+        <div className="mt-10 grid grid-cols-2 gap-6 border-t border-navy/20 pt-6 md:grid-cols-2 md:gap-10">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-navy/55">Partner centres</p>
             <p className="mt-1 font-display text-4xl text-navy lg:text-5xl tabular-nums">{hospitals.length}</p>
@@ -102,11 +102,6 @@ export default async function Hospitals() {
               {accreditations.length > 0 ? accreditations.join(" · ") : "NABH"}
             </p>
             <p className="mt-1 text-sm text-navy/70">Hospital quality &amp; lab standards</p>
-          </div>
-          <div className="col-span-2 md:col-span-1">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-navy/55">First opinions</p>
-            <p className="mt-1 font-display text-4xl text-navy lg:text-5xl">48–72 h</p>
-            <p className="mt-1 text-sm text-navy/70">Quotes from 2–3 matched hospitals</p>
           </div>
         </div>
       </section>
