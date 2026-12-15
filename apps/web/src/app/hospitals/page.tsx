@@ -16,17 +16,14 @@ export const metadata = {
 
 const MATCHING_PRINCIPLES = [
   {
-    num: "01",
     title: "Matched by procedure, not by who bids highest",
     detail: "Your coordinator sends your reports only to two or three hospitals whose surgical teams handle your exact condition every week.",
   },
   {
-    num: "02",
     title: "Every quote uses the same clear breakdown",
     detail: "Doctor opinion, procedure approach, expected hospital days, inclusions and exclusions sit side by side before you commit.",
   },
   {
-    num: "03",
     title: "One coordinator stays with you in India",
     detail: "From your pre-flight video consult to airport pickup, hotel nearby, hospital admission and your flight home.",
   },
@@ -129,10 +126,9 @@ export default async function Hospitals() {
           <ul className="md:col-span-3">
             {MATCHING_PRINCIPLES.map((item) => (
               <li
-                key={item.num}
-                className="grid grid-cols-[3rem_1fr] items-baseline gap-x-4 border-b border-lime/15 py-6 first:border-t"
+                key={item.title}
+                className="border-b border-lime/15 py-6 first:border-t"
               >
-                <span className="font-display text-2xl tabular-nums text-sky">{item.num}</span>
                 <div>
                   <h3 className="text-2xl leading-snug text-lime md:text-3xl">{item.title}</h3>
                   <p className="mt-2 max-w-xl text-base leading-relaxed text-lime/80">{item.detail}</p>
@@ -141,22 +137,21 @@ export default async function Hospitals() {
             ))}
           </ul>
         </div>
-      </section>
 
-      {/* Closing CTA */}
-      <section className="mx-auto max-w-5xl px-6 py-28 text-center md:py-36">
-        <Reveal>
-          <h2 className="text-5xl leading-[1] md:text-7xl">
-            Not sure which hospital fits? <em>Let us match you.</em>
-          </h2>
-          <p className="mx-auto mt-6 max-w-lg text-lg text-navy/75">
-            It is free to share your case. A coordinator reads your reports within a day and tells you what happens next.
-          </p>
-          <div className="mt-10 flex flex-col items-center justify-center gap-5 sm:flex-row sm:gap-8">
-            <Link href="/register" className="lp-btn lp-btn-lg">Share your case</Link>
-            <Link href="/login" className="lp-link text-base">Sign in to your case</Link>
+        <div className="border-t border-lime/15 bg-navy/50">
+          <div className="mx-auto max-w-[1560px] px-6 py-12 text-center md:px-14 md:py-16">
+            <h3 className="text-3xl text-lime md:text-4xl">
+              Not sure which hospital fits? <em className="!text-lime">Let us match you.</em>
+            </h3>
+            <p className="mx-auto mt-3 max-w-lg text-base text-lime/80">
+              It is free to share your case. A coordinator reads your reports within a day and tells you what happens next.
+            </p>
+            <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
+              <Link href="/register" className="lp-btn lp-btn-lg !bg-lime !text-navy hover:!bg-lime/90">Share your case</Link>
+              <Link href="/login" className="text-base text-lime hover:underline">Sign in to your case</Link>
+            </div>
           </div>
-        </Reveal>
+        </div>
       </section>
 
       <footer className="border-t border-navy/15 px-5 py-8 text-center text-sm text-navy/60">

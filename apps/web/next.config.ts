@@ -5,9 +5,13 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   images: {
     remotePatterns: [
+      { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "medanta.org" },
+      { protocol: "https", hostname: "images.medanta.org" },
       { protocol: "https", hostname: "sahyadrihospital.com" },
+      { protocol: "https", hostname: "images.sahyadrihospital.org" },
       { protocol: "https", hostname: "fortishealthcare.com" },
+      { protocol: "https", hostname: "images.fortishealthcare.org" },
       { protocol: "https", hostname: "apollofertility.com" },
       { protocol: "https", hostname: "images.apollofertility.com" },
     ],
