@@ -1,14 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getUser, homeFor } from "@/lib/auth";
+import { HOSPITALS_ARE_REAL } from "@/lib/site";
 import { db } from "@/lib/db";
 import HospitalDirectory from "@/components/hospitals/HospitalDirectory";
 import Reveal from "@/components/landing/Reveal";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
-  title: "Partner hospitals · Curavia",
+  title: "Partner hospitals",
   description: "Accredited partner hospitals in India matched to your case by a dedicated coordinator.",
+  alternates: { canonical: "/hospitals" },
+  robots: { index: HOSPITALS_ARE_REAL },
 };
 
 const MATCHING_PRINCIPLES = [

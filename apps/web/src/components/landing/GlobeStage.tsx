@@ -29,18 +29,18 @@ export default function GlobeStage() {
     <div id="top" className="relative z-10">
       <div className="relative z-10">
         {/* 0. Hero */}
-        <section data-step="0" data-cam="hero" className="relative mx-auto flex min-h-[80svh] max-w-[1560px] items-start px-6 pt-[calc(38svh+2.25rem)] md:min-h-screen md:items-center md:px-14 md:pt-0">
-          <div className="max-w-[44rem] md:pb-24">
+        <section data-step="0" data-cam="hero" className="relative mx-auto flex min-h-[80svh] max-w-[1560px] items-start px-6 pt-[calc(38svh+2.25rem)] md:min-h-svh md:flex-col md:items-stretch md:px-14 md:pt-0 lp-hero">
+          <div className="lp-hero-copy max-w-[44rem]">
             <p className="flex flex-wrap items-center gap-x-3 text-sm font-semibold uppercase tracking-[0.16em] text-teal-deep">
               <span className="hidden h-px w-10 shrink-0 bg-teal md:block" /> <span className="whitespace-nowrap">Flying in from</span> <Hello />
             </p>
-            <h1 className="mt-5 text-[3.3rem] leading-[0.98] md:text-[6.4rem]">
+            <h1 className="lp-hero-title mt-5 text-[3.3rem] leading-[0.98]">
               Treatment in India. Someone with you <em>every step.</em>
             </h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-navy/80 md:text-xl">
+            <p className="lp-hero-lead mt-7 max-w-xl text-lg leading-relaxed text-navy/80 md:text-xl">
               We compare hospital quotes for you, then look after your whole stay: airport pickup, hotel, hospital and the flight home. You can see every step, live.
             </p>
-            <div className="mt-9 flex flex-col items-center gap-5 md:flex-row md:gap-x-8">
+            <div className="lp-hero-cta mt-9 flex flex-col items-center gap-5 md:flex-row md:gap-x-8">
               <Link href="/register" className="lp-btn lp-btn-lg w-full md:w-auto">Share your case</Link>
               <a href="#journey" className="lp-link">See how it works</a>
             </div>
@@ -54,11 +54,11 @@ export default function GlobeStage() {
           </div>
 
           {/* Price comparison across the foot of the hero */}
-          <div className="absolute bottom-8 left-6 hidden w-[56%] grid-cols-3 gap-8 border-t border-navy/20 pt-5 md:left-14 md:grid">
+          <div className="lp-hero-facts hidden w-[56%] grid-cols-3 gap-8 border-t border-navy/20 pt-5 md:grid">
             <HeroFact label="Knee replacement" a="US $30,000–50,000" b="India $5,000–10,000" />
             <HeroFact label="Heart bypass" a="UK $25,000–40,000" b="India $6,000–12,000" />
             <HeroFact label="First hospital replies" a="Within 48–72 hours" b="Quote from 2–3 hospitals" />
-            <p className="col-span-3 -mt-5 text-xs text-navy/50">Indicative price ranges, procedure only, before travel. Real prices come from the quotes your hospitals send.</p>
+            <p className="lp-hero-note col-span-3 -mt-5 text-xs text-navy/50">Indicative price ranges, procedure only, before travel. Real prices come from the quotes your hospitals send.</p>
           </div>
         </section>
 
