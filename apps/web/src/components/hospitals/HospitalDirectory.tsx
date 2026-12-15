@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
@@ -12,7 +13,22 @@ export type PublicHospital = {
   accreditations: string[];
   specialties: string[];
   beds: number | null;
+  photoUrl: string;
 };
+
+// Patients search by treatment ("knee", "heart bypass", "ivf"); hospitals list
+// clinical specialties ("Orthopedics", "Cardiology", "Fertility"). Bridge the two vocabularies
+// so a treatment word also matches hospitals in the corresponding specialty.
+const TREATMENT_SPECIALTIES: { terms: string[]; specialties: string[] }[] = [
+  { terms: ["knee", "hip", "joint", "bone", "arthrit", "fracture", "orthop"], specialties: ["Orthopedics", "Orthopaedics"] },
+  { terms: ["spine", "back", "disc", "sciatica"], specialties: ["Orthopedics", "Orthopaedics", "Neurology"] },
+  { terms: ["heart", "bypass", "cabg", "valve", "cardiac", "stent", "angioplasty", "coronary"], specialties: ["Cardiology", "Cardiothoracic Surgery"] },
+  { terms: ["cancer", "tumor", "tumour", "chemotherapy", "radiotherapy", "oncolog"], specialties: ["Oncology"] },
+  { terms: ["ivf", "fertil", "infertility", "baby", "reproductive"], specialties: ["Fertility"] },
+  { terms: ["weight loss", "bariatric", "gastric", "sleeve", "obes", "stomach"], specialties: ["Gastroenterology", "General Surgery", "Bariatric Surgery"] },
+  { terms: ["cataract", "eye", "vision", "lasik"], specialties: ["Ophthalmology"] },
+  { terms: ["kidney", "renal", "liver", "transplant", "dialysis"], specialties: ["Nephrology", "Hepatology", "Transplant"] },
+];
 
 export default function HospitalDirectory({ hospitals }: { hospitals: PublicHospital[] }) {
   const [query, setQuery] = useState("");
@@ -23,6 +39,19 @@ export default function HospitalDirectory({ hospitals }: { hospitals: PublicHosp
     for (const h of hospitals) for (const s of h.specialties) set.add(s);
     return ["All", ...Array.from(set).sort((a, b) => a.localeCompare(b))];
   }, [hospitals]);
+
+  // Specialties implied by the treatments named in the search, e.g. "knee" -> Orthopedics.
+  const matchedSpecialties = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const set = new Set<string>();
+    if (!q) return set;
+    for (const { terms, specialties } of TREATMENT_SPECIALTIES) {
+      if (terms.some((t) => q.includes(t))) {
+        for (const s of specialties) set.add(s.toLowerCase());
+      }
+    }
+    return set;
+  }, [query]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -35,10 +64,11 @@ export default function HospitalDirectory({ hospitals }: { hospitals: PublicHosp
         h.state.toLowerCase().includes(q) ||
         h.description.toLowerCase().includes(q) ||
         h.specialties.some((s) => s.toLowerCase().includes(q)) ||
-        h.accreditations.some((a) => a.toLowerCase().includes(q))
+        h.accreditations.some((a) => a.toLowerCase().includes(q)) ||
+        h.specialties.some((s) => matchedSpecialties.has(s.toLowerCase()))
       );
     });
-  }, [hospitals, query, specialty]);
+  }, [hospitals, query, specialty, matchedSpecialties]);
 
   const hasFilter = query.trim().length > 0 || specialty !== "All";
 
@@ -47,13 +77,13 @@ export default function HospitalDirectory({ hospitals }: { hospitals: PublicHosp
       {/* Editorial filter bar: underline search + specialty filters, no heavy boxes */}
       <div className="grid gap-6 border-t border-navy/20 pt-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-12">
         <div>
-          <label htmlFor="hospital-search" className="lp-label">Search hospitals, cities or specialties</label>
+          <label htmlFor="hospital-search" className="lp-label">Search hospitals, cities, specialties or treatments</label>
           <input
             id="hospital-search"
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Hospital, city or specialty…"
+            placeholder="Hospital, treatment or city…"
             className="lp-input mt-1 !text-lg md:!text-xl"
           />
         </div>
@@ -115,14 +145,15 @@ export default function HospitalDirectory({ hospitals }: { hospitals: PublicHosp
               className="grid gap-6 border-t border-navy/15 py-10 md:grid-cols-12 md:gap-10 md:py-12"
             >
               <div className="md:col-span-5 flex gap-5 items-start">
-                <div
-                  aria-hidden
-                  className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl border border-navy/15 bg-navy/5 md:h-32 md:w-32"
-                >
-                  <span className="font-display text-4xl text-teal-deep md:text-5xl">
-                    {h.name.trim().charAt(0).toUpperCase()}
-                  </span>
-                </div>
+                <Image
+                  src={h.photoUrl}
+                  alt={h.name}
+                  width={200}
+                  height={200}
+                  className="rounded-2xl border border-navy/15 bg-navy/5 md:h-32 md:w-32"
+                  fill
+                  priority
+                />
                 <div className="min-w-0">
                 <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold uppercase tracking-[0.16em] text-teal-deep">
                   <span className="font-display text-lg tabular-nums leading-none text-teal-deep/80">

@@ -45,6 +45,7 @@ export default async function Hospitals() {
         accreditations: true,
         specialties: true,
         beds: true,
+        photoUrl: true,
       },
     }),
     getUser(),

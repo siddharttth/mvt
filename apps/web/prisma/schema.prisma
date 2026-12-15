@@ -101,6 +101,7 @@ model Hospital {
   beds           Int?
   intlDeskEmail  String?
   commissionPct  Int      @default(15)
+  photoUrl       String   @default("")
   createdAt      DateTime @default(now())
 
   users    User[]
