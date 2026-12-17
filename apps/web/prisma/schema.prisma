@@ -257,3 +257,13 @@ model Review {
   body      String
   createdAt DateTime @default(now())
 }
+
+model Doctor {
+  id          String   @id @default(cuid())
+  name        String
+  designation String
+  specialty   String
+  expertise   String[]
+  hospital    Hospital? @relation(fields: [hospitalId], references: [id])
+  hospitalId  String?
+}
