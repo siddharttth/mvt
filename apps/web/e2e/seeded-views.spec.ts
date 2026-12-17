@@ -5,7 +5,7 @@ test("public pages render", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /Treatment in India/ })).toBeVisible();
   await page.goto("/hospitals");
-  await expect(page.getByText("Meridian Bone & Joint Institute")).toBeVisible();
+  await expect(page.getByText("Medanta Bone and Joint Institute")).toBeVisible();
 });
 
 test("seeded patient sees quotes, booking and a live trip timeline", async ({ page }) => {

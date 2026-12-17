@@ -38,14 +38,14 @@ test.describe.serial("Curavia full demo flow", () => {
   test("2. coordinator takes the case and sends it to two hospitals", async ({ page }) => {
     await openCaseAsCoordinator(page);
     await page.getByRole("button", { name: "Take this case" }).click();
-    await page.getByLabel("Meridian Bone & Joint Institute").check();
+    await page.getByLabel("Medanta Bone and Joint Institute").check();
     await page.getByLabel("Sahyadri Specialty Hospital").check();
     await page.locator("form", { hasText: "Send case to hospitals" }).getByRole("button", { name: "Send" }).click();
     await expect(page.getByText("Waiting · sent")).toHaveCount(2);
   });
 
   for (const [email, hospital, doctor, min, max] of [
-    ["hospital@curavia.test", "Meridian", "Dr. Rohan Mehra", "6200", "7400"],
+    ["hospital@curavia.test", "Medanta", "Dr. Rohan Mehra", "6200", "7400"],
     ["hospital2@curavia.test", "Sahyadri", "Dr. Anil Joshi", "4800", "5600"],
   ]) {
     test(`3. ${hospital} desk replies with a quote`, async ({ page }) => {
