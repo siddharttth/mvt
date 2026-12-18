@@ -33,16 +33,8 @@ export default async function Hospitals() {
   const [hospitals, user] = await Promise.all([
     db.hospital.findMany({
       orderBy: { name: "asc" },
-      select: {
-        id: true,
-        name: true,
-        city: true,
-        state: true,
-        description: true,
-        accreditations: true,
-        specialties: true,
-        beds: true,
-        photoUrl: true,
+      include: {
+        doctors: { orderBy: { name: "asc" } },
       },
     }),
     getUser(),

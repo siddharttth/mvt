@@ -14,6 +14,7 @@ export type PublicHospital = {
   specialties: string[];
   beds: number | null;
   photoUrl: string;
+  doctors: { id: string; name: string; designation: string; specialty: string; expertise: string[] }[];
 };
 
 // Patients search by treatment ("knee", "heart bypass", "ivf"); hospitals list
@@ -70,11 +71,11 @@ export default function HospitalDirectory({ hospitals }: { hospitals: PublicHosp
     });
   }, [hospitals, query, specialty, matchedSpecialties]);
 
-  const hasFilter = query.trim().length > 0 || specialty !== "All";
+  const hasFilter = query.trim().length > 0;
 
   return (
     <div>
-      {/* Editorial filter bar: underline search + specialty filters, no heavy boxes */}
+      {/* Editorial filter bar: underline search, no specialty pills */}
       <div className="grid gap-6 border-t border-navy/20 pt-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-12">
         <div>
           <label htmlFor="hospital-search" className="lp-label">Search hospitals, cities, specialties or treatments</label>
@@ -100,28 +101,6 @@ export default function HospitalDirectory({ hospitals }: { hospitals: PublicHosp
             </button>
           )}
         </p>
-      </div>
-
-      {/* Specialty filter strip */}
-      <div className="mt-6 flex flex-wrap items-center gap-2.5" role="group" aria-label="Filter by specialty">
-        {specialties.map((s) => {
-          const active = specialty === s;
-          return (
-            <button
-              key={s}
-              type="button"
-              onClick={() => setSpecialty(s)}
-              aria-pressed={active}
-              className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${
-                active
-                  ? "bg-teal text-white"
-                  : "border border-navy/20 text-navy/75 hover:border-navy/45 hover:text-navy"
-              }`}
-            >
-              {s === "All" ? "All specialties" : s}
-            </button>
-          );
-        })}
       </div>
 
       {/* Editorial list */}
@@ -210,6 +189,12 @@ export default function HospitalDirectory({ hospitals }: { hospitals: PublicHosp
                 <div className="flex flex-wrap items-center justify-between gap-4 border-t border-navy/10 pt-4">
                   <Link href="/register" className="lp-link text-sm md:text-base">
                     Request a quote via coordinator
+                  </Link>
+                  <Link
+                    href={`/hospitals/${h.id}/doctors`}
+                    className="lp-link text-sm md:text-base text-teal-deep hover:underline"
+                  >
+                    Explore doctors
                   </Link>
                 </div>
               </div>

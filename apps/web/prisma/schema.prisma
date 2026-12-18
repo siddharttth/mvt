@@ -106,6 +106,7 @@ model Hospital {
 
   users    User[]
   requests CaseRequest[]
+  doctors  Doctor[]
 }
 
 model Case {
@@ -264,6 +265,7 @@ model Doctor {
   designation String
   specialty   String
   expertise   String[]
+  photoUrl    String   @default("")
   hospital    Hospital? @relation(fields: [hospitalId], references: [id])
   hospitalId  String?
 }
