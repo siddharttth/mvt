@@ -161,11 +161,11 @@ export default function HospitalDirectory({ hospitals }: { hospitals: PublicHosp
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between gap-6 md:col-span-7">
+              <div className="flex flex-col justify-between md:col-span-7">
                 <div>
                   <p className="max-w-2xl text-lg leading-relaxed text-navy/85">{h.description}</p>
 
-                  <div className="mt-5 flex flex-wrap gap-2">
+                  <div className="mt-3 flex flex-wrap gap-2">
                     {h.specialties.map((s) => {
                       const active = specialty === s;
                       return (
@@ -186,7 +186,7 @@ export default function HospitalDirectory({ hospitals }: { hospitals: PublicHosp
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-navy/10 pt-4">
+                <div className="mt-6 flex flex-wrap items-center gap-8 pt-4">
                   <Link href="/register" className="lp-link text-sm md:text-base">
                     Request a quote via coordinator
                   </Link>
