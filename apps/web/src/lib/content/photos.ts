@@ -66,8 +66,11 @@ export const DOCTOR_PHOTOS: DoctorPhoto[] = [
 ];
 
 // Photos of the hospitals themselves, from each hospital's own site. Same rule: the credit must stay visible.
-export const HOSPITAL_PHOTOS: { hospital: string; file: string; from: string; source: string }[] = [
+export type HospitalPhoto = { hospital: string; file: string; source: string } & ({ from: string } | { author: string; licence: string; licenceUrl: string; shows?: string });
+export const HOSPITAL_PHOTOS: HospitalPhoto[] = [
   { hospital: "Medanta Bone and Joint Institute", file: "/hospitals/medanta.jpg", from: "Medanta", source: "https://www.medanta.org/hospitals/medanta-gurugram" },
   { hospital: "Artemis Hospital", file: "/hospitals/artemis.jpg", from: "Artemis Hospitals", source: "https://www.artemishospitals.com/" },
   { hospital: "Kokilaben Dhirubhai Ambani Hospital", file: "/hospitals/kokilaben.jpg", from: "Kokilaben Hospital", source: "https://www.kokilabenhospital.com/patients/virtual_tour.html" },
+  { hospital: "Indraprastha Apollo Hospital", file: "/hospitals/indraprastha-apollo.jpg", author: "DiplomatTesterMan", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: file("Apollo_Hospital_New_Delhi_India.jpg") },
+  { hospital: "Narayana Health, Bangalore", file: "/hospitals/narayana.jpg", author: "GeorgeWilliams21", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", shows: "Narayana Institute of Cardiac Sciences", source: file("Narayana_Institute_of_Cardiac_Sciences,_Bangalore,_Karnataka,_India_(2014).jpg") },
 ];
