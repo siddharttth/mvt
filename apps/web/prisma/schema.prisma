@@ -1,5 +1,6 @@
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
 
 datasource db {
@@ -77,7 +78,7 @@ model User {
   role         Role
   country      String?
   language     String   @default("en")
-  phone        String?
+  phone        String?  @unique
   hospitalId   String?
   hospital     Hospital? @relation(fields: [hospitalId], references: [id])
   createdAt    DateTime @default(now())
@@ -99,11 +100,14 @@ model Hospital {
   specialties    String[]
   beds           Int?
   intlDeskEmail  String?
+  phone          String?
   commissionPct  Int      @default(15)
+  photoUrl       String   @default("")
   createdAt      DateTime @default(now())
 
   users    User[]
   requests CaseRequest[]
+  doctors  Doctor[]
 }
 
 model Case {
@@ -254,4 +258,15 @@ model Review {
   rating    Int
   body      String
   createdAt DateTime @default(now())
+}
+
+model Doctor {
+  id          String   @id @default(cuid())
+  name        String
+  designation String
+  specialty   String
+  expertise   String[]
+  photoUrl    String   @default("")
+  hospital    Hospital? @relation(fields: [hospitalId], references: [id])
+  hospitalId  String?
 }

@@ -1,108 +1,69 @@
 import Link from "next/link";
+import Image from "next/image";
 import { getUser, homeFor } from "@/lib/auth";
-import { Logo, btn, btnGhost } from "@/components/ui";
+import GlobeStage from "@/components/landing/GlobeStage";
+import Numbers from "@/components/landing/Numbers";
+import Journey from "@/components/landing/Journey";
+import LiveBoard from "@/components/landing/LiveBoard";
+import WorldStage from "@/components/landing/WorldStage";
+import Reveal from "@/components/landing/Reveal";
+import JsonLd from "@/components/seo/JsonLd";
+import SiteLinks from "@/components/seo/SiteLinks";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
-const steps = [
-  ["Tell us your case", "Share the condition and upload your reports. A medical coordinator checks them within a day."],
-  ["Compare real quotes", "Two or three partner hospitals send an opinion and a price range. You see them side by side."],
-  ["Talk to the surgeon", "A video call with the doctor before you decide anything."],
-  ["Land and be looked after", "Airport pickup, a hotel near the hospital, an interpreter, daily updates. One person on call throughout."],
-  ["Recover and fly home", "Follow-up visits, discharge records and your return trip are all planned and visible."],
-];
-
-const treatments = [
-  ["Orthopedics", "Knee and hip replacement, spine surgery", "from $4,500"],
-  ["Oncology", "Radiation, chemotherapy, robotic surgery", "from $5,000"],
-  ["Cardiology", "Bypass, valve repair, angioplasty", "from $5,500"],
-  ["Fertility", "IVF and related treatment", "from $2,500"],
-];
+export const metadata = { alternates: { canonical: "/" } };
 
 export default async function Home() {
   const user = await getUser();
   return (
-    <div>
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5">
-        <Logo />
-        <nav className="flex items-center gap-5 text-sm font-medium">
-          <Link href="/hospitals" className="text-muted hover:text-ink">Hospitals</Link>
-          {user ? (
-            <Link href={homeFor(user.role)} className={btn}>Open dashboard</Link>
-          ) : (
-            <>
-              <Link href="/login" className="text-muted hover:text-ink">Sign in</Link>
-              <Link href="/register" className={btn}>Start a case</Link>
-            </>
-          )}
-        </nav>
+    <div className="lp bg-lime text-navy">
+      <JsonLd data={{ "@context": "https://schema.org", "@graph": [
+        { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/logo/logo-curavia.png`, description: SITE_DESCRIPTION },
+        { "@type": "WebSite", name: SITE_NAME, url: SITE_URL, publisher: { "@id": `${SITE_URL}/#org` } },
+        { "@type": "Service", name: "Medical travel coordination in India", provider: { "@id": `${SITE_URL}/#org` }, areaServed: ["United States", "United Kingdom", "Canada"] },
+      ] }} />
+      <WorldStage />
+
+      <header className="lp-header fixed inset-x-0 top-0 z-30 md:absolute">
+        <div className="mx-auto flex max-w-[1560px] items-center justify-between px-6 py-3 md:px-14 md:py-6">
+          <Link href="/" className="flex items-center gap-2.5">
+            <Image src="/logo/logo-curavia-mark.png" alt="" width={512} height={447} style={{ width: "auto", height: 44 }} priority />
+            <span className="font-display text-3xl tracking-tight">Curavia</span>
+          </Link>
+          <nav className="flex items-center gap-6 text-sm font-semibold">
+            <a href="#journey" className="hidden text-navy/70 hover:text-navy sm:block">How it works</a>
+            <Link href="/treatments" className="hidden text-navy/70 hover:text-navy sm:block">Treatments</Link>
+            <Link href="/hospitals" className="hidden text-navy/70 hover:text-navy sm:block">Hospitals</Link>
+            {user ? (
+              <Link href={homeFor(user.role)} className="lp-btn lp-btn-sm">Open dashboard</Link>
+            ) : (
+              <>
+                <Link href="/login" className="text-navy/70 hover:text-navy">Sign in</Link>
+                <span className="hidden md:inline-flex">
+                  <Link href="/register" className="lp-btn lp-btn-sm">Start a case</Link>
+                </span>
+              </>
+            )}
+          </nav>
+        </div>
       </header>
 
-      <section className="mx-auto grid max-w-6xl gap-10 px-4 pb-20 pt-12 md:grid-cols-5">
-        <div className="md:col-span-3">
-          <h1 className="text-5xl font-semibold leading-[1.05] md:text-6xl">
-            Treatment in India, with someone beside you from landing to flight home.
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-muted">
-            Curavia compares hospital quotes for you, then runs the whole stay: the airport pickup, the cab, the hotel near the ward,
-            the interpreter, the daily updates. You see every step, live.
-          </p>
-          <div className="mt-8 flex gap-3">
-            <Link href="/register" className={btn}>Share your case, free</Link>
-            <Link href="#how" className={btnGhost}>How it works</Link>
-          </div>
-        </div>
-        <aside className="rounded-2xl border border-line bg-card p-5 md:col-span-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">Your trip, as you would see it</p>
-          <ul className="mt-4 space-y-4 text-sm">
-            {[
-              ["Mon 14:30", "Airport pickup", "Driver Ravi · Terminal 3", "Confirmed"],
-              ["Mon 17:00", "Hotel check-in", "5 min from the hospital", "Confirmed"],
-              ["Tue 09:00", "Admission", "Orthopedics, Dr. Mehra", "Planned"],
-              ["Wed 07:30", "Procedure", "Your coordinator is with family", "Planned"],
-            ].map(([t, a, b, s]) => (
-              <li key={a} className="flex gap-3">
-                <span className="w-20 shrink-0 text-xs text-muted">{t}</span>
-                <span className="flex-1">
-                  <span className="block font-semibold">{a}</span>
-                  <span className="text-muted">{b}</span>
-                </span>
-                <span className="text-xs font-semibold text-brand">{s}</span>
-              </li>
-            ))}
-          </ul>
-        </aside>
+      <GlobeStage />
+      <Numbers />
+      <Journey />
+      <LiveBoard />
+
+      <section data-cam="end" className="relative z-10 mx-auto max-w-5xl px-6 py-36 text-center">
+        <Reveal>
+          <h2 className="text-6xl leading-[1] md:text-8xl">Tell us your case. <em>We take it from there.</em></h2>
+          <p className="mx-auto mt-6 max-w-lg text-lg text-navy/75">It is free to share your case. A coordinator reads it within a day and tells you what happens next.</p>
+          <Link href="/register" className="lp-btn lp-btn-lg mt-10">Share your case</Link>
+        </Reveal>
       </section>
 
-      <section id="how" className="border-y border-line bg-card">
-        <div className="mx-auto max-w-6xl px-4 py-16">
-          <h2 className="text-3xl font-semibold">How it works</h2>
-          <ol className="mt-8 grid gap-6 md:grid-cols-5">
-            {steps.map(([h, p], i) => (
-              <li key={h}>
-                <span className="font-display text-3xl text-saffron">{i + 1}</span>
-                <h3 className="mt-1 text-lg font-semibold">{h}</h3>
-                <p className="mt-1 text-sm text-muted">{p}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="text-3xl font-semibold">What we help with</h2>
-        <p className="mt-1 text-sm text-muted">Indicative starting prices only. Real quotes come from hospitals after they review your reports.</p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {treatments.map(([n, d, p]) => (
-            <div key={n} className="rounded-xl border border-line bg-card p-5">
-              <h3 className="text-xl font-semibold">{n}</h3>
-              <p className="mt-1 text-sm text-muted">{d}</p>
-              <p className="mt-4 font-semibold text-brand">{p}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <footer className="border-t border-line px-4 py-8 text-center text-sm text-muted">
-        Curavia is a facilitation service. It does not provide medical care. Prototype build.
+      <footer className="relative z-10 border-t border-navy/15 px-5 py-8 text-center text-sm text-navy/60">
+        <div className="mb-4"><SiteLinks /></div>
+        <p className="font-display text-2xl text-navy">Where care crosses borders</p>
       </footer>
     </div>
   );

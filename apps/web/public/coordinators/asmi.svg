@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Illustrated portrait of Asmi">
+  <defs>
+    <clipPath id="c"><circle cx="100" cy="100" r="100"/></clipPath>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6eec9"/><stop offset="1" stop-color="#cfe2dc"/></linearGradient>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="200" height="200" fill="url(#bg)"/>
+    <!-- long hair behind -->
+    <path d="M56 92 C50 40 86 34 100 34 C116 34 150 40 144 92 C146 128 154 152 148 176 L52 176 C46 152 54 128 56 92 Z" fill="#1a1514"/>
+    <!-- shoulders in teal scrubs -->
+    <path d="M18 205 C18 160 62 146 100 146 C138 146 182 160 182 205 Z" fill="#35858E"/>
+    <path d="M80 148 L100 176 L120 148 Z" fill="#c68d68"/>
+    <path d="M76 147 L100 181 L124 147" fill="none" stroke="#2c6f77" stroke-width="3" stroke-linejoin="round"/>
+    <!-- hair falling in front of shoulders -->
+    <path d="M56 100 C52 130 54 150 50 172 C60 176 70 170 72 150 C70 130 66 116 66 100 Z" fill="#1a1514"/>
+    <path d="M144 100 C148 130 146 150 150 172 C140 176 130 170 128 150 C130 130 134 116 134 100 Z" fill="#1a1514"/>
+    <!-- neck -->
+    <path d="M87 118 L87 152 C93 160 107 160 113 152 L113 118 Z" fill="#c68d68"/>
+    <path d="M87 134 C95 141 105 141 113 134 L113 118 L87 118 Z" fill="#b57a56" opacity=".5"/>
+    <!-- head -->
+    <ellipse cx="100" cy="94" rx="33" ry="39" fill="#d9a07a"/>
+    <!-- fringe and parting -->
+    <path d="M66 88 C66 56 84 50 100 50 C118 50 134 58 134 88 C126 74 116 66 98 64 C84 66 72 74 66 88 Z" fill="#1a1514"/>
+    <path d="M98 50 C92 58 80 66 66 84" fill="none" stroke="#2c2422" stroke-width="2" opacity=".7"/>
+    <!-- brows, eyes, nose, smile -->
+    <path d="M79 87 C84 83 90 83 94 86" fill="none" stroke="#1a1514" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M106 86 C110 83 116 83 121 87" fill="none" stroke="#1a1514" stroke-width="2.8" stroke-linecap="round"/>
+    <ellipse cx="87" cy="97" rx="3.2" ry="3.9" fill="#241a16"/><ellipse cx="113" cy="97" rx="3.2" ry="3.9" fill="#241a16"/>
+    <circle cx="88.2" cy="95.6" r="1.1" fill="#fff"/><circle cx="114.2" cy="95.6" r="1.1" fill="#fff"/>
+    <path d="M85 92 C86 90 88 90 89 91 M111 91 C112 90 114 90 115 92" fill="none" stroke="#1a1514" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M100 101 C97.5 108 97 110.5 100 111.5" fill="none" stroke="#b57a56" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M90 119 C95.5 125 104.5 125 110 119" fill="none" stroke="#b5534a" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="78" cy="106" r="5" fill="#e59a86" opacity=".32"/><circle cx="122" cy="106" r="5" fill="#e59a86" opacity=".32"/>
+    <!-- small studs -->
+    <circle cx="67" cy="102" r="2" fill="#f2d9a6"/><circle cx="133" cy="102" r="2" fill="#f2d9a6"/>
+    <!-- stethoscope -->
+    <path d="M78 149 C70 178 92 192 100 192 C108 192 130 178 122 149" fill="none" stroke="#dfe7ea" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="100" cy="194" r="7" fill="#e8eef0" stroke="#123458" stroke-width="2"/><circle cx="100" cy="194" r="2.6" fill="#123458"/>
+  </g>
+</svg>
