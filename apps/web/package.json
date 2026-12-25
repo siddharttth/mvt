@@ -9,6 +9,7 @@
     "lint": "eslint",
     "db:migrate": "prisma migrate dev",
     "db:seed": "node scripts/guard-local-db.mjs && tsx prisma/seed.ts",
+    "db:partners": "tsx prisma/partners.ts",
     "db:reset": "node scripts/guard-local-db.mjs && prisma migrate reset --force",
     "postinstall": "prisma generate",
     "setup": "node scripts/guard-local-db.mjs && prisma migrate deploy && tsx prisma/seed.ts",

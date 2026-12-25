@@ -3,21 +3,21 @@ import Link from "next/link";
 import { getUser, homeFor } from "@/lib/auth";
 import { HOSPITALS_ARE_REAL } from "@/lib/site";
 import { db } from "@/lib/db";
-import HospitalDirectory from "@/components/hospitals/HospitalDirectory";
-import Reveal from "@/components/landing/Reveal";
+import HospitalDirectory, { type PublicHospital } from "@/components/hospitals/HospitalDirectory";
+import SiteFooter from "@/components/seo/SiteFooter";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Partner hospitals",
-  description: "Accredited partner hospitals in India matched to your case by a dedicated coordinator.",
+  description: "Hospitals in India we work with, and their doctors. Share your case and a coordinator suggests the right ones for you.",
   alternates: { canonical: "/hospitals" },
   robots: { index: HOSPITALS_ARE_REAL },
 };
 
 const MATCHING_PRINCIPLES = [
   {
-    title: "Matched by procedure, not by who bids highest",
-    detail: "Your coordinator sends your reports only to two or three hospitals whose surgical teams handle your exact condition every week.",
+    title: "Matched to your case",
+    detail: "Your coordinator suggests two or three hospitals that treat your condition, and your reports go only where you agree.",
   },
   {
     title: "Every quote uses the same clear breakdown",
@@ -30,18 +30,26 @@ const MATCHING_PRINCIPLES = [
 ] as const;
 
 export default async function Hospitals() {
-  const [hospitals, user] = await Promise.all([
+  const [rows, user] = await Promise.all([
     db.hospital.findMany({
       orderBy: { name: "asc" },
-      include: {
-        doctors: { orderBy: { name: "asc" } },
+      select: {
+        id: true, name: true, city: true, state: true, description: true, accreditations: true, specialties: true, beds: true, photoUrl: true,
+        doctors: { select: { name: true, expertise: true } },
       },
     }),
     getUser(),
   ]);
+  // The browser gets a doctor count and a lowercase search string, not the doctors themselves.
+  const hospitals: PublicHospital[] = rows.map(({ doctors, ...h }) => ({
+    ...h,
+    doctorCount: doctors.length,
+    doctorText: doctors.flatMap((d) => [d.name, ...d.expertise]).join(" ").toLowerCase(),
+  }));
 
   const cities = Array.from(new Set(hospitals.map((h) => h.city)));
   const accreditations = Array.from(new Set(hospitals.flatMap((h) => h.accreditations)));
+  const doctorTotal = hospitals.reduce((n, h) => n + h.doctorCount, 0);
 
   return (
     <div className="lp min-h-dvh bg-lime text-navy">
@@ -53,6 +61,7 @@ export default async function Hospitals() {
         </Link>
         <nav className="flex items-center gap-6 text-sm font-semibold">
           <Link href="/#journey" className="hidden text-navy/70 hover:text-navy sm:block">How it works</Link>
+          <Link href="/treatments" className="hidden text-navy/70 hover:text-navy sm:block">Treatments</Link>
           <Link href="/hospitals" className="hidden text-navy sm:block" aria-current="page">Hospitals</Link>
           {user ? (
             <Link href={homeFor(user.role)} className="lp-btn lp-btn-sm">Open dashboard</Link>
@@ -73,25 +82,30 @@ export default async function Hospitals() {
           <span className="h-px w-10 bg-teal" /> Partner hospitals
         </p>
         <h1 className="mt-5 max-w-4xl text-[3.1rem] leading-[0.98] md:text-[5.8rem]">
-          Accredited hospitals, <em>matched to your case.</em>
+          Hospitals we work with, <em>matched to your case.</em>
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-navy/80 md:text-xl">
-          You never have to cold-email hospitals or guess who is reputable. Share your reports once and a coordinator matches your case to two or three accredited centres for opinions and transparent quotes.
+          Share your reports once. A coordinator suggests two or three hospitals that suit your case, and each replies with a doctor&rsquo;s opinion and an itemised price range.
         </p>
 
-        <div className="mt-10 grid grid-cols-2 gap-6 border-t border-navy/20 pt-6 md:grid-cols-2 md:gap-10">
+        <div className="mt-10 grid grid-cols-2 gap-6 border-t border-navy/20 pt-6 md:grid-cols-3 md:gap-10">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-navy/55">Partner centres</p>
-            <p className="mt-1 font-display text-4xl text-navy lg:text-5xl tabular-nums">{hospitals.length}</p>
-            <p className="mt-1 text-sm text-navy/70">Across {cities.join(", ")}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-navy/55">Hospitals</p>
+            <p className="mt-1 font-display text-4xl text-navy tabular-nums lg:text-5xl">{hospitals.length}</p>
+            <p className="mt-1 text-sm text-navy/70">In {cities.join(", ")}</p>
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-navy/55">Accreditations</p>
-            <p className="mt-1 font-display text-3xl text-teal-deep lg:text-5xl">
-              {accreditations.length > 0 ? accreditations.join(" · ") : "NABH"}
-            </p>
-            <p className="mt-1 text-sm text-navy/70">Hospital quality &amp; lab standards</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-navy/55">Doctors listed</p>
+            <p className="mt-1 font-display text-4xl text-navy tabular-nums lg:text-5xl">{doctorTotal}</p>
+            <p className="mt-1 text-sm text-navy/70">With titles and areas of expertise</p>
           </div>
+          {accreditations.length > 0 && (
+            <div className="col-span-2 md:col-span-1">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-navy/55">Accreditations held</p>
+              <p className="mt-1 font-display text-3xl text-teal-deep lg:text-5xl">{accreditations.join(" · ")}</p>
+              <p className="mt-1 text-sm text-navy/70">As reported by each hospital</p>
+            </div>
+          )}
         </div>
       </section>
 
@@ -111,7 +125,7 @@ export default async function Hospitals() {
               Two or three right fits, <em className="!text-lime">not twenty brochures.</em>
             </h2>
             <p className="mt-5 max-w-sm text-lg text-lime/85">
-              Every hospital on this page replies directly to your coordinator with a surgeon&apos;s opinion and an itemised price range.
+              Hospitals reply to your coordinator with a doctor&apos;s opinion and an itemised price range.
             </p>
           </div>
 
@@ -146,9 +160,7 @@ export default async function Hospitals() {
         </div>
       </section>
 
-      <footer className="border-t border-navy/15 px-5 py-8 text-center text-sm text-navy/60">
-        Curavia arranges and coordinates your stay. It does not provide medical care; your treatment is given by the hospital. Demo hospital data in this prototype.
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

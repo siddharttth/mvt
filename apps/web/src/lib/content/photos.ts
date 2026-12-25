@@ -21,3 +21,9 @@ export const PHOTOS: Record<string, Photo> = {
   "cataract-surgery": { alt: "An artificial lens resting on a fingertip", caption: "A replacement eye lens", author: "Frank C. Müller", licence: "CC BY-SA 3.0", licenceUrl: BYSA3, source: file("Hinterkammerlinse_01_(fcm).jpg"), position: "40% 50%" },
   "organ-transplant": { alt: "Ultrasound scan of a healthy adult kidney", caption: "A kidney on ultrasound", author: "Hansen, Nielsen and Ewertsen", licence: "CC BY 4.0", licenceUrl: BY4, source: file("Normal_adult_kidney.jpg") },
 };
+
+// Doctor photos we may use, keyed by the file under /public/doctors. Same rule as above: the credit must stay visible.
+// A doctor with no entry here has no licensed photo; the site shows initials, and the hospital can send an official one.
+export const DOCTOR_PHOTOS: { doctor: string; file: string; author: string; licence: string; licenceUrl: string; source: string }[] = [
+  { doctor: "Dr. Ashok Seth", file: "/doctors/ashok-seth.jpg", author: "Mohd Waseem Ansari", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: file("Ashok_Seth.jpg") },
+];

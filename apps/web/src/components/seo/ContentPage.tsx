@@ -1,6 +1,6 @@
 import Link from "next/link";
 import AuthHeader from "@/components/auth/AuthHeader";
-import SiteLinks from "./SiteLinks";
+import SiteFooter from "./SiteFooter";
 import PhotoCircle from "./PhotoCircle";
 import { PHOTOS } from "@/lib/content/photos";
 import { Art, INK, TINT } from "./art";
@@ -55,15 +55,7 @@ export default function ContentPage({ eyebrow, title, intro, children, crumbs, a
           <Link href="/register" className="lp-btn lp-btn-lg shrink-0 max-lg:w-full">Share your case</Link>
         </div>
       </main>
-      <footer className="border-t border-navy/15 py-8 text-sm text-navy/60">
-        <div className={WIDE}>
-          <SiteLinks />
-          <div className="mt-6 flex flex-wrap items-baseline justify-between gap-3">
-            <p className="font-display text-2xl text-navy">Where care crosses borders</p>
-            <Link href="/photo-credits" className="hover:underline">Photo credits</Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
