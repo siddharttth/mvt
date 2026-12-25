@@ -23,7 +23,31 @@ export const PHOTOS: Record<string, Photo> = {
 };
 
 // Doctor photos we may use, keyed by the file under /public/doctors. Same rule as above: the credit must stay visible.
-// A doctor with no entry here has no licensed photo; the site shows initials, and the hospital can send an official one.
-export const DOCTOR_PHOTOS: { doctor: string; file: string; author: string; licence: string; licenceUrl: string; source: string }[] = [
+// A doctor with no entry here has no photo we may use; the site shows initials, and the hospital can send an official one.
+// Two kinds: a freely licensed photo (author and licence), or the photo on the hospital's own doctor profile page.
+export type DoctorPhoto = { doctor: string; file: string; source: string } & ({ author: string; licence: string; licenceUrl: string } | { from: string });
+export const DOCTOR_PHOTOS: DoctorPhoto[] = [
   { doctor: "Dr. Ashok Seth", file: "/doctors/ashok-seth.jpg", author: "Mohd Waseem Ansari", licence: "CC BY-SA 4.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/", source: file("Ashok_Seth.jpg") },
+  { doctor: "Dr. Ashok Rajgopal", file: "/doctors/ashok-rajgopal.jpg", from: "Medanta", source: "https://www.medanta.org/hospitals-near-me/gurugram-hospital/speciality/orthopaedics/doctor/dr-ashok-rajgopal" },
+  { doctor: "Dr. Attique Vasdev", file: "/doctors/attique-vasdev.jpg", from: "Medanta", source: "https://www.medanta.org/hospitals-near-me/gurugram-hospital/speciality/orthopaedics/doctor/dr-attique-vasdev" },
+  { doctor: "Dr. Raman Kant Aggarwal", file: "/doctors/raman-kant-aggarwal.jpg", from: "Medanta", source: "https://www.medanta.org/doctors/dr-raman-kant-aggarwal" },
+  { doctor: "Dr. Vipin Chand Tyagi", file: "/doctors/vipin-chand-tyagi.jpg", from: "Medanta", source: "https://www.medanta.org/doctors/dr-vipin-chand-tyagi" },
+  { doctor: "Dr. Vivek Dahiya", file: "/doctors/vivek-dahiya.jpg", from: "Medanta", source: "https://www.medanta.org/doctors/dr-vivek-dahiya" },
+  { doctor: "Dr. Vineesh Mathur", file: "/doctors/vineesh-mathur.jpg", from: "Medanta", source: "https://www.medanta.org/doctors/dr-vineesh-mathur" },
+  { doctor: "Dr. Sumit Kumar", file: "/doctors/sumit-kumar.jpg", from: "Medanta", source: "https://www.medanta.org/hospitals-near-me/gurugram-hospital/speciality/orthopaedics/doctor/dr-sumit-kumar" },
+  { doctor: "Dr. Younis Majid Khan", file: "/doctors/younis-majid-khan.jpg", from: "Medanta", source: "https://medanta.org/doctors/dr-younis-majid-khan" },
+  { doctor: "Dr. IPS Oberoi", file: "/doctors/ips-oberoi.jpg", from: "Artemis Hospitals", source: "https://www.artemishospitals.com/doctor/profile/i-p-s-oberoi" },
+  { doctor: "Dr. Devi Shetty", file: "/doctors/devi-shetty.jpg", from: "Narayana Health", source: "https://www.narayanahealth.org/c/bangalore/cardiac-surgery-adult/dr-devi-prasad-shetty" },
+  { doctor: "Dr. Amit Singh", file: "/doctors/amit-singh.jpg", from: "Kokilaben Hospital", source: "https://navimumbai.kokilabenhospital.com/professionals/amitsingh.html" },
+  { doctor: "Dr. Amjad Shaikh", file: "/doctors/amjad-shaikh.jpg", from: "Kokilaben Hospital", source: "https://navimumbai.kokilabenhospital.com/professionals/amjadshaikh.html" },
+  { doctor: "Dr. Balbir Singh Kohli", file: "/doctors/balbir-singh-kohli.jpg", from: "Kokilaben Hospital", source: "https://navimumbai.kokilabenhospital.com/professionals/balbir-singhkohli.html" },
+  { doctor: "Dr. Bandita Sinha", file: "/doctors/bandita-sinha.jpg", from: "Kokilaben Hospital", source: "https://navimumbai.kokilabenhospital.com/professionals/banditasinha.html" },
+  { doctor: "Dr. Avinash Talele", file: "/doctors/avinash-talele.jpg", from: "Kokilaben Hospital", source: "https://navimumbai.kokilabenhospital.com/professionals/avinashtalele.html" },
+  { doctor: "Dr. Deepak Kumar Dangwal", file: "/doctors/deepak-kumar-dangwal.jpg", from: "Kokilaben Hospital", source: "https://navimumbai.kokilabenhospital.com/professionals/deepakkumar.html" },
+  { doctor: "Dr. Deepanjali Patel", file: "/doctors/deepanjali-patel.jpg", from: "Kokilaben Hospital", source: "https://navimumbai.kokilabenhospital.com/professionals/deepanjalipatel.html" },
+  { doctor: "Dr. Amit Patil", file: "/doctors/amit-patil.jpg", from: "Kokilaben Hospital", source: "https://navimumbai.kokilabenhospital.com/professionals/amitpatil.html" },
+  { doctor: "Dr. Ashutosh Ajgaonkar", file: "/doctors/ashutosh-ajgaonkar.jpg", from: "Ova Fertility", source: "https://theovacare.com/" },
+  { doctor: "Dr. Pallavi Nair", file: "/doctors/pallavi-nair.jpg", from: "Ova Fertility", source: "https://theovacare.com/dr-pallavi-nair/" },
+  { doctor: "Dr. Aditya Nimbkar", file: "/doctors/aditya-nimbkar.jpg", from: "Ova Fertility", source: "https://theovacare.com/dr-aditya-nimbkar/" },
+  { doctor: "Lukmita Pawaskar", file: "/doctors/lukmita-pawaskar.jpg", from: "Ova Fertility", source: "https://theovacare.com/" },
 ];

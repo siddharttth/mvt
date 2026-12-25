@@ -32,8 +32,12 @@ export default function PhotoCredits() {
                 <li key={p.file} className="py-3">
                   <p className="font-semibold">{p.doctor}</p>
                   <p className="text-sm text-navy/70">
-                    <a href={p.source} target="_blank" rel="noopener" className="underline underline-offset-2">Original</a> by {p.author},{" "}
-                    <a href={p.licenceUrl} target="_blank" rel="noopener license" className="underline underline-offset-2">{p.licence}</a>, cropped
+                    {"from" in p ? (
+                      <>From {p.from}&apos;s <a href={p.source} target="_blank" rel="noopener" className="underline underline-offset-2">official doctor profile</a>, cropped</>
+                    ) : (
+                      <><a href={p.source} target="_blank" rel="noopener" className="underline underline-offset-2">Original</a> by {p.author},{" "}
+                        <a href={p.licenceUrl} target="_blank" rel="noopener license" className="underline underline-offset-2">{p.licence}</a>, cropped</>
+                    )}
                   </p>
                 </li>
               ))}
