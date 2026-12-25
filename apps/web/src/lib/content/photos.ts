@@ -50,4 +50,24 @@ export const DOCTOR_PHOTOS: DoctorPhoto[] = [
   { doctor: "Dr. Pallavi Nair", file: "/doctors/pallavi-nair.jpg", from: "Ova Fertility", source: "https://theovacare.com/dr-pallavi-nair/" },
   { doctor: "Dr. Aditya Nimbkar", file: "/doctors/aditya-nimbkar.jpg", from: "Ova Fertility", source: "https://theovacare.com/dr-aditya-nimbkar/" },
   { doctor: "Lukmita Pawaskar", file: "/doctors/lukmita-pawaskar.jpg", from: "Ova Fertility", source: "https://theovacare.com/" },
+  { doctor: "Dr. T. S. Kler", file: "/doctors/ts-kler.jpg", from: "BLK-Max Super Speciality Hospital", source: "https://www.blkmaxhospital.com/doctor/ts-kler" },
+  { doctor: "Dr. Subhash Chandra", file: "/doctors/subhash-chandra.jpg", from: "BLK-Max Super Speciality Hospital", source: "https://www.blkmaxhospital.com/doctor/subhash-chandra" },
+  { doctor: "Dr. Ramji Mehrotra", file: "/doctors/ramji-mehrotra.jpg", from: "BLK-Max Super Speciality Hospital", source: "https://www.blkmaxhospital.com/doctor/ramji-mehrotra" },
+  { doctor: "Dr. Rakesh Mahajan", file: "/doctors/rakesh-mahajan.jpg", from: "BLK-Max Super Speciality Hospital", source: "https://www.blkmaxhospital.com/doctor/rakesh-mahajan" },
+  { doctor: "Dr. Ishwar Bohra", file: "/doctors/ishwar-bohra.jpg", from: "BLK-Max Super Speciality Hospital", source: "https://www.blkmaxhospital.com/doctor/ishwar-bohra" },
+  { doctor: "Dr. Chandragouda Dodagoudar", file: "/doctors/chandragouda-dodagoudar.jpg", from: "BLK-Max Super Speciality Hospital", source: "https://www.blkmaxhospital.com/doctor/chandragouda-dodagoudar" },
+  { doctor: "Dr. Anusheel Munshi", file: "/doctors/anusheel-munshi.jpg", from: "BLK-Max Super Speciality Hospital", source: "https://www.blkmaxhospital.com/doctor/anusheel-munshi" },
+  { doctor: "Dr. Atul Prasad", file: "/doctors/atul-prasad.jpg", from: "BLK-Max Super Speciality Hospital", source: "https://www.blkmaxhospital.com/doctor/atul-prasad" },
+  { doctor: "Dr. Anil Kumar Kansal", file: "/doctors/anil-kumar-kansal.jpg", from: "BLK-Max Super Speciality Hospital", source: "https://www.blkmaxhospital.com/doctor/anil-kumar-kansal" },
+  { doctor: "Dr. Abhideep Chaudhary", file: "/doctors/abhideep-chaudhary.jpg", from: "BLK-Max Super Speciality Hospital", source: "https://www.blkmaxhospital.com/doctor/abhideep-chaudhary" },
+  { doctor: "Dr. Ajay Kumar", file: "/doctors/ajay-kumar.jpg", from: "BLK-Max Super Speciality Hospital", source: "https://www.blkmaxhospital.com/doctor/ajay-kumar" },
+  { doctor: "Dr. Sunil Prakash", file: "/doctors/sunil-prakash.jpg", from: "BLK-Max Super Speciality Hospital", source: "https://www.blkmaxhospital.com/doctor/sunil-prakash" },
+  { doctor: "Dr. Anbukarasi Maran", file: "/doctors/anbukarasi-maran.jpg", from: "Apollo Hospitals", source: "https://www.apollohospitals.com/doctors/interventional-cardiologist/chennai/dr-anbukarasi-maran" },
+];
+
+// Photos of the hospitals themselves, from each hospital's own site. Same rule: the credit must stay visible.
+export const HOSPITAL_PHOTOS: { hospital: string; file: string; from: string; source: string }[] = [
+  { hospital: "Medanta Bone and Joint Institute", file: "/hospitals/medanta.jpg", from: "Medanta", source: "https://www.medanta.org/hospitals/medanta-gurugram" },
+  { hospital: "Artemis Hospital", file: "/hospitals/artemis.jpg", from: "Artemis Hospitals", source: "https://www.artemishospitals.com/" },
+  { hospital: "Kokilaben Dhirubhai Ambani Hospital", file: "/hospitals/kokilaben.jpg", from: "Kokilaben Hospital", source: "https://www.kokilabenhospital.com/patients/virtual_tour.html" },
 ];

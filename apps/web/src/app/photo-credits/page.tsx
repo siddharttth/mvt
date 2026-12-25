@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AuthHeader from "@/components/auth/AuthHeader";
-import { DOCTOR_PHOTOS, PHOTOS } from "@/lib/content/photos";
+import { DOCTOR_PHOTOS, HOSPITAL_PHOTOS, PHOTOS } from "@/lib/content/photos";
 
 // Required by the photos' licences. Nothing here for search engines.
 export const metadata: Metadata = { title: "Photo credits", robots: { index: false } };
@@ -21,6 +21,15 @@ export default function PhotoCredits() {
                 <a href={p.source} target="_blank" rel="noopener" className="underline underline-offset-2">Original</a> by {p.author},{" "}
                 {p.licenceUrl ? <a href={p.licenceUrl} target="_blank" rel="noopener license" className="underline underline-offset-2">{p.licence}</a> : p.licence}
               </p>
+            </li>
+          ))}
+        </ul>
+        <h2 className="mt-10 text-3xl">Hospitals</h2>
+        <ul className="mt-3 divide-y divide-navy/15 border-y border-navy/15">
+          {HOSPITAL_PHOTOS.map((p) => (
+            <li key={p.file} className="py-3">
+              <p className="font-semibold">{p.hospital}</p>
+              <p className="text-sm text-navy/70">From {p.from}&apos;s <a href={p.source} target="_blank" rel="noopener" className="underline underline-offset-2">official website</a>, cropped</p>
             </li>
           ))}
         </ul>

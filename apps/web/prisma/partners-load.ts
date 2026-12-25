@@ -8,7 +8,8 @@ import { PARTNER_DOCTORS, PARTNER_HOSPITALS } from "./partners-data";
  */
 export async function loadPartners(db: PrismaClient): Promise<Record<string, string>> {
   const ids: Record<string, string> = {};
-  for (const { key, ...h } of PARTNER_HOSPITALS) {
+  for (const { key, photoUrl, ...rest } of PARTNER_HOSPITALS) {
+    const h = { ...rest, photoUrl: photoUrl ?? "" };
     const existing = await db.hospital.findFirst({ where: { name: h.name } });
     const row = existing
       ? await db.hospital.update({ where: { id: existing.id }, data: h })

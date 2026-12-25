@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import Avatar from "./Avatar";
+import { localPhoto } from "@/lib/hospitals";
 
 export type PublicHospital = {
   id: string;
@@ -86,7 +88,11 @@ export default function HospitalDirectory({ hospitals }: { hospitals: PublicHosp
           {filtered.map((h) => (
             <li key={h.id} className="grid gap-6 border-t border-navy/15 py-10 md:grid-cols-12 md:gap-10 md:py-12">
               <div className="flex items-start gap-5 md:col-span-5">
-                <Avatar name={h.name} photoUrl={h.photoUrl} size={96} round={false} hospital />
+                {localPhoto(h.photoUrl) ? (
+                  <Image src={localPhoto(h.photoUrl)!} alt={`${h.name}, ${h.city}`} width={260} height={173} sizes="(min-width: 768px) 130px, 110px" className="h-[84px] w-[126px] shrink-0 rounded-2xl object-cover md:h-[96px] md:w-[144px]" />
+                ) : (
+                  <Avatar name={h.name} size={96} round={false} hospital />
+                )}
                 <div className="min-w-0">
                   <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold uppercase tracking-[0.16em] text-teal-deep">
                     <span>{h.city}, {h.state}</span>

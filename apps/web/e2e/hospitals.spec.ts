@@ -1,8 +1,8 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
-import { PARTNER_DOCTORS } from "../prisma/partners-data";
-import { DOCTOR_PHOTOS } from "../src/lib/content/photos";
+import { PARTNER_DOCTORS, PARTNER_HOSPITALS } from "../prisma/partners-data";
+import { DOCTOR_PHOTOS, HOSPITAL_PHOTOS } from "../src/lib/content/photos";
 
 test.describe("partner hospitals", () => {
   test("lists the partners with no stock photos, claims or prototype wording", async ({ page }) => {
@@ -67,5 +67,23 @@ test.describe("partner hospitals", () => {
       expect(DOCTOR_PHOTOS.some((c) => c.doctor === d.name && c.file === d.photoUrl), `${d.name}: credit`).toBe(true);
     }
     for (const c of DOCTOR_PHOTOS) expect(PARTNER_DOCTORS.some((d) => d.name === c.doctor && d.photoUrl === c.file), `${c.doctor}: unused credit`).toBe(true);
+  });
+
+  test("every hospital photo is a real file with a credit", () => {
+    const withPhoto = PARTNER_HOSPITALS.filter((h) => h.photoUrl);
+    expect(withPhoto.length).toBeGreaterThan(0);
+    for (const h of withPhoto) {
+      expect(existsSync(path.join(process.cwd(), "public", h.photoUrl!)), `${h.name}: file`).toBe(true);
+      expect(HOSPITAL_PHOTOS.some((c) => c.hospital === h.name && c.file === h.photoUrl), `${h.name}: credit`).toBe(true);
+    }
+    for (const c of HOSPITAL_PHOTOS) expect(PARTNER_HOSPITALS.some((h) => h.name === c.hospital && h.photoUrl === c.file), `${c.hospital}: unused credit`).toBe(true);
+  });
+
+  test("BLK-Max and Apollo are listed with their doctors", async ({ page }) => {
+    await page.goto("/hospitals");
+    await page.getByLabel(/Search by treatment/).fill("liver transplant");
+    await expect(page.getByRole("heading", { name: "BLK-Max Super Speciality Hospital" })).toBeVisible();
+    await page.getByLabel(/Search by treatment/).fill("Apollo");
+    await expect(page.locator("ol > li")).toHaveCount(2);
   });
 });
