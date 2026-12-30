@@ -9,13 +9,18 @@ export default episode({
   "title": "Someone holds a sign with your name",
   "scenes": [
     {
-      "t": "statement",
+      "t": "hero",
+      "art": {
+        "type": "meet",
+        "variant": "airport",
+        "name": "AMINA"
+      },
       "lines": [
         "You land.",
         "*Someone* holds a sign",
         "with your name."
       ],
-      "dur": 3.0,
+      "dur": 3.4,
       "bg": "navy"
     },
     {
@@ -51,13 +56,24 @@ export default episode({
     {
       "t": "statement",
       "lines": [
-        "Ethiopian Airlines flies to",
-        "*Delhi, Mumbai, Bengaluru,*",
-        "*Ahmedabad* and *Chennai*."
+        "Ethiopian Airlines",
+        "flies *to India.*"
       ],
       "dur": 3.4,
       "bg": "navy",
-      "foot": "Ethiopian Airlines, June 2025. IndiGo flies Nairobi to Mumbai nonstop (since 2023). Check current schedules."
+      "foot": "Ethiopian Airlines flies to Delhi, Mumbai, Bengaluru, Ahmedabad and Chennai (June 2025). IndiGo flies Nairobi to Mumbai nonstop (since 2023). Check current schedules.",
+      "art": {
+        "type": "airlines"
+      },
+      "artW": 640
+    },
+    {
+      "t": "poll",
+      "q": "What would help most on arrival?",
+      "a": "Airport pickup",
+      "b": "A local SIM",
+      "dur": 2.8,
+      "bg": "navy"
     }
   ],
   "next": "What does Curavia cost you?",
@@ -71,5 +87,6 @@ export default episode({
     "Ethiopian Airlines serves 5 Indian cities (June 2025); IndiGo Nairobi to Mumbai nonstop since 2023: airline announcements (re-check)",
     "Airport pickup, SIM, hotel, interpreter: Curavia service description"
   ],
-  "share": "someone travelling for treatment"
+  "share": "someone travelling for treatment",
+  "hook": "visual: meeting"
 });

@@ -9,13 +9,50 @@ export default episode({
   "title": "Your move",
   "scenes": [
     {
-      "t": "statement",
+      "t": "hero",
+      "art": {
+        "type": "globe",
+        "from": [
+          10,
+          8
+        ],
+        "to": [
+          70,
+          20
+        ],
+        "arcs": [
+          [
+            "nairobi",
+            "delhi"
+          ],
+          [
+            "accra",
+            "mumbai"
+          ],
+          [
+            "johannesburg",
+            "mumbai"
+          ]
+        ],
+        "pins": [
+          {
+            "name": "India",
+            "at": [
+              78,
+              22
+            ],
+            "big": true
+          }
+        ],
+        "highlight": {
+          "india": "#35858E"
+        }
+      },
       "lines": [
-        "30 days ago",
-        "you didn't know",
-        "*this* existed."
+        "Day 30.",
+        "*Your move.*"
       ],
-      "dur": 3.0,
+      "dur": 3.4,
       "bg": "navy"
     },
     {
@@ -45,7 +82,10 @@ export default episode({
       ],
       "mode": "timeline",
       "bg": "lime",
-      "step": 0.68
+      "step": 0.68,
+      "art": {
+        "type": "journey"
+      }
     },
     {
       "t": "statement",
@@ -53,6 +93,18 @@ export default episode({
         "Where care",
         "*crosses borders.*"
       ],
+      "dur": 2.8,
+      "bg": "navy",
+      "art": {
+        "type": "hospital",
+        "variant": "network"
+      }
+    },
+    {
+      "t": "poll",
+      "q": "Ready to share your case?",
+      "a": "Yes",
+      "b": "Need more info",
       "dur": 2.8,
       "bg": "navy"
     }
@@ -71,5 +123,6 @@ export default episode({
     "line": "Share your case. It's free.",
     "dur": 4.2
   },
-  "share": "someone who needs this today"
+  "share": "someone who needs this today",
+  "hook": "call to action"
 });

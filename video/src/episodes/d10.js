@@ -9,13 +9,17 @@ export default episode({
   "title": "Scam-proof your medical trip",
   "scenes": [
     {
-      "t": "statement",
+      "t": "hero",
+      "art": {
+        "type": "shield",
+        "variant": "warning"
+      },
       "lines": [
         "Medical trip?",
         "*Scam-proof* it",
         "in 20 seconds."
       ],
-      "dur": 2.8,
+      "dur": 3.2,
       "bg": "navy"
     },
     {
@@ -30,7 +34,11 @@ export default episode({
       "mode": "check",
       "bg": "lime",
       "step": 0.75,
-      "foot": "Organ transplants in India are regulated by law; paying for an organ is illegal (Government of India)."
+      "foot": "Organ transplants in India are regulated by law; paying for an organ is illegal (Government of India).",
+      "art": {
+        "type": "shield",
+        "variant": "warning"
+      }
     },
     {
       "t": "statement",
@@ -40,6 +48,17 @@ export default episode({
         "and ask us."
       ],
       "dur": 2.6,
+      "bg": "navy",
+      "art": {
+        "type": "phone"
+      }
+    },
+    {
+      "t": "poll",
+      "q": "Have you seen a medical scam?",
+      "a": "Yes",
+      "b": "No",
+      "dur": 2.8,
       "bg": "navy"
     }
   ],
@@ -54,5 +73,6 @@ export default episode({
     "Organ transplant rules for foreigners: Government of India (NOTTO / MoHFW letter, 2024)",
     "Accreditation check advice: Curavia safety guide"
   ],
-  "share": "someone planning a medical trip"
+  "share": "someone planning a medical trip",
+  "hook": "warning"
 });

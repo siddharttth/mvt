@@ -9,13 +9,17 @@ export default episode({
   "title": "Meet the one person who looks after you",
   "scenes": [
     {
-      "t": "statement",
+      "t": "hero",
+      "art": {
+        "type": "meet",
+        "variant": "handshake"
+      },
       "lines": [
         "*1* coordinator.",
         "From the airport",
         "to the *flight home*."
       ],
-      "dur": 2.8,
+      "dur": 3.4,
       "bg": "navy"
     },
     {
@@ -49,7 +53,18 @@ export default episode({
         "*updates* too."
       ],
       "dur": 2.6,
-      "bg": "navy"
+      "bg": "navy",
+      "art": {
+        "type": "phone"
+      }
+    },
+    {
+      "t": "poll",
+      "q": "Want one person to call?",
+      "a": "Yes please",
+      "b": "I'm fine alone",
+      "dur": 2.8,
+      "bg": "lime"
     }
   ],
   "next": "How to read a hospital quote",
@@ -62,5 +77,6 @@ export default episode({
   "sources": [
     "One coordinator, airport to flight home: Curavia service description (conversation is an illustrated example)"
   ],
-  "share": "someone travelling alone for treatment"
+  "share": "someone travelling alone for treatment",
+  "hook": "visual: meeting"
 });

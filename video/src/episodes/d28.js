@@ -9,13 +9,16 @@ export default episode({
   "title": "Share your case in 5 minutes",
   "scenes": [
     {
-      "t": "statement",
+      "t": "hero",
+      "art": {
+        "type": "phone"
+      },
       "lines": [
-        "Share your case in",
-        "*5 minutes*.",
+        "Share your case",
+        "in *5 minutes*.",
         "From your phone."
       ],
-      "dur": 2.8,
+      "dur": 3.2,
       "bg": "navy"
     },
     {
@@ -50,6 +53,17 @@ export default episode({
         "or email."
       ],
       "dur": 2.6,
+      "bg": "navy",
+      "art": {
+        "type": "journey"
+      }
+    },
+    {
+      "t": "poll",
+      "q": "Phone or email to sign up?",
+      "a": "Phone",
+      "b": "Email",
+      "dur": 2.8,
       "bg": "navy"
     }
   ],
@@ -63,5 +77,6 @@ export default episode({
   "sources": [
     "Phone or email sign-in; about 5 minutes: Curavia app and website"
   ],
-  "share": "someone who needs help getting started"
+  "share": "someone who needs help getting started",
+  "hook": "phone"
 });

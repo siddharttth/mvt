@@ -21,7 +21,7 @@ Curavia arranges and coordinates your stay; treatment is given by the hospital. 
 
 ## Alt text
 
-An animated vertical video with music. It shows a counter climbing to 28%; a myth card flipping to a fact: "My insurance will pay for surgery abroad."; a list titled "Ask your insurer 3 things", then the Curavia logo with "Share your case. It's free."
+An animated vertical video with music. It shows a myth card flipping to a fact: "My insurance will pay for surgery abroad."; a list titled "Ask your insurer 3 things", then the Curavia logo with "Share your case. It's free."
 
 ## Sources and checks (before you post)
 

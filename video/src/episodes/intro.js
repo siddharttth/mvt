@@ -5,7 +5,7 @@ export default episode({
   id: "intro", day: 0, audience: "all", slug: "intro", audienceTag: "", title: "Curavia is here",
   cover: { line: "Where care *crosses* borders", sub: "30 days. 30 things. Starting tomorrow." },
   scenes: [
-    { t: "numberHook", tag: "POV", lead: "You've been waiting", to: 54, unit: "weeks", sub: "for a knee operation.", foot: "Canada, orthopaedic surgery: median wait from GP referral to treatment, 53.6 weeks. Fraser Institute, Waiting Your Turn 2026.", dur: 3.2 },
+    { t: "hero", tag: "POV: you've been waiting", art: { type: "treatment", kind: "knee" }, artW: 640, counter: { to: 54, label: "weeks" }, lines: ["for a knee operation."], foot: "Canada, orthopaedic surgery: median wait from GP referral to treatment, 53.6 weeks. Fraser Institute, Waiting Your Turn 2026.", dur: 3.6 },
     { t: "numberHook", tag: "OR", lead: "Or a bill like", prefix: "$", to: 30000, suffix: "+", sub: "to replace one knee in the *US*.", foot: "Self-pay, indicative range $30,000 to $50,000, procedure only. From public price guides.", bg: "lime", dur: 2.8, count: 1.1 },
     { t: "route", title: "There's a *third* option.", origins: ["New York", "Toronto", "London"], dur: 3.4 },
     { t: "chat", n: 1, title: "Tell us your case.", pillText: "Free. About 5 minutes.", bubbles: [{ from: "team", text: "Hi, I'm from the Curavia team. What's going on?" }, { from: "you", text: "Right knee. Six years of pain." }, { from: "you", file: "Knee MRI.pdf" }, { from: "team", text: "Got it. A coordinator reads your case within a day." }], dur: 4.2 },

@@ -9,15 +9,17 @@ export default episode({
   "title": "Is surgery abroad safe?",
   "scenes": [
     {
-      "t": "statement",
+      "t": "hero",
+      "art": {
+        "type": "shield",
+        "variant": "checks"
+      },
       "lines": [
         "Is surgery abroad",
-        "*safe*?",
-        "5 checks before you book."
+        "*safe*? 5 checks."
       ],
-      "dur": 2.8,
-      "bg": "navy",
-      "tag": "Safety"
+      "dur": 3.2,
+      "bg": "lime"
     },
     {
       "t": "list",
@@ -40,6 +42,14 @@ export default episode({
       "dur": 4.4,
       "bg": "navy",
       "source": "US CDC Yellow Book, medical tourism."
+    },
+    {
+      "t": "poll",
+      "q": "Which check do you trust most?",
+      "a": "Accreditation",
+      "b": "A written quote",
+      "dur": 2.8,
+      "bg": "lime"
     }
   ],
   "next": "Scam-proof your medical trip",
@@ -53,5 +63,6 @@ export default episode({
     "Risks, accreditation note: US CDC Yellow Book, medical tourism",
     "NABH, JCI: check on the accreditors' own sites"
   ],
-  "share": "someone thinking about surgery abroad"
+  "share": "someone thinking about surgery abroad",
+  "hook": "checklist shield"
 });

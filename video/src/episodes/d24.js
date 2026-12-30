@@ -9,13 +9,47 @@ export default episode({
   "title": "Why India? Not only price",
   "scenes": [
     {
-      "t": "statement",
+      "t": "hero",
+      "art": {
+        "type": "globe",
+        "from": [
+          10,
+          8
+        ],
+        "to": [
+          70,
+          20
+        ],
+        "arcs": [
+          [
+            "nairobi",
+            "delhi"
+          ],
+          [
+            "accra",
+            "mumbai"
+          ]
+        ],
+        "pins": [
+          {
+            "name": "India",
+            "at": [
+              78,
+              22
+            ],
+            "big": true
+          }
+        ],
+        "highlight": {
+          "india": "#35858E"
+        }
+      },
       "lines": [
         "Why India?",
         "It's *not only*",
         "about price."
       ],
-      "dur": 2.8,
+      "dur": 3.4,
       "bg": "navy"
     },
     {
@@ -29,7 +63,10 @@ export default episode({
       ],
       "mode": "check",
       "bg": "lime",
-      "step": 0.72
+      "step": 0.72,
+      "art": {
+        "type": "journey"
+      }
     },
     {
       "t": "statement",
@@ -38,6 +75,14 @@ export default episode({
         "Decide *later*."
       ],
       "dur": 2.6,
+      "bg": "navy"
+    },
+    {
+      "t": "poll",
+      "q": "Why would you travel?",
+      "a": "A specialist",
+      "b": "Speed",
+      "dur": 2.8,
       "bg": "navy"
     }
   ],
@@ -51,5 +96,6 @@ export default episode({
   "sources": [
     "Service features: Curavia; accreditations are reported by each hospital: verify on NABH / JCI sites"
   ],
-  "share": "someone who thinks India is only about price"
+  "share": "someone who thinks India is only about price",
+  "hook": "globe"
 });

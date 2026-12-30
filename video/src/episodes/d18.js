@@ -9,15 +9,19 @@ export default episode({
   "title": "Back pain: 3 signs that can't wait",
   "scenes": [
     {
-      "t": "statement",
+      "t": "hero",
+      "art": {
+        "type": "treatment",
+        "kind": "spine",
+        "extra": "warning"
+      },
       "lines": [
         "Back pain?",
-        "*3 signs* can't wait",
-        "for a flight."
+        "*3 signs* can't",
+        "wait for a flight."
       ],
-      "dur": 2.8,
-      "bg": "navy",
-      "tag": "Spine"
+      "dur": 3.2,
+      "bg": "lime"
     },
     {
       "t": "list",
@@ -49,6 +53,17 @@ export default episode({
         "not just the report."
       ],
       "dur": 3.0,
+      "bg": "navy",
+      "art": {
+        "type": "phone"
+      }
+    },
+    {
+      "t": "poll",
+      "q": "Have you ignored back pain?",
+      "a": "Yes",
+      "b": "Never",
+      "dur": 2.8,
       "bg": "navy"
     }
   ],
@@ -62,5 +77,6 @@ export default episode({
   "sources": [
     "Red flags and MRI images advice: Curavia spine surgery guide"
   ],
-  "share": "anyone with back pain"
+  "share": "anyone with back pain",
+  "hook": "warning"
 });

@@ -14,7 +14,7 @@ export default function cover(ctx, root, s) {
   const dayEl = h("div", { style: serif(ctx.land ? 190 : 250, { color: P.dark ? C.teal : C.teal, lineHeight: 0.9, fontStyle: "italic" }) }, day ? `Day ${String(day).padStart(2, "0")}` : "Launch");
   const title = h("div", { style: serif(ctx.land ? 128 : 152, { lineHeight: 1.0 }) }, ...String(line).split("*").map((p, i) => (i % 2 ? h("em", { style: { color: P.em } }, p) : p)));
   const subEl = sub ? h("div", { style: { fontSize: (ctx.land ? 40 : 46) + "px", fontWeight: 700, color: P.muted, lineHeight: 1.25, maxWidth: "900px" } }, sub) : null;
-  const tag = pill(audience === "africa" ? "For Kenya · Ghana · Tanzania · Uganda · South Africa" : audience === "west" ? "For the US · Canada · UK" : "Where care crosses borders", C.teal, "#fff", ctx.land ? 26 : 30);
+  const tag = pill(audience === "africa" ? "For Kenya · Ghana · Nigeria · South Africa" : audience === "west" ? "For the US · Canada · UK" : "Where care crosses borders", C.teal, "#fff", ctx.land ? 26 : 30);
   tag.style.letterSpacing = ".08em";
   L.a.append(top, dayEl, title, ...(subEl ? [subEl] : []), tag);
   return { dur: 1, bg: P.bg, cues: [], update() {} };

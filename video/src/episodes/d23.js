@@ -9,13 +9,53 @@ export default episode({
   "title": "10 hospitals, 5 cities",
   "scenes": [
     {
-      "t": "numberHook",
-      "tag": "Our network",
-      "lead": "Hospitals we work with, in India:",
-      "to": 10,
-      "unit": "in 5 cities",
-      "foot": "Gurugram, New Delhi, Mumbai, Chennai and Bengaluru.",
-      "dur": 3.4
+      "t": "hero",
+      "art": {
+        "type": "flatMap",
+        "center": [
+          80,
+          22
+        ],
+        "scale": 1000,
+        "highlight": {
+          "india": "#35858E"
+        },
+        "pins": [
+          {
+            "name": "Delhi",
+            "at": "delhi",
+            "side": "r"
+          },
+          {
+            "name": "Mumbai",
+            "at": "mumbai",
+            "side": "l"
+          },
+          {
+            "name": "Chennai",
+            "at": "chennai",
+            "side": "r",
+            "dy": 12
+          },
+          {
+            "name": "Bengaluru",
+            "at": "bengaluru",
+            "side": "l",
+            "dy": 6
+          }
+        ]
+      },
+      "lines": [
+        "hospitals we work",
+        "with in India."
+      ],
+      "dur": 3.8,
+      "bg": "navy",
+      "counter": {
+        "to": 10,
+        "label": "in 5 cities"
+      },
+      "foot": "Gurugram, New Delhi, Mumbai, Chennai and Bengaluru."
     },
     {
       "t": "stats",
@@ -32,7 +72,11 @@ export default episode({
       ],
       "foot": "Details are provided by each hospital.",
       "dur": 3.8,
-      "bg": "navy"
+      "bg": "navy",
+      "art": {
+        "type": "hospital",
+        "variant": "network"
+      }
     },
     {
       "t": "statement",
@@ -42,6 +86,14 @@ export default episode({
         "*2 or 3* hospitals."
       ],
       "dur": 3.0,
+      "bg": "lime"
+    },
+    {
+      "t": "poll",
+      "q": "Which city first?",
+      "a": "Delhi NCR",
+      "b": "Mumbai",
+      "dur": 2.8,
       "bg": "lime"
     }
   ],
@@ -55,5 +107,6 @@ export default episode({
   "sources": [
     "10 hospitals, 5 cities, 73 doctors: Curavia hospitals directory, Dec 2026 (recount before posting)"
   ],
-  "share": "someone choosing a hospital"
+  "share": "someone choosing a hospital",
+  "hook": "stat on a map"
 });

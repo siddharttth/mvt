@@ -9,14 +9,17 @@ export default episode({
   "title": "Choose by name, not brochure",
   "scenes": [
     {
-      "t": "statement",
+      "t": "hero",
+      "art": {
+        "type": "profiles"
+      },
       "lines": [
         "Choose your surgeon",
         "by *name*,",
         "not brochure."
       ],
-      "dur": 2.8,
-      "bg": "navy"
+      "dur": 3.2,
+      "bg": "lime"
     },
     {
       "t": "list",
@@ -30,7 +33,10 @@ export default episode({
       "mode": "check",
       "bg": "lime",
       "step": 0.65,
-      "foot": "Details come from each hospital's own listings."
+      "foot": "Details come from each hospital's own listings.",
+      "art": {
+        "type": "profiles"
+      }
     },
     {
       "t": "statement",
@@ -40,7 +46,18 @@ export default episode({
         "before you decide."
       ],
       "dur": 3.0,
-      "bg": "navy"
+      "bg": "navy",
+      "art": {
+        "type": "videocall"
+      }
+    },
+    {
+      "t": "poll",
+      "q": "How do you choose a surgeon?",
+      "a": "Name and expertise",
+      "b": "A recommendation",
+      "dur": 2.8,
+      "bg": "lime"
     }
   ],
   "next": "Share your case in 5 minutes",
@@ -53,5 +70,6 @@ export default episode({
   "sources": [
     "Doctor listings and video call with the doctor: Curavia hospitals directory and journey"
   ],
-  "share": "someone choosing a surgeon"
+  "share": "someone choosing a surgeon",
+  "hook": "profiles"
 });

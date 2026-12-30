@@ -9,12 +9,15 @@ export default episode({
   "title": "You don't have to go alone",
   "scenes": [
     {
-      "t": "statement",
+      "t": "hero",
+      "art": {
+        "type": "family"
+      },
       "lines": [
-        "You don't have to",
-        "go *alone*."
+        "You don't have",
+        "to go *alone*."
       ],
-      "dur": 2.6,
+      "dur": 3.2,
       "bg": "navy"
     },
     {
@@ -41,7 +44,12 @@ export default episode({
       "mode": "timeline",
       "bg": "lime",
       "step": 0.62,
-      "foot": "Attendant visa: up to two per patient (official Indian e-Visa portal)."
+      "foot": "Attendant visa: up to two per patient (official Indian e-Visa portal).",
+      "art": {
+        "type": "meet",
+        "variant": "airport",
+        "name": "HELLO"
+      }
     },
     {
       "t": "statement",
@@ -50,6 +58,17 @@ export default episode({
         "with *someone*",
         "beside you."
       ],
+      "dur": 2.8,
+      "bg": "navy",
+      "art": {
+        "type": "videocall"
+      }
+    },
+    {
+      "t": "poll",
+      "q": "Would you travel with family?",
+      "a": "Yes, always",
+      "b": "I'd go alone",
       "dur": 2.8,
       "bg": "navy"
     }
@@ -65,5 +84,6 @@ export default episode({
     "Up to two attendants per patient: indianvisaonline.gov.in",
     "Family updates from the coordinator: Curavia service description"
   ],
-  "share": "the family member who would go with you"
+  "share": "the family member who would go with you",
+  "hook": "visual: family"
 });

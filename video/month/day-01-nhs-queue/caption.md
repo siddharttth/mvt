@@ -23,7 +23,7 @@ Curavia arranges and coordinates your stay; treatment is given by the hospital. 
 
 ## Alt text
 
-An animated vertical video with music. It shows a counter climbing to 7.4 million; counting statistics; the words "You can wait. Or you can get a second opinion in 72 hours."; a list titled "How it works", then the Curavia logo with "Share your case. It's free."
+An animated vertical video with music. It shows counting statistics; the words "You can wait. Or you can get a second opinion in 72 hours."; a list titled "How it works", then the Curavia logo with "Share your case. It's free."
 
 ## Sources and checks (before you post)
 

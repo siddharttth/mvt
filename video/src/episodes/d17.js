@@ -9,15 +9,18 @@ export default episode({
   "title": "Hip replacement: how long do you stay?",
   "scenes": [
     {
-      "t": "statement",
+      "t": "hero",
+      "art": {
+        "type": "treatment",
+        "kind": "hip"
+      },
       "lines": [
-        "Hip replacement",
-        "in India:",
-        "*how long* do you stay?"
+        "Hip replacement:",
+        "*how long*",
+        "do you stay?"
       ],
-      "dur": 2.8,
-      "bg": "navy",
-      "tag": "Hip"
+      "dur": 3.2,
+      "bg": "navy"
     },
     {
       "t": "list",
@@ -47,7 +50,11 @@ export default episode({
       "mode": "timeline",
       "bg": "lime",
       "step": 0.62,
-      "foot": "Typical pattern, from Curavia's hip replacement guide."
+      "foot": "Typical pattern, from Curavia's hip replacement guide.",
+      "art": {
+        "type": "treatment",
+        "kind": "hip"
+      }
     },
     {
       "t": "statement",
@@ -58,7 +65,22 @@ export default episode({
       ],
       "dur": 3.0,
       "bg": "navy",
-      "foot": "Typical. Your surgeon sets your dates."
+      "foot": "Typical. Your surgeon sets your dates.",
+      "art": {
+        "type": "calendar",
+        "days": 14,
+        "total": 21,
+        "label": "About 2 to 3 weeks",
+        "flyAfter": false
+      }
+    },
+    {
+      "t": "poll",
+      "q": "How long could you stay away?",
+      "a": "2 weeks",
+      "b": "3 weeks or more",
+      "dur": 2.8,
+      "bg": "lime"
     }
   ],
   "next": "Back pain: 3 signs that can't wait",
@@ -71,5 +93,6 @@ export default episode({
   "sources": [
     "2 to 3 weeks, typical stay: Curavia hip replacement guide"
   ],
-  "share": "someone waiting for a hip replacement"
+  "share": "someone waiting for a hip replacement",
+  "hook": "treatment art"
 });

@@ -1,6 +1,6 @@
 /** Tiny DOM helpers. Scenes build their elements once, then only restyle them per frame. */
 export function h(tag, props = {}, ...kids) {
-  const ns = ["svg", "path", "circle", "rect", "line", "g", "ellipse", "polyline", "text"].includes(tag) ? "http://www.w3.org/2000/svg" : null;
+  const ns = ["svg", "path", "circle", "rect", "line", "g", "ellipse", "polyline", "polygon", "text", "defs", "clipPath", "linearGradient", "stop", "tspan", "image"].includes(tag) ? "http://www.w3.org/2000/svg" : null;
   const el = ns ? document.createElementNS(ns, tag) : document.createElement(tag);
   for (const [k, v] of Object.entries(props)) {
     if (k === "style") Object.assign(el.style, v);
@@ -16,7 +16,7 @@ export const box = (el, x, y, w, hgt) => { Object.assign(el.style, { position: "
 /** Opacity, translate, scale and rotate in one call. */
 export const put = (el, { o = 1, x = 0, y = 0, s = 1, r = 0 } = {}) => { el.style.opacity = o; el.style.transform = `translate(${x}px, ${y}px) scale(${s}) rotate(${r}deg)`; };
 
-const ICONS = {
+export const ICONS = {
   plane: "M10.5 13.5 3 11l1-2 8 .5 5-5c1-1 3-1 3 .5s-1 2.5-2 3.5l-4 4 .5 8-2 1-2.5-7.5L7 17l.5 3-1.5 1-2-4-3-1.5 1-1.5 3 .5z",
   hospital: "M4 21V5h16v16M2 21h20M12 8v6M9 11h6M10 21v-4h4v4",
   bed: "M3 18V6M3 14h18v4M3 11h18v3M7 11V9h5v2",

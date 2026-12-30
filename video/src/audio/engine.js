@@ -105,6 +105,8 @@ export async function renderTrack(meta) {
     tick(t) { osc("sine", 2300, t, 0.025, sfxBus, 0.12, 0.001); },
     pop(t) { osc("sine", 540, t, 0.1, sfxBus, 0.22, 0.003, 820); },
     chime(t) { osc("sine", 988, t, 0.55, sfxBus, 0.15, 0.003); osc("sine", 1480, t + 0.07, 0.6, sfxBus, 0.11, 0.003); osc("triangle", 1976, t + 0.07, 0.3, sfxBus, 0.04, 0.003); const s = ctx.createGain(); },
+    stamp(t) { osc("sine", 150, t, 0.3, sfxBus, 1.0, 0.001, 48); const g = ctx.createGain(), bp = ctx.createBiquadFilter(), n = noise(t, 0.12); bp.type = "bandpass"; bp.frequency.value = 900; env(g, t, 0.001, 0.5, 0.09); n.connect(bp); bp.connect(g); g.connect(sfxBus); g.connect(verbSend); },
+    ding(t) { osc("sine", 1318, t, 0.9, sfxBus, 0.16, 0.002); osc("sine", 1976, t, 0.7, sfxBus, 0.08, 0.002); },
     riser(t) { const g = ctx.createGain(), hp = ctx.createBiquadFilter(), n = noise(t, 1.5); hp.type = "highpass"; hp.frequency.setValueAtTime(400, t); hp.frequency.exponentialRampToValueAtTime(7000, t + 1.35);
       g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.32, t + 1.35); g.gain.linearRampToValueAtTime(0.0001, t + 1.5); n.connect(hp); hp.connect(g); g.connect(sfxBus); g.connect(verbSend); },
   };

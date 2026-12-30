@@ -19,7 +19,7 @@ Curavia arranges and coordinates your stay; treatment is given by the hospital. 
 
 ## Alt text
 
-An animated vertical video with music. It shows the words "5 questions every hospital must answer."; a list titled "Ask them all five"; the words "Curavia asks them for you. Then you compare.", then the Curavia logo with "Share your case. It's free."
+An animated vertical video with music. It shows a list titled "Ask them all five"; the words "Curavia asks them for you. Then you compare.", then the Curavia logo with "Share your case. It's free."
 
 ## Sources and checks (before you post)
 

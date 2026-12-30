@@ -19,7 +19,7 @@ Curavia arranges and coordinates your stay; treatment is given by the hospital. 
 
 ## Alt text
 
-An animated vertical video with music. It shows the words "IVF in India: what the law says for foreigners."; a list titled "Know before you plan"; a myth card flipping to a fact: "One cycle guarantees a pregnancy.", then the Curavia logo with "Share your case. It's free."
+An animated vertical video with music. It shows a list titled "Know before you plan"; a myth card flipping to a fact: "One cycle guarantees a pregnancy.", then the Curavia logo with "Share your case. It's free."
 
 ## Sources and checks (before you post)
 

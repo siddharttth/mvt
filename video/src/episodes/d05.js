@@ -9,15 +9,18 @@ export default episode({
   "title": "5 questions every hospital must answer",
   "scenes": [
     {
-      "t": "statement",
+      "t": "hero",
+      "art": {
+        "type": "hospital",
+        "variant": "questions"
+      },
       "lines": [
         "5 questions",
         "*every* hospital",
         "must answer."
       ],
-      "dur": 2.6,
-      "bg": "navy",
-      "tag": "Checklist"
+      "dur": 3.2,
+      "bg": "lime"
     },
     {
       "t": "list",
@@ -41,7 +44,18 @@ export default episode({
         "Then you compare."
       ],
       "dur": 2.8,
-      "bg": "navy"
+      "bg": "navy",
+      "art": {
+        "type": "reports"
+      }
+    },
+    {
+      "t": "poll",
+      "q": "What matters most when you choose?",
+      "a": "Price",
+      "b": "The surgeon",
+      "dur": 2.8,
+      "bg": "lime"
     }
   ],
   "next": "Someone holds a sign with your name",
@@ -54,5 +68,6 @@ export default episode({
   "sources": [
     "Question list: Curavia treatment guides (hospital questions)"
   ],
-  "share": "someone comparing hospitals"
+  "share": "someone comparing hospitals",
+  "hook": "question"
 });

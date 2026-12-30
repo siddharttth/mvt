@@ -9,12 +9,15 @@ export default episode({
   "title": "You flew home. Now what?",
   "scenes": [
     {
-      "t": "statement",
+      "t": "hero",
+      "art": {
+        "type": "videocall"
+      },
       "lines": [
         "You flew home.",
         "*Now what?*"
       ],
-      "dur": 2.4,
+      "dur": 3.2,
       "bg": "navy"
     },
     {
@@ -47,6 +50,17 @@ export default episode({
         "at the *airport*."
       ],
       "dur": 2.8,
+      "bg": "navy",
+      "art": {
+        "type": "phone"
+      }
+    },
+    {
+      "t": "poll",
+      "q": "After you fly home, what matters?",
+      "a": "Video check-ups",
+      "b": "My records",
+      "dur": 2.8,
       "bg": "navy"
     }
   ],
@@ -60,5 +74,6 @@ export default episode({
   "sources": [
     "Video check-ups, records, staying in touch: Curavia service description"
   ],
-  "share": "someone recovering at home"
+  "share": "someone recovering at home",
+  "hook": "open loop"
 });

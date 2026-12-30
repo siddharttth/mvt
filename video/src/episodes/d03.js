@@ -9,14 +9,23 @@ export default episode({
   "title": "28% skipped care",
   "scenes": [
     {
-      "t": "numberHook",
-      "tag": "USA",
-      "lead": "of US adults skipped care because of *cost*",
-      "to": 28,
-      "suffix": "%",
-      "sub": "in the past year.",
-      "foot": "KFF, May 2026.",
-      "dur": 3.2
+      "t": "hero",
+      "art": {
+        "type": "peopleGrid",
+        "lit": 28
+      },
+      "lines": [
+        "of US adults skipped care",
+        "because of cost."
+      ],
+      "dur": 3.8,
+      "bg": "lime",
+      "counter": {
+        "to": 28,
+        "suffix": "%",
+        "label": "in the past year"
+      },
+      "foot": "KFF, May 2026."
     },
     {
       "t": "mythFact",
@@ -36,7 +45,19 @@ export default episode({
       ],
       "mode": "number",
       "bg": "lime",
-      "step": 0.62
+      "step": 0.62,
+      "art": {
+        "type": "shield",
+        "variant": "checks"
+      }
+    },
+    {
+      "t": "poll",
+      "q": "Have you skipped care because of cost?",
+      "a": "Yes",
+      "b": "No",
+      "dur": 2.8,
+      "bg": "lime"
     }
   ],
   "next": "India visa in 4 steps",
@@ -50,5 +71,6 @@ export default episode({
     "28% skipped or postponed care because of cost, past year: KFF, May 2026",
     "Medicare usually doesn't cover care outside the US: Medicare.gov"
   ],
-  "share": "anyone who has put off care because of cost"
+  "share": "anyone who has put off care because of cost",
+  "hook": "visual: 100 people"
 });

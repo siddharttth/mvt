@@ -19,7 +19,7 @@ Curavia arranges and coordinates your stay; treatment is given by the hospital. 
 
 ## Alt text
 
-An animated vertical video with music. It shows the words "Choose your surgeon by name, not brochure."; a list titled "For every doctor you see"; the words "Then talk to them by video before you decide.", then the Curavia logo with "Share your case. It's free."
+An animated vertical video with music. It shows a list titled "For every doctor you see"; the words "Then talk to them by video before you decide.", then the Curavia logo with "Share your case. It's free."
 
 ## Sources and checks (before you post)
 

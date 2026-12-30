@@ -9,14 +9,24 @@ export default episode({
   "title": "No flying for 10 days",
   "scenes": [
     {
-      "t": "numberHook",
-      "tag": "US CDC",
-      "lead": "The CDC says *no flying* for",
-      "to": 10,
-      "unit": "days",
-      "sub": "after chest or abdominal surgery.",
-      "foot": "US CDC Yellow Book, medical tourism. Your surgeon decides your flight date.",
-      "dur": 3.6
+      "t": "hero",
+      "art": {
+        "type": "calendar",
+        "days": 10,
+        "total": 14,
+        "label": "No flying"
+      },
+      "lines": [
+        "after chest or abdominal",
+        "surgery (US CDC)."
+      ],
+      "dur": 3.8,
+      "bg": "lime",
+      "counter": {
+        "to": 10,
+        "label": "days"
+      },
+      "foot": "US CDC Yellow Book, medical tourism. Your surgeon decides your flight date."
     },
     {
       "t": "list",
@@ -41,7 +51,18 @@ export default episode({
       ],
       "mode": "timeline",
       "bg": "lime",
-      "step": 0.62
+      "step": 0.62,
+      "art": {
+        "type": "journey"
+      }
+    },
+    {
+      "t": "poll",
+      "q": "Did you know the 10-day rule?",
+      "a": "Yes",
+      "b": "No, new to me",
+      "dur": 2.8,
+      "bg": "lime"
     }
   ],
   "next": "Cancer: get an opinion first",
@@ -54,5 +75,6 @@ export default episode({
   "sources": [
     "No flying for 10 days after chest or abdominal surgery: US CDC Yellow Book, medical tourism"
   ],
-  "share": "someone planning surgery abroad"
+  "share": "someone planning surgery abroad",
+  "hook": "stat + calendar"
 });

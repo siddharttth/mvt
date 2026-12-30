@@ -9,15 +9,18 @@ export default episode({
   "title": "IVF in India: what the law says",
   "scenes": [
     {
-      "t": "statement",
+      "t": "hero",
+      "art": {
+        "type": "treatment",
+        "kind": "ivf"
+      },
       "lines": [
         "IVF in India:",
         "*what the law says*",
         "for foreigners."
       ],
-      "dur": 3.0,
-      "bg": "navy",
-      "tag": "IVF"
+      "dur": 3.2,
+      "bg": "lime"
     },
     {
       "t": "list",
@@ -31,7 +34,11 @@ export default episode({
       "mode": "check",
       "bg": "lime",
       "step": 0.75,
-      "foot": "Curavia IVF guide. Confirm your eligibility with the clinic."
+      "foot": "Curavia IVF guide. Confirm your eligibility with the clinic.",
+      "art": {
+        "type": "treatment",
+        "kind": "ivf"
+      }
     },
     {
       "t": "mythFact",
@@ -40,6 +47,14 @@ export default episode({
       "dur": 4.2,
       "bg": "navy",
       "source": "Curavia IVF guide."
+    },
+    {
+      "t": "poll",
+      "q": "Would you start IVF abroad?",
+      "a": "Yes",
+      "b": "Not sure",
+      "dur": 2.8,
+      "bg": "navy"
     }
   ],
   "next": "Meet the one person who looks after you",
@@ -52,5 +67,6 @@ export default episode({
   "sources": [
     "ART Act 2021, age limits, surrogacy not open to foreign nationals: Curavia IVF guide and legal summaries (clinic to confirm)"
   ],
-  "share": "someone starting IVF"
+  "share": "someone starting IVF",
+  "hook": "myth"
 });

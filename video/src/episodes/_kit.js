@@ -11,7 +11,7 @@ const AFRO = [
   [{ d: 2, q: "min9" }, { d: 7, q: "dom" }, { d: 0, q: "maj7" }, { d: 9, q: "min7" }],
 ];
 const DISC = "Curavia arranges and coordinates your stay; treatment is given by the hospital. General information, not medical advice.";
-export const TAGS = { west: "For the US · Canada · UK", africa: "For Kenya · Ghana · Tanzania · Uganda · South Africa" };
+export const TAGS = { west: "For the US · Canada · UK", africa: "For Kenya · Ghana · Nigeria · South Africa" };
 
 export function episode(o) {
   const { day, audience } = o;

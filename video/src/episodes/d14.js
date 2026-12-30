@@ -9,12 +9,48 @@ export default episode({
   "title": "Kenya: 9,357",
   "scenes": [
     {
-      "t": "numberHook",
-      "tag": "Kenya",
-      "lead": "medical-purpose arrivals from Kenya to India in 2025:",
-      "to": 9357,
-      "foot": "India Ministry of Tourism data via Business Today / ThePrint: Kenya among India's top 10 medical-visitor countries, 2025.",
-      "dur": 3.6
+      "t": "hero",
+      "art": {
+        "type": "flatMap",
+        "center": [
+          40,
+          -4
+        ],
+        "scale": 780,
+        "highlight": {
+          "kenya": "#35858E",
+          "india": "#35858E"
+        },
+        "pins": [
+          {
+            "name": "Nairobi",
+            "at": "nairobi",
+            "side": "l"
+          },
+          {
+            "name": "Mumbai",
+            "at": "mumbai",
+            "side": "r"
+          }
+        ],
+        "arcs": [
+          [
+            "nairobi",
+            "mumbai"
+          ]
+        ]
+      },
+      "lines": [
+        "medical-purpose arrivals",
+        "from Kenya, 2025."
+      ],
+      "dur": 3.8,
+      "bg": "navy",
+      "counter": {
+        "to": 9357,
+        "label": "to India"
+      },
+      "foot": "India Ministry of Tourism data via Business Today / ThePrint: Kenya among India's top 10 medical-visitor countries."
     },
     {
       "t": "statement",
@@ -45,6 +81,14 @@ export default episode({
       ],
       "foot": "Example conversation.",
       "bg": "navy"
+    },
+    {
+      "t": "poll",
+      "q": "Which country next?",
+      "a": "Ghana",
+      "b": "Tanzania",
+      "dur": 2.8,
+      "bg": "navy"
     }
   ],
   "next": "Knee replacement: what moves the price",
@@ -57,5 +101,6 @@ export default episode({
   "sources": [
     "Kenya 9,357 medical-purpose arrivals, 2025, top 10: Ministry of Tourism data via Business Today / ThePrint (re-check)"
   ],
-  "share": "someone in Kenya who needs a specialist"
+  "share": "someone in Kenya who needs a specialist",
+  "hook": "stat on a map"
 });

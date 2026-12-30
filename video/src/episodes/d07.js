@@ -9,22 +9,16 @@ export default episode({
   "title": "What does Curavia cost you?",
   "scenes": [
     {
-      "t": "statement",
+      "t": "hero",
+      "art": {
+        "type": "tag",
+        "text": "$0"
+      },
       "lines": [
         "What does",
-        "*Curavia*",
-        "cost you?"
+        "*Curavia* cost you?"
       ],
-      "dur": 2.6,
-      "bg": "navy"
-    },
-    {
-      "t": "statement",
-      "lines": [
-        "*$0*",
-        "to share your case."
-      ],
-      "dur": 2.6,
+      "dur": 3.2,
       "bg": "lime"
     },
     {
@@ -50,6 +44,14 @@ export default episode({
       },
       "bg": "lime",
       "dur": 6.0
+    },
+    {
+      "t": "poll",
+      "q": "Does *free* to share change things?",
+      "a": "Yes, I'd try it",
+      "b": "I'd want to know more",
+      "dur": 2.8,
+      "bg": "lime"
     }
   ],
   "next": "You don't have to go alone",
@@ -62,5 +64,6 @@ export default episode({
   "sources": [
     "Free to share your case; you pay for treatment: Curavia FAQ"
   ],
-  "share": "someone who thinks they can't afford to ask"
+  "share": "someone who thinks they can't afford to ask",
+  "hook": "price tag"
 });

@@ -1,4 +1,4 @@
-import { h, put, icon, ease, seg, lerp, scaffold, serif, foot, rise, rich, C } from "../kit.js";
+import { h, put, icon, ease, seg, lerp, scaffold, serif, foot, rise, rich, mountArt, C } from "../kit.js";
 
 /** A list that builds itself, item by item. mode: "check" | "number" | "timeline" (icons joined by a line). */
 export default function list(ctx, root, s) {
@@ -7,6 +7,8 @@ export default function list(ctx, root, s) {
   const { P, S } = L;
   const dur = s.dur ?? 0.9 + items.length * step + hold;
   const head = h("div", { style: serif(S.h1 * (title.length > 26 ? 0.86 : 1)) }, ...String(title).split("*").map((p, i) => (i % 2 ? h("em", { style: { color: P.em } }, p) : p)));
+  const art = mountArt(s.art, P, items.length >= 5 ? 520 : items.length === 4 ? 600 : 680);
+  if (art) L.a.append(art.el);
   L.a.append(head);
   const isel = itemSize ?? (ctx.land ? S.body : S.body * 1.04);
   const nodes = items.map((it, i) => {
@@ -26,6 +28,7 @@ export default function list(ctx, root, s) {
   return {
     dur, bg: P.bg, cues: items.map((_, i) => ({ t: 0.6 + i * step, k: mode === "number" ? "pop" : "chime" })),
     update(t) {
+      if (art) art.update(t);
       rise(head, t, 0.05, { dy: 36, dur: 0.35 });
       nodes.forEach((n, i) => {
         const at = 0.6 + i * step, k = ease.back(seg(t, at, 0.45));

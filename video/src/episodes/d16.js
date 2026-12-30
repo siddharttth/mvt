@@ -9,15 +9,19 @@ export default episode({
   "title": "Heart patients: send these 4 reports",
   "scenes": [
     {
-      "t": "statement",
+      "t": "hero",
+      "art": {
+        "type": "treatment",
+        "kind": "heart",
+        "extra": "ecg"
+      },
       "lines": [
         "Heart patients:",
         "send these",
         "*4 reports* first."
       ],
-      "dur": 2.8,
-      "bg": "navy",
-      "tag": "Heart"
+      "dur": 3.2,
+      "bg": "lime"
     },
     {
       "t": "list",
@@ -31,7 +35,10 @@ export default episode({
       "mode": "check",
       "bg": "lime",
       "step": 0.7,
-      "foot": "Chest pain at rest or fainting needs emergency care where you are."
+      "foot": "Chest pain at rest or fainting needs emergency care where you are.",
+      "art": {
+        "type": "reports"
+      }
     },
     {
       "t": "statement",
@@ -41,6 +48,14 @@ export default episode({
         "for me?"
       ],
       "dur": 3.0,
+      "bg": "navy"
+    },
+    {
+      "t": "poll",
+      "q": "Would you ask for a second opinion first?",
+      "a": "Always",
+      "b": "Sometimes",
+      "dur": 2.8,
       "bg": "navy"
     }
   ],
@@ -54,5 +69,6 @@ export default episode({
   "sources": [
     "Reports and warnings: Curavia heart bypass guide"
   ],
-  "share": "someone with heart disease"
+  "share": "someone with heart disease",
+  "hook": "treatment + ECG"
 });

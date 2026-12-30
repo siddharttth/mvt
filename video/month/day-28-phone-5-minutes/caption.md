@@ -19,7 +19,7 @@ Curavia arranges and coordinates your stay; treatment is given by the hospital. 
 
 ## Alt text
 
-An animated vertical video with music. It shows the words "Share your case in 5 minutes. From your phone."; a phone chat with the Curavia team; the words "Sign up with your phone number or email.", then the Curavia logo with "Share your case. It's free."
+An animated vertical video with music. It shows a phone chat with the Curavia team; the words "Sign up with your phone number or email.", then the Curavia logo with "Share your case. It's free."
 
 ## Sources and checks (before you post)
 

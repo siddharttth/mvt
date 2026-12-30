@@ -9,15 +9,18 @@ export default episode({
   "title": "Cancer: get an opinion first",
   "scenes": [
     {
-      "t": "statement",
+      "t": "hero",
+      "art": {
+        "type": "treatment",
+        "kind": "ribbon"
+      },
       "lines": [
         "Cancer diagnosis?",
         "*Opinion first.*",
         "Travel second."
       ],
-      "dur": 3.0,
-      "bg": "navy",
-      "tag": "Cancer"
+      "dur": 3.2,
+      "bg": "lime"
     },
     {
       "t": "list",
@@ -31,7 +34,10 @@ export default episode({
       "mode": "check",
       "bg": "lime",
       "step": 0.62,
-      "foot": "Curavia cancer guide. General information, not medical advice."
+      "foot": "Curavia cancer guide. General information, not medical advice.",
+      "art": {
+        "type": "reports"
+      }
     },
     {
       "t": "statement",
@@ -42,7 +48,18 @@ export default episode({
       ],
       "dur": 3.0,
       "bg": "navy",
-      "foot": "Don't delay treatment to travel."
+      "foot": "Don't delay treatment to travel.",
+      "art": {
+        "type": "videocall"
+      }
+    },
+    {
+      "t": "poll",
+      "q": "After a diagnosis, first step?",
+      "a": "Second opinion",
+      "b": "Start treatment",
+      "dur": 2.8,
+      "bg": "navy"
     }
   ],
   "next": "72 hours from sharing to opinions",
@@ -55,5 +72,6 @@ export default episode({
   "sources": [
     "Reports to send; do not delay treatment to travel: Curavia cancer treatment guide"
   ],
-  "share": "someone facing a cancer diagnosis"
+  "share": "someone facing a cancer diagnosis",
+  "hook": "contrarian"
 });

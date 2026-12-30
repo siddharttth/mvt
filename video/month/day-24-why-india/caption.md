@@ -19,7 +19,7 @@ Curavia arranges and coordinates your stay; treatment is given by the hospital. 
 
 ## Alt text
 
-An animated vertical video with music. It shows the words "Why India? It's not only about price."; a list titled "What else you get"; the words "Compare first. Decide later.", then the Curavia logo with "Share your case. It's free."
+An animated vertical video with music. It shows a list titled "What else you get"; the words "Compare first. Decide later.", then the Curavia logo with "Share your case. It's free."
 
 ## Sources and checks (before you post)
 

@@ -19,7 +19,7 @@ Curavia arranges and coordinates your stay; treatment is given by the hospital. 
 
 ## Alt text
 
-An animated vertical video with music. It shows the words "Heart patients: send these 4 reports first."; a list titled "Before you travel"; the words "Ask the surgeon: is a stent an option for me?", then the Curavia logo with "Share your case. It's free."
+An animated vertical video with music. It shows a list titled "Before you travel"; the words "Ask the surgeon: is a stent an option for me?", then the Curavia logo with "Share your case. It's free."
 
 ## Sources and checks (before you post)
 

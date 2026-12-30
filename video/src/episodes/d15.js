@@ -9,15 +9,18 @@ export default episode({
   "title": "Knee replacement: what moves the price",
   "scenes": [
     {
-      "t": "statement",
+      "t": "hero",
+      "art": {
+        "type": "treatment",
+        "kind": "knee"
+      },
       "lines": [
         "Knee replacement:",
-        "*5 things* that change",
-        "the price."
+        "*what moves*",
+        "*the price?*"
       ],
-      "dur": 2.8,
-      "bg": "navy",
-      "tag": "Knee"
+      "dur": 3.2,
+      "bg": "navy"
     },
     {
       "t": "list",
@@ -31,7 +34,11 @@ export default episode({
       ],
       "mode": "number",
       "bg": "lime",
-      "step": 0.72
+      "step": 0.72,
+      "art": {
+        "type": "treatment",
+        "kind": "knee"
+      }
     },
     {
       "t": "statement",
@@ -41,7 +48,18 @@ export default episode({
         "And what *isn't*."
       ],
       "dur": 3.0,
-      "bg": "navy"
+      "bg": "navy",
+      "art": {
+        "type": "invoice"
+      }
+    },
+    {
+      "t": "poll",
+      "q": "What would you ask first?",
+      "a": "What's included?",
+      "b": "Who operates?",
+      "dur": 2.8,
+      "bg": "lime"
     }
   ],
   "next": "Heart patients: send these 4 reports",
@@ -54,5 +72,6 @@ export default episode({
   "sources": [
     "Price factors: Curavia knee replacement guide"
   ],
-  "share": "someone with a bad knee"
+  "share": "someone with a bad knee",
+  "hook": "treatment art"
 });

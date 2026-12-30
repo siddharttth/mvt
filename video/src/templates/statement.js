@@ -1,4 +1,4 @@
-import { h, put, ease, seg, scaffold, serif, foot, rise, pill, C } from "../kit.js";
+import { h, put, ease, seg, scaffold, serif, foot, rise, pill, mountArt, C } from "../kit.js";
 
 /** Kinetic type: big words that pop in one by one. Write *word* to colour a word. */
 export default function statement(ctx, root, s) {
@@ -20,12 +20,14 @@ export default function statement(ctx, root, s) {
     block.append(row);
   });
   const note2 = note ? foot(note, P, S) : null;
-  L.a.append(...(tagEl ? [tagEl] : []), block, ...(note2 ? [note2] : []));
+  const art = mountArt(s.art, P, s.artW ?? 780);
+  L.a.append(...(tagEl ? [tagEl] : []), ...(art ? [art.el] : []), block, ...(note2 ? [note2] : []));
   const per = Math.min(0.16, 1.4 / words.length);
   return {
     dur, bg: P.bg, cues: words.map((_, i) => ({ t: 0.04 + i * per, k: i % 2 ? "tick" : "pop" })).filter((_, i) => i % 3 === 0),
     update(t) {
       if (tagEl) put(tagEl, { o: 1 });
+      if (art) art.update(t);
       words.forEach((w, i) => { const at = 0.04 + i * per, k = ease.back(seg(t, at, 0.32)); put(w, { o: ease.out(seg(t, at, 0.16)), y: (1 - k) * 46, s: 0.86 + 0.14 * k }); });
       if (note2) note2.style.opacity = ease.out(seg(t, 0.04 + words.length * per + 0.2, 0.4)) * 0.85;
     },

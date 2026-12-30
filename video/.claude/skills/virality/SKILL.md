@@ -31,3 +31,18 @@ Read `research/virality.md` (Instagram specs, hook evidence) and the fact sheets
 
 ## Check
 `node scripts/lint.mjs` scores each episode against the playbook's 13-point checklist (85 or more ships; a missing source or disclaimer is a hard fail). Fix the notes it prints before rendering.
+
+## Hook types (used in every episode, field `hook`)
+
+Every video opens with a `hero` scene: a moving illustration fills the frame at second 0, with the headline and (for stat hooks) a counting number. Never open on a blank frame or a logo.
+
+| Hook | Use it when | Example |
+|---|---|---|
+| Visual pattern interrupt | the topic can be drawn | queue of people (NHS wait), visa office, a person holding a name sign |
+| Stat on a map or clock | the number is the story | 20+ African countries with no radiotherapy unit; 72 hours |
+| Open-loop question | the answer is in the video | "Is surgery abroad safe? 5 checks." |
+| Warning / stakes | a mistake costs money or health | "Scam-proof your medical trip in 20 seconds." |
+| Contrarian line | there is a common wrong belief | "Cancer diagnosis? Opinion first. Travel second." |
+| Vote (A/B) | the last scene, to earn comments | `poll` scene before the CTA |
+
+Rules: say what to draw, not just what to write (queue = line of people, time = clocks, countries = maps, meeting = two people, airlines = their logos with the no-affiliation line). Keep the hook inside y 350-1480 (Reels UI covers the rest). One idea per video.

@@ -21,7 +21,7 @@ Curavia arranges and coordinates your stay; treatment is given by the hospital. 
 
 ## Alt text
 
-An animated vertical video with music. It shows the words "What does Curavia cost you?"; the words "$0 to share your case."; two columns compared, then the Curavia logo with "Share your case. It's free."
+An animated vertical video with music. It shows two columns compared, then the Curavia logo with "Share your case. It's free."
 
 ## Sources and checks (before you post)
 

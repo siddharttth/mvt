@@ -19,7 +19,7 @@ Curavia arranges and coordinates your stay; treatment is given by the hospital. 
 
 ## Alt text
 
-An animated vertical video with music. It shows the words "Cancer diagnosis? Opinion first. Travel second."; a list titled "Send these 4 things"; the words "Ask your own cancer doctor how fast treatment must start.", then the Curavia logo with "Share your case. It's free."
+An animated vertical video with music. It shows a list titled "Send these 4 things"; the words "Ask your own cancer doctor how fast treatment must start.", then the Curavia logo with "Share your case. It's free."
 
 ## Sources and checks (before you post)
 

@@ -37,8 +37,7 @@ const TOTAL = at;
 const chip = h("div", { style: { position: "absolute", zIndex: 100, left: land ? "110px" : "90px", top: land ? "56px" : "196px", display: "flex", alignItems: "center", gap: "16px", fontFamily: "Jakarta, sans-serif" } },
   h("div", { style: { display: "flex", alignItems: "center", gap: "14px", background: "#fffdf6", color: "#123458", padding: "10px 26px 10px 12px", borderRadius: "999px", fontWeight: 800, fontSize: "28px", letterSpacing: ".04em", boxShadow: "0 6px 20px rgba(18,52,88,.18)" } },
     logoTile(44), ep.day ? `Day ${String(ep.day).padStart(2, "0")} of 30` : "Launch"));
-const aud = h("div", { style: { position: "absolute", zIndex: 100, left: land ? "110px" : "90px", top: land ? "124px" : "264px", fontFamily: "Jakarta, sans-serif", fontWeight: 800, fontSize: land ? "26px" : "24px", letterSpacing: ".07em", textTransform: "uppercase", opacity: 0 } }, ep.audienceTag || "");
-if (!isCover) stage.append(chip, aud);
+if (!isCover) stage.append(chip);
 
 // Sound cues: a whoosh as each scene wipes in, plus whatever the scenes ask for.
 const cues = [];
@@ -58,10 +57,6 @@ window.renderAt = (t) => {
     s.layer.style.clipPath = entering ? `inset(${(1 - ease.inOut(seg(local, 0, TRANSITION))) * 100}% 0 0 0)` : "none";
     s.update(Math.min(local, s.dur));
   });
-  aud.style.opacity = ep.audienceTag ? clamp(Math.min(t / 0.3, (3.4 - t) / 0.4)) * 0.9 : 0;
-  // audience tag colour follows the scene underneath it
-  const cur = layers.findLast((s) => t >= s.start) || layers[0];
-  aud.style.color = cur.bg === "#123458" ? "#8fc9c6" : "#1f6a73";
 };
 window.renderAt(isCover ? 0.5 : 0);
 document.fonts.ready.then(() => { window.__ready = true; });

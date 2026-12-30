@@ -9,14 +9,17 @@ export default episode({
   "title": "30 days, 5 things to remember",
   "scenes": [
     {
-      "t": "statement",
+      "t": "hero",
+      "art": {
+        "type": "journey"
+      },
       "lines": [
         "Day 29.",
         "*5 things*",
         "to remember."
       ],
-      "dur": 2.4,
-      "bg": "navy"
+      "dur": 3.0,
+      "bg": "lime"
     },
     {
       "t": "list",
@@ -30,7 +33,18 @@ export default episode({
       ],
       "mode": "number",
       "bg": "lime",
-      "step": 0.72
+      "step": 0.72,
+      "art": {
+        "type": "journey"
+      }
+    },
+    {
+      "t": "poll",
+      "q": "Which of the 5 mattered most?",
+      "a": "Free to share",
+      "b": "A follow-up plan",
+      "dur": 2.8,
+      "bg": "lime"
     }
   ],
   "next": "Your move",
@@ -43,5 +57,6 @@ export default episode({
   "sources": [
     "Recap of earlier days; sources are on those days"
   ],
-  "share": "someone who has been following along"
+  "share": "someone who has been following along",
+  "hook": "recap"
 });

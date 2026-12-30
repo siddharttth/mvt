@@ -32,3 +32,10 @@ To change a video, edit `src/episodes/dNN.js` (text, numbers, scene order). To p
 - The generated music was verified by measurement (loudness, peaks, spectrum), not by ear. Listen to a few before posting; each day's `music` block in its episode file changes the key, tempo and chords.
 - Re-check anything marked "re-check" in a day's sources (for example the e-visa country count and the Kenya arrivals figure) before posting.
 - The 48 to 72 hour promise is Curavia's own: the team must confirm it.
+
+
+## Illustrations and hooks
+
+Every episode opens with a `hero` scene (illustration + headline, visible at frame 0) and ends with a `poll` scene (A/B question for comments) before the call to action. Illustrations live in `src/art/` (people, queue, meeting, visa office, clocks, calendars, real Natural Earth maps through d3-geo, treatment icons, airline logos). Add one to any scene with `art: { type: "queue" }` (see `src/art/index.js` for types and options). `node scripts/audit.mjs 3` writes frame sheets to `out/audit/` for a visual review of every video.
+
+Airline logos (Ethiopian Airlines, IndiGo) are trademarks of their owners, shown only to name the airlines, with an on-screen no-affiliation line.

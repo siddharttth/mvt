@@ -10,3 +10,5 @@ export { default as stats } from "./stats.js";
 export { default as versus } from "./versus.js";
 export { default as cta } from "./cta.js";
 export { default as cover } from "./cover.js";
+export { default as hero } from "./hero.js";
+export { default as poll } from "./poll.js";

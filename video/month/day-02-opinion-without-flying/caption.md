@@ -21,7 +21,7 @@ Curavia arranges and coordinates your stay; treatment is given by the hospital. 
 
 ## Alt text
 
-An animated vertical video with music. It shows a counter climbing to 20+; the words "Cancer doesn't wait. An opinion can travel."; a list titled "An opinion, without flying", then the Curavia logo with "Share your case. It's free."
+An animated vertical video with music. It shows the words "Cancer doesn't wait. An opinion can travel."; a list titled "An opinion, without flying", then the Curavia logo with "Share your case. It's free."
 
 ## Sources and checks (before you post)
 

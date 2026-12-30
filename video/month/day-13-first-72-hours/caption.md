@@ -19,7 +19,7 @@ Curavia arranges and coordinates your stay; treatment is given by the hospital. 
 
 ## Alt text
 
-An animated vertical video with music. It shows a counter climbing to 72; a list titled "Your first 72 hours", then the Curavia logo with "Share your case. It's free."
+An animated vertical video with music. It shows a list titled "Your first 72 hours", then the Curavia logo with "Share your case. It's free."
 
 ## Sources and checks (before you post)
 

@@ -9,13 +9,16 @@ export default episode({
   "title": "How to read a hospital quote",
   "scenes": [
     {
-      "t": "statement",
+      "t": "hero",
+      "art": {
+        "type": "invoice"
+      },
       "lines": [
         "How to read a",
         "*hospital quote*."
       ],
-      "dur": 2.6,
-      "bg": "navy"
+      "dur": 3.2,
+      "bg": "lime"
     },
     {
       "t": "list",
@@ -28,7 +31,10 @@ export default episode({
       ],
       "mode": "check",
       "bg": "lime",
-      "step": 0.7
+      "step": 0.7,
+      "art": {
+        "type": "invoice"
+      }
     },
     {
       "t": "cards",
@@ -57,6 +63,14 @@ export default episode({
       "foot": "Example quotes for illustration only.",
       "dur": 4.4,
       "bg": "navy"
+    },
+    {
+      "t": "poll",
+      "q": "Do you read every line of a quote?",
+      "a": "Always",
+      "b": "Sometimes",
+      "dur": 2.8,
+      "bg": "navy"
     }
   ],
   "next": "10 hospitals, 5 cities",
@@ -70,5 +84,6 @@ export default episode({
     "Quote contents: Curavia cost guide",
     "Hospital A, B and C prices: illustrative examples, labelled on screen"
   ],
-  "share": "someone comparing hospital quotes"
+  "share": "someone comparing hospital quotes",
+  "hook": "quote"
 });

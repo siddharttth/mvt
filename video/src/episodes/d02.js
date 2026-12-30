@@ -9,13 +9,27 @@ export default episode({
   "title": "A second opinion without flying",
   "scenes": [
     {
-      "t": "numberHook",
-      "tag": "Cancer care",
-      "lead": "African countries with *no* radiotherapy unit:",
-      "to": 20,
-      "suffix": "+",
-      "foot": "IAEA, c.2022: more than 20 African countries have no radiotherapy unit; over 70% of Africans lack access.",
-      "dur": 3.6
+      "t": "hero",
+      "art": {
+        "type": "flatMap",
+        "center": [
+          17,
+          2
+        ],
+        "scale": 440
+      },
+      "lines": [
+        "have no radiotherapy",
+        "unit."
+      ],
+      "dur": 4.0,
+      "bg": "navy",
+      "counter": {
+        "to": 20,
+        "suffix": "+",
+        "label": "African countries"
+      },
+      "foot": "IAEA, c.2022: more than 20 African countries have no radiotherapy unit."
     },
     {
       "t": "statement",
@@ -24,7 +38,10 @@ export default episode({
         "An *opinion* can *travel*."
       ],
       "dur": 2.8,
-      "bg": "lime"
+      "bg": "lime",
+      "art": {
+        "type": "reports"
+      }
     },
     {
       "t": "list",
@@ -38,7 +55,18 @@ export default episode({
       "mode": "number",
       "bg": "lime",
       "step": 0.62,
-      "foot": "General information, not medical advice."
+      "foot": "General information, not medical advice.",
+      "art": {
+        "type": "videocall"
+      }
+    },
+    {
+      "t": "poll",
+      "q": "Has your country lacked the specialist you needed?",
+      "a": "Yes",
+      "b": "Not yet",
+      "dur": 2.8,
+      "bg": "navy"
     }
   ],
   "next": "28% skipped care",
@@ -52,5 +80,6 @@ export default episode({
     "More than 20 African countries have no radiotherapy unit; over 70% of Africans lack access: IAEA, c.2022",
     "2 to 3 hospitals, 48 to 72 hours, free: Curavia (team to confirm)"
   ],
-  "share": "someone waiting to see a specialist"
+  "share": "someone waiting to see a specialist",
+  "hook": "stat on a map"
 });

@@ -9,15 +9,18 @@ export default episode({
   "title": "3 myths, busted",
   "scenes": [
     {
-      "t": "statement",
+      "t": "hero",
+      "art": {
+        "type": "hospital",
+        "variant": "network"
+      },
       "lines": [
         "3 myths about",
         "medical travel.",
         "*Busted.*"
       ],
-      "dur": 2.6,
-      "bg": "navy",
-      "tag": "Myths"
+      "dur": 3.0,
+      "bg": "lime"
     },
     {
       "t": "mythFact",
@@ -39,6 +42,14 @@ export default episode({
       "fact": "Sharing your case is *free*.",
       "dur": 3.6,
       "bg": "lime"
+    },
+    {
+      "t": "poll",
+      "q": "Which myth surprised you most?",
+      "a": "Myth 1",
+      "b": "Myth 3",
+      "dur": 2.8,
+      "bg": "lime"
     }
   ],
   "next": "You flew home. Now what?",
@@ -51,5 +62,6 @@ export default episode({
   "sources": [
     "Video follow-ups, pickup, hotel, admission, free to share: Curavia service description"
   ],
-  "share": "someone who believes one of these myths"
+  "share": "someone who believes one of these myths",
+  "hook": "myths"
 });

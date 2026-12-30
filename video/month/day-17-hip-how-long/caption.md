@@ -19,7 +19,7 @@ Curavia arranges and coordinates your stay; treatment is given by the hospital. 
 
 ## Alt text
 
-An animated vertical video with music. It shows the words "Hip replacement in India: how long do you stay?"; a list titled "A typical stay"; the words "Plan for about 2 to 3 weeks in India.", then the Curavia logo with "Share your case. It's free."
+An animated vertical video with music. It shows a list titled "A typical stay"; the words "Plan for about 2 to 3 weeks in India.", then the Curavia logo with "Share your case. It's free."
 
 ## Sources and checks (before you post)
 

@@ -21,7 +21,7 @@ Curavia arranges and coordinates your stay; treatment is given by the hospital. 
 
 ## Alt text
 
-An animated vertical video with music. It shows the words "You land. Someone holds a sign with your name."; a list titled "Door to door"; the words "Ethiopian Airlines flies to Delhi, Mumbai, Bengaluru, Ahmedabad and Chennai.", then the Curavia logo with "Share your case. It's free."
+An animated vertical video with music. It shows a list titled "Door to door"; the words "Ethiopian Airlines flies to India.", then the Curavia logo with "Share your case. It's free."
 
 ## Sources and checks (before you post)
 

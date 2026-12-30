@@ -19,7 +19,7 @@ Curavia arranges and coordinates your stay; treatment is given by the hospital. 
 
 ## Alt text
 
-An animated vertical video with music. It shows the words "Is surgery abroad safe? 5 checks before you book."; a list titled "Check all five"; a myth card flipping to a fact: "Accredited means guaranteed.", then the Curavia logo with "Share your case. It's free."
+An animated vertical video with music. It shows a list titled "Check all five"; a myth card flipping to a fact: "Accredited means guaranteed.", then the Curavia logo with "Share your case. It's free."
 
 ## Sources and checks (before you post)
 

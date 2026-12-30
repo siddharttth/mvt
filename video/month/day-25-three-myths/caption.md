@@ -22,7 +22,7 @@ Curavia arranges and coordinates your stay; treatment is given by the hospital. 
 
 ## Alt text
 
-An animated vertical video with music. It shows the words "3 myths about medical travel. Busted."; a myth card flipping to a fact: "I'll be on my own after I fly home."; a myth card flipping to a fact: "I have to arrange everything."; a myth card flipping to a fact: "It costs money to ask.", then the Curavia logo with "Share your case. It's free."
+An animated vertical video with music. It shows a myth card flipping to a fact: "I'll be on my own after I fly home."; a myth card flipping to a fact: "I have to arrange everything."; a myth card flipping to a fact: "It costs money to ask.", then the Curavia logo with "Share your case. It's free."
 
 ## Sources and checks (before you post)
 

@@ -9,13 +9,18 @@ export default episode({
   "title": "72 hours from sharing to opinions",
   "scenes": [
     {
-      "t": "numberHook",
-      "tag": "Timeline",
-      "lead": "Hospital opinions usually arrive within",
-      "to": 72,
-      "unit": "hours",
-      "foot": "Curavia's target. Your coordinator keeps you updated.",
-      "dur": 3.4
+      "t": "hero",
+      "art": {
+        "type": "clock",
+        "hours": 72
+      },
+      "lines": [
+        "usually, from sharing",
+        "to hospital opinions."
+      ],
+      "dur": 3.8,
+      "bg": "navy",
+      "foot": "Curavia's target. Your coordinator keeps you updated."
     },
     {
       "t": "list",
@@ -40,7 +45,18 @@ export default episode({
       ],
       "mode": "timeline",
       "bg": "lime",
-      "step": 0.62
+      "step": 0.62,
+      "art": {
+        "type": "journey"
+      }
+    },
+    {
+      "t": "poll",
+      "q": "How fast is fast enough?",
+      "a": "Under 3 days",
+      "b": "Under a week",
+      "dur": 2.8,
+      "bg": "lime"
     }
   ],
   "next": "Kenya: 9,357",
@@ -53,5 +69,6 @@ export default episode({
   "sources": [
     "48 to 72 hours, 5 minutes, read within a day: Curavia's own promise (team to confirm)"
   ],
-  "share": "someone waiting for an answer"
+  "share": "someone waiting for an answer",
+  "hook": "clock race"
 });

@@ -9,15 +9,23 @@ export default episode({
   "title": "The 7.4 million queue",
   "scenes": [
     {
-      "t": "numberHook",
-      "tag": "NHS waiting list",
-      "lead": "People on the hospital waiting list in England:",
-      "to": 7.4,
-      "decimals": 1,
-      "suffix": " million",
-      "unit": "pathways",
-      "foot": "NHS England referral to treatment statistics, Oct 2026. Pathways, not people: one person can have more than one.",
-      "dur": 3.6
+      "t": "hero",
+      "art": {
+        "type": "queue"
+      },
+      "lines": [
+        "on the NHS waiting",
+        "list in England."
+      ],
+      "dur": 4.0,
+      "bg": "navy",
+      "counter": {
+        "to": 7.4,
+        "decimals": 1,
+        "suffix": " million",
+        "label": "pathways"
+      },
+      "foot": "NHS England RTT statistics, Oct 2026. Pathways, not people."
     },
     {
       "t": "stats",
@@ -52,7 +60,11 @@ export default episode({
         "72 hours."
       ],
       "dur": 3.2,
-      "bg": "lime"
+      "bg": "lime",
+      "art": {
+        "type": "clock",
+        "hours": 72
+      }
     },
     {
       "t": "list",
@@ -64,7 +76,18 @@ export default episode({
       ],
       "mode": "number",
       "bg": "lime",
-      "step": 0.62
+      "step": 0.62,
+      "art": {
+        "type": "journey"
+      }
+    },
+    {
+      "t": "poll",
+      "q": "Would you wait, or explore other options?",
+      "a": "I'd wait",
+      "b": "I'd explore options",
+      "dur": 2.8,
+      "bg": "lime"
     }
   ],
   "next": "A second opinion without flying",
@@ -79,5 +102,6 @@ export default episode({
     "Standard of 92% within 18 weeks: NHS Constitution",
     "2 to 3 hospitals, 48 to 72 hours, free to share: Curavia (team to confirm the 48 to 72 hour promise)"
   ],
-  "share": "someone on an NHS waiting list"
+  "share": "someone on an NHS waiting list",
+  "hook": "visual: the queue"
 });

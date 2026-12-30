@@ -9,14 +9,16 @@ export default episode({
   "title": "India visa in 4 steps",
   "scenes": [
     {
-      "t": "statement",
+      "t": "hero",
+      "art": {
+        "type": "visa"
+      },
       "lines": [
         "India medical visa",
         "in *4 steps*."
       ],
-      "dur": 2.6,
-      "bg": "navy",
-      "tag": "Visa"
+      "dur": 3.4,
+      "bg": "navy"
     },
     {
       "t": "list",
@@ -42,7 +44,14 @@ export default episode({
       "mode": "timeline",
       "bg": "lime",
       "step": 0.62,
-      "foot": "Official portal: indianvisaonline.gov.in. Rules change: always check."
+      "foot": "Official portal: indianvisaonline.gov.in. Rules change: always check.",
+      "art": {
+        "type": "calendar",
+        "days": 4,
+        "total": 14,
+        "label": "Apply 4+ days ahead",
+        "flyAfter": true
+      }
     },
     {
       "t": "stats",
@@ -55,6 +64,30 @@ export default episode({
       ],
       "foot": "Indian e-Visa portal. Not listed? Ask the Indian High Commission about a medical visa.",
       "dur": 4.2,
+      "bg": "navy",
+      "art": {
+        "type": "flatMap",
+        "center": [
+          17,
+          2
+        ],
+        "scale": 440,
+        "highlight": {
+          "kenya": "#35858E",
+          "ghana": "#35858E",
+          "tanzania": "#35858E",
+          "uganda": "#35858E",
+          "southafrica": "#35858E",
+          "zambia": "#35858E"
+        }
+      }
+    },
+    {
+      "t": "poll",
+      "q": "Which step worries you most?",
+      "a": "The visa",
+      "b": "Finding a hospital",
+      "dur": 2.8,
       "bg": "navy"
     }
   ],
@@ -70,5 +103,6 @@ export default episode({
     "38 African countries listed for e-Visa: official portal list (re-check before posting)",
     "Do not state visa validity: the portal contradicts itself"
   ],
-  "share": "someone planning treatment in India"
+  "share": "someone planning treatment in India",
+  "hook": "visual: visa office"
 });

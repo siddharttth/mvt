@@ -19,7 +19,7 @@ Curavia arranges and coordinates your stay; treatment is given by the hospital. 
 
 ## Alt text
 
-An animated vertical video with music. It shows the words "30 days ago you didn't know this existed."; a list titled "Your next 5 minutes"; the words "Where care crosses borders.", then the Curavia logo with "Share your case. It's free."
+An animated vertical video with music. It shows a list titled "Your next 5 minutes"; the words "Where care crosses borders.", then the Curavia logo with "Share your case. It's free."
 
 ## Sources and checks (before you post)
 

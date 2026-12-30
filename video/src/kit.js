@@ -23,7 +23,7 @@ export function rich(str, P) {
 export function scaffold(ctx, root, { bg = "lime", split = true, align = "center" } = {}) {
   const P = pal(bg);
   const land = ctx.land;
-  const frame = h("div", { style: { position: "absolute", inset: "0", display: "flex", flexDirection: land && split ? "row" : "column", alignItems: land && split ? "center" : "stretch", justifyContent: "center", gap: land ? "110px" : "54px", padding: land ? "120px 130px 100px" : "350px 130px 440px 90px", fontFamily: "Jakarta, sans-serif", color: P.fg } });
+  const frame = h("div", { style: { position: "absolute", inset: "0", display: "flex", flexDirection: land && split ? "row" : "column", alignItems: land && split ? "center" : "stretch", justifyContent: land ? "center" : "safe center", gap: land ? "110px" : "54px", padding: land ? "120px 130px 100px" : "350px 130px 440px 90px", fontFamily: "Jakarta, sans-serif", color: P.fg } });
   const a = h("div", { style: { flex: land && split ? "1 1 0" : "none", display: "flex", flexDirection: "column", gap: land ? "26px" : "28px", minWidth: 0 } });
   const b = h("div", { style: { flex: land && split ? "1.05 1 0" : "none", display: "flex", flexDirection: "column", gap: "26px", minWidth: 0, alignItems: align === "center" && land ? "stretch" : "stretch" } });
   frame.append(a, b); root.append(frame);
@@ -50,3 +50,12 @@ export const pop = (el, t, at, { dur = 0.5, from = 0.82, dy = 30 } = {}) => {
 export const fmt = (n, d = 0) => Number(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
 export const pill = (text, bg, color, size = 34) => h("div", { style: { display: "inline-flex", alignItems: "center", gap: "12px", borderRadius: "999px", fontWeight: 800, letterSpacing: ".16em", textTransform: "uppercase", fontSize: size + "px", padding: "16px 36px", background: bg, color, alignSelf: "flex-start" } }, text);
 export const badge = (n) => h("div", { style: { ...serif(76), width: "110px", height: "110px", borderRadius: "55px", background: C.teal, color: "#fff", display: "grid", placeItems: "center", flex: "none" } }, String(n));
+
+import { makeArt } from "./art/index.js";
+/** Mounts an illustration at the top of a scene when the episode asks for one. Returns { el, update } or null. */
+export function mountArt(spec, P, width) {
+  if (!spec) return null;
+  const a = makeArt(spec, { dark: P.dark, width });
+  const box = h("div", { style: { width: width + "px", alignSelf: "center", flex: "none" } }, a.el);
+  return { el: box, update: (t) => a.update(t + 0.3) };
+}

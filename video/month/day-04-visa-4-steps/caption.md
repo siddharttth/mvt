@@ -21,7 +21,7 @@ Curavia arranges and coordinates your stay; treatment is given by the hospital. 
 
 ## Alt text
 
-An animated vertical video with music. It shows the words "India medical visa in 4 steps."; a list titled "The e-Medical visa"; counting statistics, then the Curavia logo with "Share your case. It's free."
+An animated vertical video with music. It shows a list titled "The e-Medical visa"; counting statistics, then the Curavia logo with "Share your case. It's free."
 
 ## Sources and checks (before you post)
 

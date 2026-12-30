@@ -19,7 +19,7 @@ Curavia arranges and coordinates your stay; treatment is given by the hospital. 
 
 ## Alt text
 
-An animated vertical video with music. It shows the words "Back pain? 3 signs can't wait for a flight."; a list titled "Go to a hospital now"; the words "Planned surgery? Send the MRI images, not just the report.", then the Curavia logo with "Share your case. It's free."
+An animated vertical video with music. It shows a list titled "Go to a hospital now"; the words "Planned surgery? Send the MRI images, not just the report.", then the Curavia logo with "Share your case. It's free."
 
 ## Sources and checks (before you post)
 

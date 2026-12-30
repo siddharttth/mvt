@@ -19,7 +19,7 @@ Curavia arranges and coordinates your stay; treatment is given by the hospital. 
 
 ## Alt text
 
-An animated vertical video with music. It shows the words "1 coordinator. From the airport to the flight home."; a phone chat with the Curavia team; the words "Your family gets updates too.", then the Curavia logo with "Share your case. It's free."
+An animated vertical video with music. It shows a phone chat with the Curavia team; the words "Your family gets updates too.", then the Curavia logo with "Share your case. It's free."
 
 ## Sources and checks (before you post)
 
