@@ -1,0 +1,57 @@
+import { episode } from "./_kit.js";
+
+// Day 13: 72 hours from sharing to opinions
+export default episode({
+  "id": "d13",
+  "day": 13,
+  "slug": "first-72-hours",
+  "audience": "west",
+  "title": "72 hours from sharing to opinions",
+  "scenes": [
+    {
+      "t": "numberHook",
+      "tag": "Timeline",
+      "lead": "Hospital opinions usually arrive within",
+      "to": 72,
+      "unit": "hours",
+      "foot": "Curavia's target. Your coordinator keeps you updated.",
+      "dur": 3.4
+    },
+    {
+      "t": "list",
+      "title": "Your first *72 hours*",
+      "items": [
+        {
+          "t": "Day 1: you share your case (about 5 minutes)",
+          "ic": "chat"
+        },
+        {
+          "t": "Within a day: a coordinator reads it",
+          "ic": "doc"
+        },
+        {
+          "t": "48 to 72 hours: 2 to 3 hospitals reply",
+          "ic": "hospital"
+        },
+        {
+          "t": "Then: a video call with the doctor",
+          "ic": "video"
+        }
+      ],
+      "mode": "timeline",
+      "bg": "lime",
+      "step": 0.62
+    }
+  ],
+  "next": "Kenya: 9,357",
+  "cover": {
+    "line": "Your first *72 hours*",
+    "sub": "From sharing to opinions."
+  },
+  "caption": "What happens after you share your case: a coordinator reads it within a day, and 2 to 3 hospitals reply, usually within 48 to 72 hours. Then you can talk to the doctor by video.\n\nDay 13 of 30. Link in bio.",
+  "hashtags": "#howitworks #medicaltourism #secondopinion #healthcare #curavia30",
+  "sources": [
+    "48 to 72 hours, 5 minutes, read within a day: Curavia's own promise (team to confirm)"
+  ],
+  "share": "someone waiting for an answer"
+});
